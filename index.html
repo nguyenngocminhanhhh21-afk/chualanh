@@ -1,0 +1,2790 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="suong-som">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lắng Nghe" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta id="meta-theme-color" name="theme-color" content="#303633" />
+  <title>Lắng Nghe — Nơi một ngày mệt nhọc của bạn được lắng nghe</title>
+
+  <!-- Inline SVG App Icon & Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238BE8CB'/%3E%3Cstop offset='100%25' stop-color='%23303633'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='28' fill='url(%23g)'/%3E%3Cpath d='M24 44 L60 68 L96 44 L96 86 C96 90 92 94 88 94 L32 94 C28 94 24 90 24 86 Z' fill='rgba(255,255,255,0.22)' stroke='%23ffffff' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M24 44 L60 24 L96 44' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M74 26 L76.5 33.5 L84 36 L76.5 38.5 L74 46 L71.5 38.5 L64 36 L71.5 33.5 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <style>
+    /* =====================================================================
+       1. THEME VARIABLES (3 EXACT PALETTES + EXCLUSIVE ADMIN PALETTE)
+       ===================================================================== */
+    :root, [data-theme="suong-som"] {
+      --c1: #8BE8CB; /* Aquamarine */
+      --c2: #7EA2AA; /* Cool Steel */
+      --c3: #888DA7; /* Lavender Grey */
+      --c4: #9C7A97; /* Dusty Mauve */
+      --c5: #303633; /* Gunmetal */
+
+      --bg-base: #232826;
+      --surface: rgba(48, 54, 51, 0.72);
+      --surface-strong: rgba(30, 36, 33, 0.94);
+      --border-glass: rgba(139, 232, 203, 0.28);
+      --text-primary: #F2FBF8;
+      --text-secondary: #CBE5DD;
+      --text-muted: #9DB8B2;
+      --accent: #8BE8CB;
+      --accent-text: #1B2421;
+      --glow-color: rgba(139, 232, 203, 0.55);
+      --paper-bg: rgba(36, 43, 40, 0.84);
+    }
+
+    [data-theme="chang-vang"] {
+      --c1: #F2F5EA; /* Ivory */
+      --c2: #FFB49A; /* Powder Blush */
+      --c3: #FF4F79; /* Bubblegum Pink */
+      --c4: #A11692; /* Dark Magenta */
+      --c5: #17183B; /* Space Indigo */
+
+      --bg-base: #121330;
+      --surface: rgba(23, 24, 59, 0.72);
+      --surface-strong: rgba(16, 17, 45, 0.94);
+      --border-glass: rgba(255, 180, 154, 0.28);
+      --text-primary: #F2F5EA;
+      --text-secondary: #F8D3C6;
+      --text-muted: #C2B6D6;
+      --accent: #FF4F79;
+      --accent-text: #FFFFFF;
+      --glow-color: rgba(255, 79, 121, 0.55);
+      --paper-bg: rgba(23, 24, 59, 0.86);
+    }
+
+    [data-theme="nhung-hong"] {
+      --c1: #FF7099; /* Petal Rouge */
+      --c2: #DF367C; /* Rose Punch */
+      --c3: #FF3E41; /* Strawberry Red */
+      --c4: #883955; /* Vintage Berry */
+      --c5: #4C3549; /* Vintage Grape */
+
+      --bg-base: #2B1C29;
+      --surface: rgba(76, 53, 73, 0.72);
+      --surface-strong: rgba(48, 29, 45, 0.94);
+      --border-glass: rgba(255, 112, 153, 0.30);
+      --text-primary: #FFF4F7;
+      --text-secondary: #FFD1DF;
+      --text-muted: #D9A7B8;
+      --accent: #FF7099;
+      --accent-text: #2C121E;
+      --glow-color: rgba(255, 112, 153, 0.55);
+      --paper-bg: rgba(58, 36, 55, 0.86);
+    }
+
+    /* Exclusive Admin Palette Tokens */
+    :root {
+      --adm-honeydew: #EDF8E5;
+      --adm-tea: #E8FFBE;
+      --adm-blush: #FFB8E3;
+      --adm-cotton: #FF819C;
+      --adm-brick: #CE4A4A;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Cambria, serif;
+    }
+
+    /* =====================================================================
+       2. RESET & BASE LAYOUT (100dvh MOBILE-FIRST)
+       ===================================================================== */
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%; height: 100dvh; overflow: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      transition: background-color 0.7s ease, color 0.4s ease;
+      user-select: none;
+    }
+
+    button { font-family: inherit; color: inherit; border: none; background: none; cursor: pointer; }
+    input, textarea { font-family: inherit; user-select: text; -webkit-user-select: text; }
+    .serif { font-family: var(--font-serif); }
+    .italic { font-style: italic; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-col { display: flex; flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .w-full { width: 100%; }
+    .text-center { text-align: center; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* =====================================================================
+       3. ANIMATED MESH BACKGROUND & CANVASES
+       ===================================================================== */
+    .mesh-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--c5); transition: background 0.8s ease; }
+    .mesh-blob { position: absolute; border-radius: 50%; filter: blur(68px); opacity: 0.7; mix-blend-mode: screen; will-change: transform; transition: background 0.8s ease; }
+    .blob-1 { width: 72vmax; height: 72vmax; top: -20vmax; left: -16vmax; background: radial-gradient(circle, var(--c1) 0%, transparent 70%); animation: fB1 16s ease-in-out infinite alternate; }
+    .blob-2 { width: 65vmax; height: 65vmax; top: 15vmax; right: -18vmax; background: radial-gradient(circle, var(--c2) 0%, transparent 70%); animation: fB2 19s ease-in-out infinite alternate; }
+    .blob-3 { width: 68vmax; height: 68vmax; bottom: -22vmax; left: 8vmax; background: radial-gradient(circle, var(--c3) 0%, transparent 70%); animation: fB3 21s ease-in-out infinite alternate; }
+    .blob-4 { width: 60vmax; height: 60vmax; bottom: 8vmax; right: 10vmax; background: radial-gradient(circle, var(--c4) 0%, transparent 70%); animation: fB4 18s ease-in-out infinite alternate; }
+
+    @keyframes fB1 { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(12%,10%) scale(1.12); } }
+    @keyframes fB2 { 0% { transform: translate(0,0) scale(1.04); } 100% { transform: translate(-14%,12%) scale(0.95); } }
+    @keyframes fB3 { 0% { transform: translate(0,0) scale(0.98); } 100% { transform: translate(10%,-14%) scale(1.1); } }
+    @keyframes fB4 { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(-10%,-10%) scale(1.14); } }
+
+    #ambient-canvas, #intro-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    #ambient-canvas { z-index: 1; }
+    #intro-canvas { z-index: 0; }
+
+    /* =====================================================================
+       4. GLASSMORPHISM, BUTTONS & TYPOGRAPHY
+       ===================================================================== */
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+      transition: background 0.5s ease, border-color 0.5s ease;
+    }
+    .glass-strong {
+      background: var(--surface-strong);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.42);
+    }
+    .stationery {
+      background: var(--paper-bg);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      background-image: linear-gradient(transparent 96%, rgba(255,255,255,0.06) 96%);
+      background-size: 100% 30px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+    }
+    .btn-accent {
+      background: var(--accent); color: var(--accent-text);
+      font-weight: 600; border-radius: 16px;
+      box-shadow: 0 6px 20px var(--glow-color);
+      transition: transform 0.18s ease, opacity 0.2s ease;
+    }
+    .btn-accent:active { transform: scale(0.97); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: var(--text-primary);
+      border-radius: 14px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-ghost:active { transform: scale(0.96); }
+
+    .text-accent { color: var(--accent); }
+    .text-sec { color: var(--text-secondary); }
+    .text-mut { color: var(--text-muted); }
+
+    .input-box {
+      width: 100%; background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 16px; padding: 11px 14px;
+      font-size: 14px; color: #fff; outline: none;
+    }
+    .input-box::placeholder { color: rgba(255,255,255,0.45); }
+    .input-box:focus { border-color: var(--accent); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* =====================================================================
+       5. INTRO SCREEN
+       ===================================================================== */
+    #intro-screen {
+      position: fixed; inset: 0; z-index: 50;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: max(20px, env(safe-area-inset-top)) 24px max(36px, env(safe-area-inset-bottom));
+      text-align: center; overflow: hidden;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    #intro-screen.fade-out { opacity: 0; transform: scale(1.04); pointer-events: none; }
+
+    .logo-wrap { width: 92px; height: 92px; margin-bottom: 16px; animation: logoPulse 3.6s ease-in-out infinite; }
+    @keyframes logoPulse {
+      0%, 100% { filter: drop-shadow(0 0 14px var(--glow-color)); transform: translateY(0); }
+      50% { filter: drop-shadow(0 0 26px var(--glow-color)); transform: translateY(-4px); }
+    }
+
+    /* =====================================================================
+       6. APP SHELL, HEADER & BOTTOM NAV
+       ===================================================================== */
+    #app-shell {
+      position: relative; z-index: 10;
+      width: 100%; max-width: 440px; height: 100dvh; margin: 0 auto;
+      display: flex; flex-direction: column;
+      opacity: 0; pointer-events: none; transition: opacity 0.6s ease;
+    }
+    #app-shell.ready { opacity: 1; pointer-events: auto; }
+
+    header.app-header {
+      padding: max(10px, env(safe-area-inset-top)) 14px 8px;
+      flex-shrink: 0;
+    }
+    .header-bar {
+      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .icon-circle {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center; font-size: 14px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .icon-circle:active { transform: scale(0.92); }
+    .theme-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.55); transition: transform 0.2s; }
+    .theme-dot.active { transform: scale(1.2); border-color: #fff; box-shadow: 0 0 8px #fff; }
+
+    #main-scroll {
+      flex: 1; overflow-y: auto; padding: 6px 14px 104px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+
+    .bottom-nav-wrap {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      max-width: 440px; margin: 0 auto;
+      padding: 8px 12px max(12px, env(safe-area-inset-bottom));
+      pointer-events: none;
+    }
+    .bottom-nav {
+      pointer-events: auto; padding: 8px 6px;
+      display: flex; align-items: center; justify-content: space-around;
+    }
+    .nav-btn {
+      position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 4px 10px; border-radius: 16px; color: var(--text-secondary);
+      font-size: 10px; font-weight: 500; transition: color 0.2s;
+    }
+    .nav-btn.active { color: var(--accent); font-weight: 600; }
+    .nav-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0; transform: scale(0); transition: 0.2s; }
+    .nav-btn.active .nav-dot { opacity: 1; transform: scale(1); }
+    .badge-dot { position: absolute; top: 2px; right: 6px; width: 9px; height: 9px; border-radius: 50%; background: #FF4F79; border: 2px solid #1e1e1e; }
+
+    /* =====================================================================
+       7. HUG ORB, ANIMATIONS & OVERLAYS
+       ===================================================================== */
+    .hug-orb {
+      width: 148px; height: 148px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FFF3D6 0%, #FFB88C 42%, #DE6262 100%);
+      border: 2px solid rgba(255, 245, 220, 0.8);
+      color: #4A1C12; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; z-index: 2;
+      animation: hugBeat 2.8s ease-in-out infinite;
+    }
+    .hug-orb:active { transform: scale(0.94); }
+    @keyframes hugBeat {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 34px rgba(255,196,130,0.55), 0 0 68px rgba(255,140,140,0.28); }
+      18% { transform: scale(1.06); box-shadow: 0 0 52px rgba(255,210,150,0.8), 0 0 92px rgba(255,150,150,0.45); }
+      35% { transform: scale(1.01); }
+      50% { transform: scale(1.045); }
+      68% { transform: scale(1); }
+    }
+    .hug-ripple {
+      position: absolute; width: 148px; height: 148px; border-radius: 50%;
+      border: 2px solid rgba(255, 224, 178, 0.78); pointer-events: none;
+      animation: rippleOut 1.1s ease-out forwards;
+    }
+    @keyframes rippleOut { 0% { transform: scale(0.92); opacity: 0.85; } 100% { transform: scale(2.35); opacity: 0; } }
+
+    .float-word {
+      position: fixed; z-index: 60; font-family: var(--font-serif); font-weight: 700; font-size: 19px;
+      pointer-events: none; text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+      animation: floatUpFade 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    @keyframes floatUpFade {
+      0% { transform: translate(-50%, 0) scale(0.8); opacity: 0; }
+      15% { opacity: 1; transform: translate(-50%, -18px) scale(1.06); }
+      100% { transform: translate(-50%, -140px) scale(0.95); opacity: 0; }
+    }
+
+    .care-glow { animation: carePulse 2s infinite; background: rgba(255, 200, 120, 0.25) !important; border-color: rgba(255, 215, 140, 0.75) !important; }
+    @keyframes carePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,190,120,0.7); } 50% { box-shadow: 0 0 0 8px rgba(255,190,120,0); } }
+
+    .pet-visitor-box {
+      position: fixed; right: 12px; bottom: 112px; z-index: 35; cursor: pointer;
+      animation: petPeek 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes petPeek { 0% { transform: translateX(90px) rotate(10deg); opacity: 0; } 100% { transform: translateX(0) rotate(0); opacity: 1; } }
+    .pet-paw { display: inline-block; animation: petScratch 0.9s ease-in-out infinite; }
+    @keyframes petScratch {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-6px) rotate(-8deg); }
+      50% { transform: translateY(2px) rotate(4deg); }
+      75% { transform: translateY(-4px) rotate(-6deg); }
+    }
+    .scratch-line { width: 4px; height: 26px; border-radius: 4px; background: rgba(255,255,255,0.82); transform: rotate(14deg); animation: scratchFade 1.4s ease-out infinite; }
+    @keyframes scratchFade { 0% { opacity: 0; transform: rotate(14deg) scaleY(0.2); } 30% { opacity: 0.9; transform: rotate(14deg) scaleY(1); } 100% { opacity: 0; transform: rotate(14deg) scaleY(1.1) translateY(8px); } }
+
+    /* =====================================================================
+       8. EXCLUSIVE ADMIN SANCTUARY THEME
+       ===================================================================== */
+    .admin-sanctuary {
+      background: linear-gradient(145deg, var(--adm-honeydew) 0%, var(--adm-tea) 28%, var(--adm-blush) 68%, var(--adm-cotton) 100%);
+      color: #4A1C24; border-radius: 26px; padding: 14px;
+      border: 1.5px solid rgba(255,255,255,0.9);
+      box-shadow: 0 18px 44px rgba(206, 74, 74, 0.28);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .admin-card {
+      background: rgba(237, 248, 229, 0.88);
+      border: 1px solid rgba(255, 129, 156, 0.45);
+      border-radius: 18px; padding: 12px; color: #4A1C24;
+      box-shadow: 0 5px 16px rgba(206, 74, 74, 0.10);
+    }
+    .admin-brick { color: var(--adm-brick); }
+    .admin-btn-primary {
+      background: var(--adm-brick); color: var(--adm-honeydew);
+      font-weight: 700; border-radius: 12px; padding: 8px 12px;
+      box-shadow: 0 5px 14px rgba(206, 74, 74, 0.34);
+    }
+    .admin-btn-primary:active { transform: scale(0.97); }
+    .admin-btn-soft {
+      background: rgba(255, 184, 227, 0.62); color: #7A1F2B;
+      border: 1px solid rgba(206, 74, 74, 0.28);
+      font-weight: 600; border-radius: 12px; padding: 7px 10px;
+    }
+    .admin-tab {
+      padding: 8px 6px; border-radius: 12px; font-size: 11px; font-weight: 600;
+      background: rgba(237, 248, 229, 0.72); color: #7A1F2B; position: relative;
+    }
+    .admin-tab.active {
+      background: var(--adm-brick); color: var(--adm-honeydew);
+      box-shadow: 0 4px 12px rgba(206, 74, 74, 0.32);
+    }
+    .admin-input {
+      width: 100%; background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(206, 74, 74, 0.35); border-radius: 12px;
+      padding: 9px 11px; font-size: 12px; color: #4A1C24; outline: none;
+    }
+
+    /* =====================================================================
+       9. MODALS, OVERLAYS & RANGE SLIDERS
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 55;
+      background: rgba(0,0,0,0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .fullscreen-overlay {
+      position: fixed; inset: 0; z-index: 50;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .toast-box {
+      position: fixed; top: max(18px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+      z-index: 90; padding: 10px 16px; border-radius: 16px; font-size: 12px; font-weight: 500;
+      max-width: 90vw; text-align: center;
+    }
+    input[type="range"].soft-range {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px;
+      background: rgba(255,255,255,0.2); outline: none;
+    }
+    input[type="range"].soft-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 16px; height: 16px;
+      border-radius: 50%; background: var(--accent); cursor: pointer;
+      box-shadow: 0 0 10px var(--glow-color);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Mesh Background -->
+  <div class="mesh-bg" aria-hidden="true">
+    <div class="mesh-blob blob-1"></div>
+    <div class="mesh-blob blob-2"></div>
+    <div class="mesh-blob blob-3"></div>
+    <div class="mesh-blob blob-4"></div>
+  </div>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- =====================================================================
+       1. INTRO SCREEN (Falling Feathers + Swans on Shimmering Water)
+       ===================================================================== -->
+  <section id="intro-screen">
+    <canvas id="intro-canvas" aria-hidden="true"></canvas>
+
+    <!-- Theme Switcher on Intro -->
+    <div class="glass-card flex items-center gap-3" style="position:relative; z-index:2; padding:8px 14px; border-radius:999px;">
+      <button onclick="setTheme('suong-som')" title="Sương Sớm" class="theme-dot" style="background:linear-gradient(135deg,#8BE8CB,#303633);"></button>
+      <button onclick="setTheme('chang-vang')" title="Chạng Vạng" class="theme-dot" style="background:linear-gradient(135deg,#FFB49A,#FF4F79,#17183B);"></button>
+      <button onclick="setTheme('nhung-hong')" title="Nhung Hồng" class="theme-dot" style="background:linear-gradient(135deg,#FF7099,#DF367C,#4C3549);"></button>
+    </div>
+
+    <!-- Center Logo & Tagline -->
+    <div class="flex-col items-center" style="position:relative; z-index:2; max-width:340px; margin-top:-20px;">
+      <div class="logo-wrap">
+        <svg viewBox="0 0 120 120" width="92" height="92" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="104" height="104" rx="30" fill="rgba(255,255,255,0.13)" stroke="rgba(255,255,255,0.38)" stroke-width="2.2"/>
+          <path d="M24 46 L60 70 L96 46 L96 86 C96 90.4 92.4 94 88 94 L32 94 C27.6 94 24 90.4 24 86 Z" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M24 46 L60 25 L96 46" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M56 37 A10.5 10.5 0 1 0 68 50 A8.5 8.5 0 1 1 56 37 Z" fill="#FFF8E7"/>
+          <path d="M75 27 L77.2 33.8 L84 36 L77.2 38.2 L75 45 L72.8 38.2 L66 36 L72.8 33.8 Z" fill="#fff"/>
+        </svg>
+      </div>
+      <h1 class="serif" style="font-size:34px; font-weight:600; letter-spacing:0.5px; margin-bottom:10px; text-shadow:0 2px 12px rgba(0,0,0,0.35);">Lắng Nghe</h1>
+      <p class="serif italic" style="font-size:18px; line-height:1.55; color:rgba(255,255,255,0.96); text-shadow:0 2px 10px rgba(0,0,0,0.3);">
+        “Nơi một ngày mệt nhọc của bạn được lắng nghe”
+      </p>
+      <p id="intro-time-greeting" class="text-sec" style="margin-top:14px; font-size:12px; background:rgba(0,0,0,0.26); backdrop-filter:blur(10px); padding:7px 14px; border-radius:999px; border:1px solid rgba(255,255,255,0.16);"></p>
+    </div>
+
+    <!-- Enter Button -->
+    <div style="position:relative; z-index:2; width:100%; max-width:300px; margin-bottom:28px;">
+      <button onclick="enterApp()" class="btn-accent w-full" style="padding:15px 20px; font-size:15px; display:flex; align-items:center; justify-content:center; gap:8px;">
+        <span>Bước vào không gian bình yên</span>
+        <span>✦</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. MAIN MOBILE-FIRST APP SHELL
+       ===================================================================== -->
+  <div id="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="glass-card header-bar">
+        <button onclick="switchTab('home')" class="flex items-center gap-2" style="text-align:left; min-width:0;">
+          <svg viewBox="0 0 120 120" width="32" height="32" fill="none" style="flex-shrink:0;">
+            <rect x="6" y="6" width="108" height="108" rx="28" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+            <path d="M24 46 L60 70 L96 46 L96 86 C96 90 92 94 88 94 L32 94 C28 94 24 90 24 86 Z" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M24 46 L60 25 L96 46" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M75 27 L77.2 33.8 L84 36 L77.2 38.2 L75 45 L72.8 38.2 L66 36 L72.8 33.8 Z" fill="#fff"/>
+          </svg>
+          <div class="truncate">
+            <div class="serif" style="font-size:14px; font-weight:600; line-height:1.15;">Lắng Nghe</div>
+            <div id="header-theme-name" class="text-mut" style="font-size:10px;">Sương Sớm</div>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-1" style="flex-shrink:0;">
+          <!-- Glowing Care Envelope (Only visible if Admin initiated 1-1 chat) -->
+          <button id="header-care-btn" onclick="openUserCareChat()" title="Lời hỏi thăm từ Chủ Web" class="icon-circle care-glow hidden">💌</button>
+
+          <!-- Hũ Giấy Nhắn Nhủ -->
+          <button onclick="openJarModal()" title="Hũ Giấy Nhắn Nhủ" class="icon-circle">🫙</button>
+
+          <!-- Khu 4 Mùa & Lễ Tết Việt Nam -->
+          <button onclick="openSeasonsSpace()" title="4 Mùa & Lễ Tết Việt Nam" class="icon-circle">🌸</button>
+
+          <!-- Audio Mixer -->
+          <button id="header-audio-btn" onclick="openModal('audio-modal')" title="Âm thanh chữa lành" class="icon-circle">🎵</button>
+
+          <!-- 3 Theme Switcher -->
+          <div class="flex items-center gap-1" style="background:rgba(0,0,0,0.22); padding:4px 6px; border-radius:999px; border:1px solid rgba(255,255,255,0.12);">
+            <button onclick="setTheme('suong-som')" data-theme-btn="suong-som" title="Sương Sớm" class="theme-dot" style="background:linear-gradient(135deg,#8BE8CB,#7EA2AA);"></button>
+            <button onclick="setTheme('chang-vang')" data-theme-btn="chang-vang" title="Chạng Vạng" class="theme-dot" style="background:linear-gradient(135deg,#FFB49A,#FF4F79);"></button>
+            <button onclick="setTheme('nhung-hong')" data-theme-btn="nhung-hong" title="Nhung Hồng" class="theme-dot" style="background:linear-gradient(135deg,#FF7099,#DF367C);"></button>
+          </div>
+
+          <!-- Auth Pill -->
+          <button id="header-auth-btn" onclick="openAuthModal()" class="btn-ghost" style="font-size:11px; font-weight:600; padding:6px 10px; border-radius:999px;">
+            Đăng nhập
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Main Area -->
+    <main id="main-scroll" class="no-scrollbar">
+
+      <!-- ==================== TAB 1: TRANG CHỦ ==================== -->
+      <div id="view-home" class="tab-view flex-col gap-3">
+        <div class="glass-card flex items-center justify-between gap-3" style="padding:16px;">
+          <div>
+            <p class="text-accent" style="font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:4px;">✦ Góc chia sẻ chữa lành</p>
+            <h2 id="home-greeting-title" class="serif" style="font-size:18px; font-weight:600; line-height:1.3;">Hôm nay lòng bạn thế nào?</h2>
+            <p class="text-sec" style="font-size:12px; margin-top:4px;">Không đếm lượt thích, không so sánh — chỉ có sự lắng nghe.</p>
+          </div>
+          <button onclick="switchTab('write')" class="btn-accent" style="width:44px; height:44px; flex-shrink:0; font-size:18px;">✎</button>
+        </div>
+        <div id="public-feed-list" class="flex-col gap-3"></div>
+      </div>
+
+      <!-- ==================== TAB 2: VIẾT THƯ ==================== -->
+      <div id="view-write" class="tab-view hidden flex-col gap-3">
+        <div class="stationery flex-col gap-3" style="padding:18px;">
+          <div class="flex items-center justify-between" style="border-bottom:1px solid rgba(255,255,255,0.14); padding-bottom:12px;">
+            <div>
+              <p class="text-accent" style="font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase;">Trang Thư Tâm Tình</p>
+              <p id="letter-date-display" class="serif italic text-sec" style="font-size:12px; margin-top:2px;"></p>
+            </div>
+            <div style="width:48px; height:56px; border-radius:10px; border:2px dashed rgba(255,255,255,0.4); background:rgba(255,255,255,0.1); display:flex; flex-direction:column; align-items:center; justify-content:center; transform:rotate(3deg);">
+              <span id="active-stamp-icon" style="font-size:20px; line-height:1;">🌙</span>
+              <span class="text-sec" style="font-size:8px; text-transform:uppercase; margin-top:3px;">Lắng Nghe</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-sec" style="display:block; font-size:12px; font-weight:500; margin-bottom:8px;">Chọn một con tem tâm trạng:</label>
+            <div id="stamp-pills" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          </div>
+
+          <input id="letter-caption" type="text" maxlength="100" placeholder="Tiêu đề / Caption ngắn (không bắt buộc)..." class="input-box serif" />
+          <textarea id="letter-body" rows="6" placeholder="Gửi người lắng nghe,&#10;Hôm nay của mình..." class="input-box serif" style="resize:none; line-height:1.75; background:transparent;"></textarea>
+
+          <div class="flex-col gap-2">
+            <label class="text-sec" style="font-size:12px; font-weight:500;">Bạn muốn gửi bức thư này đến đâu?</label>
+
+            <button type="button" onclick="selectPrivacyMode('private')" id="mode-private-card" class="flex items-center gap-3" style="text-align:left; padding:12px; border-radius:16px; border:1px solid rgba(255,255,255,0.45); background:rgba(255,255,255,0.14);">
+              <span style="font-size:18px;">🔒</span>
+              <div style="flex:1;">
+                <div class="flex items-center justify-between"><strong style="font-size:12px;">Gửi riêng Chủ Web</strong><span id="check-private" class="text-accent" style="font-size:12px;">●</span></div>
+                <p class="text-sec" style="font-size:11px; margin-top:2px;">Riêng tư tuyệt đối. Chỉ Chủ Web đọc & hồi âm.</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="selectPrivacyMode('public')" id="mode-public-card" class="flex items-center gap-3" style="text-align:left; padding:12px; border-radius:16px; border:1px solid rgba(255,255,255,0.14); background:rgba(0,0,0,0.18); opacity:0.78;">
+              <span style="font-size:18px;">🌿</span>
+              <div style="flex:1;">
+                <div class="flex items-center justify-between"><strong style="font-size:12px;">Chia sẻ lên Trang chủ</strong><span id="check-public" class="text-mut" style="font-size:12px;">○</span></div>
+                <p class="text-sec" style="font-size:11px; margin-top:2px;">Mọi người cùng đọc, ngồi cạnh và gửi lời động viên.</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="selectPrivacyMode('void')" id="mode-void-card" class="flex items-center gap-3" style="text-align:left; padding:12px; border-radius:16px; border:1px solid rgba(255,255,255,0.14); background:rgba(0,0,0,0.18); opacity:0.78;">
+              <span style="font-size:18px;">✨</span>
+              <div style="flex:1;">
+                <div class="flex items-center justify-between"><strong style="font-size:12px;">Gửi vào Mây Gió</strong><span id="check-void" class="text-mut" style="font-size:12px;">○</span></div>
+                <p class="text-sec" style="font-size:11px; margin-top:2px;">Thư tan thành đom đóm bay lên trời và biến mất khỏi tầm mắt để bạn nhẹ lòng.</p>
+              </div>
+            </button>
+          </div>
+
+          <button onclick="submitLetter()" class="btn-accent w-full" style="padding:14px; font-size:14px; margin-top:4px;">
+            <span id="send-letter-label">Đóng dấu & Gửi thư</span> ✉
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 3: GÓC ÔM ==================== -->
+      <div id="view-hug" class="tab-view hidden flex-col gap-3">
+        <div class="glass-card flex-col items-center justify-center text-center" style="padding:26px 18px; min-height:330px; position:relative; overflow:hidden;">
+          <p style="font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#FFE0B2; margin-bottom:6px;">✦ Góc Ôm Ấm Áp</p>
+          <p id="hug-status-text" class="serif italic text-sec" style="font-size:14px; margin-bottom:24px;">Chạm hoặc nhấn giữ để nhận một cái ôm thật chặt</p>
+
+          <div id="hug-orb-container" class="flex items-center justify-center" style="position:relative; margin:6px 0;">
+            <button id="hug-main-btn"
+              onmousedown="startHugPress(event)" onmouseup="endHugPress()" onmouseleave="endHugPress()"
+              ontouchstart="startHugPress(event)" ontouchend="endHugPress()"
+              class="hug-orb">
+              <span style="font-size:48px; line-height:1;">🫂</span>
+              <span style="font-size:11px; font-weight:800; letter-spacing:0.8px; margin-top:6px; text-transform:uppercase;">Ôm một cái</span>
+            </button>
+          </div>
+
+          <div style="margin-top:24px; font-size:12px; color:#FFE8CC; background:rgba(0,0,0,0.22); padding:6px 14px; border-radius:999px; border:1px solid rgba(255,220,170,0.25);">
+            🤍 Hôm nay bạn đã nhận <strong id="hug-count-num">0</strong> cái ôm ấm áp
+          </div>
+        </div>
+
+        <div class="glass-card flex-col gap-3" style="padding:14px;">
+          <div class="flex items-center justify-between">
+            <span class="text-accent" style="font-size:12px; font-weight:700;">✦ Hoặc chọn một góc cảm xúc nhỏ</span>
+            <span class="text-mut" style="font-size:10px;">9 không gian</span>
+          </div>
+          <div id="emotion-grid" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 4: CÁ NHÂN ==================== -->
+      <div id="view-profile" class="tab-view hidden flex-col gap-3">
+        <div id="profile-guest-box" class="glass-card flex-col items-center text-center gap-3" style="padding:24px;">
+          <div style="width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; font-size:28px;">🌙</div>
+          <div>
+            <h3 class="serif" style="font-size:20px; font-weight:600;">Góc riêng của bạn</h3>
+            <p class="text-sec" style="font-size:12px; margin-top:6px; line-height:1.5;">Đăng nhập để đổi ảnh đại diện, lưu nhật ký và xem những hồi âm bí mật từ Chủ Web.</p>
+          </div>
+          <button onclick="openAuthModal()" class="btn-accent w-full" style="padding:12px; font-size:14px;">Đăng nhập / Tạo tài khoản</button>
+        </div>
+
+        <div id="profile-user-box" class="hidden flex-col gap-3">
+          <div class="glass-card flex-col items-center text-center" style="padding:20px; position:relative;">
+            <button onclick="handleSignOut()" class="btn-ghost" style="position:absolute; top:14px; right:14px; font-size:11px; padding:5px 10px; border-radius:999px;">Đăng xuất</button>
+            <div onclick="openAvatarModal()" style="position:relative; cursor:pointer;">
+              <div style="width:92px; height:92px; border-radius:50%; padding:3px; border:2px solid rgba(255,255,255,0.45); box-shadow:0 0 22px var(--glow-color);">
+                <img id="my-avatar-img" src="" alt="Avatar" style="width:100%; height:100%; border-radius:50%; object-fit:cover; background:rgba(0,0,0,0.3);" />
+              </div>
+              <span class="btn-accent" style="position:absolute; bottom:0; right:0; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px;">✎</span>
+            </div>
+            <h3 id="my-display-name" class="serif" style="font-size:20px; font-weight:600; margin-top:10px;">Người bạn ẩn danh</h3>
+            <p id="my-email-label" class="text-mut" style="font-size:11px; margin-top:2px;"></p>
+            <p id="my-bio-text" class="text-sec italic" style="font-size:12px; margin-top:8px; max-width:280px; line-height:1.5;"></p>
+            <button onclick="openEditProfileModal()" class="btn-ghost" style="margin-top:12px; font-size:12px; padding:7px 14px; border-radius:999px;">Chỉnh sửa hồ sơ & tiểu sử</button>
+          </div>
+
+          <div class="glass-card flex gap-1" style="padding:5px; border-radius:16px;">
+            <button id="prof-sub-public" onclick="switchProfileSubTab('public')" style="flex:1; padding:8px; border-radius:12px; font-size:12px; font-weight:600; background:rgba(255,255,255,0.2);">Bài đã chia sẻ</button>
+            <button id="prof-sub-private" onclick="switchProfileSubTab('private')" style="flex:1; padding:8px; border-radius:12px; font-size:12px; font-weight:500; color:var(--text-secondary);">Hộp thư của mình</button>
+          </div>
+          <div id="profile-items-list" class="flex-col gap-3"></div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 5: PHÒNG CHỦ WEB (EXCLUSIVE PASTEL) ==================== -->
+      <div id="view-admin" class="tab-view hidden flex-col gap-3">
+        <div class="admin-sanctuary">
+          <!-- Owner Header & Avatar -->
+          <div class="admin-card flex items-center gap-3">
+            <div onclick="openAvatarModal()" style="position:relative; cursor:pointer; flex-shrink:0;" title="Đổi ảnh đại diện Chủ Web">
+              <div style="width:62px; height:62px; border-radius:50%; padding:2px; border:2px solid var(--adm-brick); background:var(--adm-tea);">
+                <img id="admin-avatar-img" src="" alt="Admin" style="width:100%; height:100%; border-radius:50%; object-fit:cover;" />
+              </div>
+              <span style="position:absolute; bottom:-2px; right:-2px; width:22px; height:22px; border-radius:50%; background:var(--adm-brick); color:var(--adm-honeydew); display:flex; align-items:center; justify-content:center; font-size:10px;">✎</span>
+            </div>
+            <div style="flex:1; min-width:0;">
+              <div class="flex items-center gap-2">
+                <span class="admin-brick" style="font-size:10px; font-weight:800; letter-spacing:0.8px; text-transform:uppercase;">✦ Phòng Chủ Web</span>
+                <span id="admin-unread-pill" style="font-size:10px; font-weight:700; background:var(--adm-brick); color:var(--adm-honeydew); padding:2px 8px; border-radius:999px;">0 mới</span>
+              </div>
+              <h2 id="admin-owner-name" class="serif truncate" style="font-size:18px; font-weight:700; margin-top:2px;">Chủ Web</h2>
+              <div class="flex items-center gap-2" style="margin-top:4px; flex-wrap:wrap;">
+                <button onclick="openEditProfileModal()" class="admin-brick" style="font-size:11px; font-weight:600; text-decoration:underline;">Đổi tên & tiểu sử</button>
+                <button onclick="previewMidnightPopup()" class="admin-btn-soft" style="font-size:10px; padding:3px 8px;">🌙 Xem thử sau 24h</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 Exclusive Admin Sub-tabs -->
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;">
+            <button onclick="setAdminFilter('letters')" id="adm-tab-letters" class="admin-tab active">✉ Thư Mật</button>
+            <button onclick="setAdminFilter('void')" id="adm-tab-void" class="admin-tab">🌬️ Mây Gió</button>
+            <button onclick="setAdminFilter('care')" id="adm-tab-care" class="admin-tab">⏱ ≥ 2h <span id="adm-care-dot" class="hidden" style="display:inline-block; width:7px; height:7px; border-radius:50%; background:#CE4A4A; margin-left:3px;"></span></button>
+            <button onclick="setAdminFilter('pets')" id="adm-tab-pets" class="admin-tab">🐾 Thú Cưng</button>
+            <button onclick="setAdminFilter('jar')" id="adm-tab-jar" class="admin-tab">🫙 Hũ Giấy</button>
+            <button onclick="setAdminFilter('toxic')" id="adm-tab-toxic" class="admin-tab">🛡️ Dọn Toxic</button>
+          </div>
+
+          <div id="admin-list-container" class="flex-col gap-2"></div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav-wrap">
+      <div class="glass-strong bottom-nav">
+        <button onclick="switchTab('home')" id="nav-home" class="nav-btn active">
+          <span style="font-size:18px;">🏡</span><span>Trang chủ</span><span class="nav-dot"></span>
+        </button>
+        <button onclick="switchTab('write')" id="nav-write" class="nav-btn">
+          <span style="font-size:18px;">✍️</span><span>Viết thư</span><span class="nav-dot"></span>
+        </button>
+        <button onclick="switchTab('hug')" id="nav-hug" class="nav-btn">
+          <span style="font-size:18px;">🫂</span><span>Góc Ôm</span><span class="nav-dot"></span>
+        </button>
+        <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn">
+          <span style="font-size:18px;">🌙</span><span>Cá nhân</span><span class="nav-dot"></span>
+        </button>
+        <button onclick="switchTab('admin')" id="nav-admin" class="nav-btn hidden">
+          <span id="nav-admin-badge" class="badge-dot hidden"></span>
+          <span style="font-size:18px;">🔐</span><span>Chủ Web</span><span class="nav-dot"></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- =====================================================================
+       3. FULLSCREEN OVERLAY: 9 EMOTION ROOMS
+       ===================================================================== -->
+  <div id="emotion-room" class="fullscreen-overlay hidden" style="background:rgba(12,14,18,0.92); backdrop-filter:blur(16px);">
+    <canvas id="emotion-canvas" style="position:absolute; inset:0; width:100%; height:100%; z-index:0;"></canvas>
+    <div class="flex items-center justify-between" style="position:relative; z-index:2; padding:max(14px, env(safe-area-inset-top)) 16px 10px;">
+      <div class="glass-card flex items-center gap-2" style="padding:6px 14px; border-radius:999px;">
+        <span id="emo-room-icon">✨</span>
+        <span id="emo-room-title" style="font-size:12px; font-weight:600;">Không gian cảm xúc</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <label id="emo-upload-label" class="glass-card hidden" style="padding:6px 12px; border-radius:999px; font-size:11px; cursor:pointer;">
+          📷 Chọn ảnh
+          <input id="emo-upload-input" type="file" accept="image/*" class="hidden" onchange="handleEmotionImageUpload(event)" />
+        </label>
+        <button onclick="closeEmotionRoom()" class="icon-circle">✕</button>
+      </div>
+    </div>
+    <div id="emo-stage" class="flex-col items-center justify-center text-center" style="position:relative; z-index:1; flex:1; padding:20px; overflow:hidden;"></div>
+    <div class="text-center" style="position:relative; z-index:2; padding:12px 20px max(18px, env(safe-area-inset-bottom)); pointer-events:none;">
+      <p id="emo-room-hint" style="font-size:12px; color:rgba(255,255,255,0.85); background:rgba(0,0,0,0.35); display:inline-block; padding:7px 14px; border-radius:999px;"></p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. FULLSCREEN OVERLAY: KHU 4 MÙA & LỄ TẾT VIỆT NAM
+       ===================================================================== -->
+  <div id="seasons-space" class="fullscreen-overlay hidden" style="transition:background 0.9s ease;">
+    <canvas id="seasons-canvas" style="position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none;"></canvas>
+
+    <div class="flex items-center justify-between gap-2" style="position:relative; z-index:2; padding:max(14px, env(safe-area-inset-top)) 14px 10px; align-items:flex-start;">
+      <div class="glass-card" style="padding:10px 14px; border-radius:18px;">
+        <div class="flex items-center gap-1">
+          <span id="season-badge-icon">🌸</span>
+          <span id="season-title" class="serif" style="font-size:14px; font-weight:600;">Mùa Xuân Việt Nam</span>
+        </div>
+        <div id="season-vn-clock" class="text-sec" style="font-size:11px; margin-top:3px;"></div>
+        <div id="season-stay-timer" class="text-mut" style="font-size:10px; margin-top:2px;">Bạn đã ngắm cảnh: 00:00</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="toggleSeasonMusic()" class="glass-card flex items-center gap-1" style="padding:8px 12px; border-radius:14px; font-size:12px; font-weight:600;">
+          <span id="season-music-icon">🔇</span><span>Nhạc mùa</span>
+        </button>
+        <button onclick="closeSeasonsSpace()" class="icon-circle" style="width:36px; height:36px;">✕</button>
+      </div>
+    </div>
+
+    <div class="flex-col items-center justify-center text-center" style="position:relative; z-index:1; flex:1; padding:24px; pointer-events:none;">
+      <p id="season-poetic-line" class="serif italic" style="font-size:17px; line-height:1.6; color:rgba(255,255,255,0.92); max-width:300px; text-shadow:0 2px 12px rgba(0,0,0,0.45);"></p>
+    </div>
+
+    <!-- Pet Visitor Scratching Corner -->
+    <div id="pet-visitor-box" onclick="openPetEncouragement()" class="pet-visitor-box hidden">
+      <div style="position:relative; display:flex; align-items:center;">
+        <div style="position:absolute; left:-20px; top:8px; display:flex; gap:3px; pointer-events:none;">
+          <span class="scratch-line"></span>
+          <span class="scratch-line" style="animation-delay:0.15s;"></span>
+          <span class="scratch-line" style="animation-delay:0.3s;"></span>
+        </div>
+        <div class="glass-strong flex items-center gap-2" style="padding:10px 14px; border-radius:20px; border-color:rgba(255,220,160,0.55);">
+          <span id="pet-visitor-emoji" class="pet-paw" style="font-size:34px;">🐶</span>
+          <div style="text-align:left;">
+            <div id="pet-visitor-name" style="font-size:12px; font-weight:700; color:#FFE8B6;">Cún Corgi ghé thăm</div>
+            <div class="text-sec" style="font-size:10px;">Cào cào... bấm vào mình nhé!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Season Controls -->
+    <div style="position:relative; z-index:2; padding:10px 14px max(16px, env(safe-area-inset-bottom)); max-width:440px; width:100%; margin:0 auto;">
+      <div class="glass-strong flex-col gap-2" style="padding:12px; border-radius:20px;">
+        <div id="season-pills" class="no-scrollbar flex gap-2" style="overflow-x:auto; padding-bottom:4px;"></div>
+        <div class="flex gap-2" style="border-top:1px solid rgba(255,255,255,0.12); padding-top:8px;">
+          <button onclick="triggerPetVisitor(true)" class="btn-ghost" style="flex:1; padding:7px; font-size:11px; color:#FFE8B6;">🐾 Mời thú cưng ghé thử</button>
+          <button onclick="triggerTwoHourCareAlert(true)" class="btn-ghost" style="flex:1; padding:7px; font-size:11px;">⏱ Thử mốc 2 giờ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       5. VOID DISSOLVE OVERLAY (Mây Gió)
+       ===================================================================== -->
+  <div id="void-overlay" class="modal-backdrop hidden" style="background:rgba(8,10,16,0.88);">
+    <canvas id="void-canvas" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;"></canvas>
+    <div class="text-center flex-col items-center gap-3" style="position:relative; z-index:2; max-width:300px;">
+      <div style="font-size:44px;">✨</div>
+      <h3 class="serif" style="font-size:20px; font-weight:600;">Bức thư đang tan vào mây gió...</h3>
+      <p class="text-sec" style="font-size:13px; line-height:1.55;">Mọi nặng lòng đã hóa thành đom đóm bay lên trời đêm, nhẹ lòng rồi nhé.</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       6. MODALS
+       ===================================================================== -->
+
+  <!-- AFTER-24H AUTO POPUP (00:00 - 04:59 UTC+7) -->
+  <div id="midnight-popup" class="modal-backdrop hidden" style="z-index:85;">
+    <div class="flex-col items-center text-center gap-3" style="width:100%; max-width:340px; padding:24px; border-radius:26px; background:linear-gradient(155deg,#2b1829 0%,#4C3549 52%,#7a2944 100%); border:2px solid rgba(255,184,227,0.75); box-shadow:0 20px 50px rgba(0,0,0,0.6);">
+      <div style="font-size:44px;">🌙💢</div>
+      <h2 class="serif" style="font-size:22px; font-weight:700; color:#E8FFBE;">Ủa má? Sao chưa ngủ?!</h2>
+      <div style="background:rgba(206,74,74,0.92); border:1px solid rgba(255,184,227,0.65); border-radius:16px; padding:14px; width:100%;">
+        <p style="font-weight:800; font-size:15px; line-height:1.45; color:#EDF8E5;">ĐỤ MẸ THỨC XÍU XẢ STRESS RỒI NGỦ NGHE HÔN</p>
+      </div>
+      <p class="italic" style="font-size:12px; color:#FFB8E3; line-height:1.5;">Khuya lắm rồi đó, vô đây xả hết áp lực một xíu thôi rồi đắp chăn ngủ thật ngon nghe chưa 🤍</p>
+      <button onclick="dismissMidnightPopup()" style="width:100%; padding:13px; border-radius:16px; font-weight:700; font-size:13px; color:#4A1C24; background:linear-gradient(135deg,#EDF8E5,#E8FFBE,#FFB8E3);">
+        Dạ biết rồi, xả xíu đi ngủ liền 🥺
+      </button>
+    </div>
+  </div>
+
+  <!-- Pet Encouragement Modal -->
+  <div id="pet-card-modal" class="modal-backdrop hidden" style="z-index:65;">
+    <div class="glass-strong flex-col items-center text-center gap-3" style="width:100%; max-width:320px; padding:22px;">
+      <div id="pet-card-emoji" style="font-size:48px;">🐶</div>
+      <p id="pet-card-from" class="text-accent" style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.8px;"></p>
+      <p id="pet-card-msg" class="serif italic" style="font-size:15px; line-height:1.6;"></p>
+      <p id="pet-card-counter" class="text-mut" style="font-size:10px;"></p>
+      <button onclick="closeModal('pet-card-modal')" class="btn-accent w-full" style="padding:11px; font-size:13px;">Cảm ơn bạn nhỏ 🤍</button>
+    </div>
+  </div>
+
+  <!-- Love Custom Text Setup Modal -->
+  <div id="love-setup-modal" class="modal-backdrop hidden">
+    <div class="glass-strong flex-col items-center text-center gap-3" style="width:100%; max-width:320px; padding:22px;">
+      <div style="font-size:38px;">💗</div>
+      <h3 class="serif" style="font-size:18px; font-weight:600;">Góc Yêu Thương</h3>
+      <p class="text-sec" style="font-size:12px;">Nhập dòng chữ bạn muốn bay lên mỗi khi chạm màn hình:</p>
+      <input id="love-text-input" type="text" maxlength="40" value="Yêu Noah" class="input-box text-center" />
+      <div class="flex gap-2 w-full">
+        <button onclick="closeModal('love-setup-modal')" class="btn-ghost" style="flex:1; padding:10px; font-size:12px;">Hủy</button>
+        <button onclick="enterLoveRoom()" class="btn-accent" style="flex:1; padding:10px; font-size:12px;">Bước vào ✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hũ Giấy Modal -->
+  <div id="jar-modal" class="modal-backdrop hidden">
+    <div class="glass-strong flex-col items-center text-center gap-3" style="width:100%; max-width:320px; padding:22px; position:relative;">
+      <button onclick="closeModal('jar-modal')" class="icon-circle" style="position:absolute; top:12px; right:12px; width:28px; height:28px; font-size:12px;">✕</button>
+      <div style="font-size:40px;">🫙</div>
+      <h3 class="serif" style="font-size:18px; font-weight:600;">Hũ Giấy Nhắn Nhủ</h3>
+      <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.16); border-radius:16px; padding:16px; min-height:96px; display:flex; align-items:center; justify-content:center; width:100%;">
+        <p id="jar-note-text" class="serif italic" style="font-size:14px; line-height:1.6;"></p>
+      </div>
+      <button onclick="drawJarNote()" class="btn-accent w-full" style="padding:11px; font-size:13px;">Rút mảnh giấy khác ✨</button>
+    </div>
+  </div>
+
+  <!-- Audio Mixer Modal -->
+  <div id="audio-modal" class="modal-backdrop hidden">
+    <div class="glass-strong flex-col gap-3" style="width:100%; max-width:350px; padding:20px;">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-accent" style="font-size:10px; font-weight:700; text-transform:uppercase;">Web Audio API</p>
+          <h3 class="serif" style="font-size:18px; font-weight:600;">Âm Thanh Chữa Lành</h3>
+        </div>
+        <button onclick="closeModal('audio-modal')" class="icon-circle" style="width:30px; height:30px;">✕</button>
+      </div>
+      <div class="flex-col gap-3">
+        <div>
+          <div class="flex justify-between" style="font-size:12px; margin-bottom:4px;"><span>🎹 Nhạc nền Piano dịu nhẹ</span><span id="vol-piano-lbl" class="text-mut">0%</span></div>
+          <input id="vol-piano" type="range" min="0" max="100" value="0" oninput="setAudioChannel('piano', this.value)" class="soft-range" />
+        </div>
+        <div>
+          <div class="flex justify-between" style="font-size:12px; margin-bottom:4px;"><span>🌧️ Tiếng mưa rơi lất phất</span><span id="vol-rain-lbl" class="text-mut">0%</span></div>
+          <input id="vol-rain" type="range" min="0" max="100" value="0" oninput="setAudioChannel('rain', this.value)" class="soft-range" />
+        </div>
+        <div>
+          <div class="flex justify-between" style="font-size:12px; margin-bottom:4px;"><span>🍃 Tiếng gió đêm êm ả</span><span id="vol-wind-lbl" class="text-mut">0%</span></div>
+          <input id="vol-wind" type="range" min="0" max="100" value="0" oninput="setAudioChannel('wind', this.value)" class="soft-range" />
+        </div>
+        <div>
+          <div class="flex justify-between" style="font-size:12px; margin-bottom:4px;"><span>🔥 Lửa trại tí tách ấm áp</span><span id="vol-fire-lbl" class="text-mut">0%</span></div>
+          <input id="vol-fire" type="range" min="0" max="100" value="0" oninput="setAudioChannel('fire', this.value)" class="soft-range" />
+        </div>
+      </div>
+      <button onclick="muteAllAudio()" class="btn-ghost w-full" style="padding:10px; font-size:12px;">Tắt toàn bộ âm thanh</button>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal-backdrop hidden">
+    <div class="glass-strong flex-col gap-3" style="width:100%; max-width:350px; padding:22px; position:relative;">
+      <button onclick="closeModal('auth-modal')" class="icon-circle" style="position:absolute; top:14px; right:14px; width:30px; height:30px;">✕</button>
+      <div class="text-center">
+        <p class="text-accent" style="font-size:11px; font-weight:700; text-transform:uppercase;">✦ Chào mừng bạn</p>
+        <h3 id="auth-modal-title" class="serif" style="font-size:22px; font-weight:600; margin-top:4px;">Đăng nhập</h3>
+      </div>
+      <div class="flex gap-1" style="background:rgba(0,0,0,0.25); padding:4px; border-radius:14px;">
+        <button id="auth-tab-signin" onclick="setAuthMode('signin')" style="flex:1; padding:8px; border-radius:10px; font-size:12px; font-weight:600; background:rgba(255,255,255,0.2);">Đăng nhập</button>
+        <button id="auth-tab-signup" onclick="setAuthMode('signup')" style="flex:1; padding:8px; border-radius:10px; font-size:12px; font-weight:500; color:var(--text-secondary);">Tạo tài khoản</button>
+      </div>
+      <form onsubmit="handleEmailAuth(event)" class="flex-col gap-2">
+        <div id="auth-name-wrap" class="hidden">
+          <input id="auth-name" type="text" placeholder="Tên hiển thị (bút danh)" class="input-box" />
+        </div>
+        <input id="auth-email" type="email" required placeholder="Địa chỉ Email" class="input-box" />
+        <input id="auth-password" type="password" required minlength="6" placeholder="Mật khẩu (tối thiểu 6 ký tự)" class="input-box" />
+        <p id="auth-error-msg" class="hidden" style="font-size:11px; color:#FFB4C2; background:rgba(160,20,40,0.35); padding:8px 10px; border-radius:10px;"></p>
+        <button id="auth-submit-btn" type="submit" class="btn-accent w-full" style="padding:12px; font-size:13px; margin-top:4px;">Đăng nhập bằng Email</button>
+      </form>
+      <button onclick="handleAppleSignIn()" style="width:100%; padding:11px; border-radius:14px; background:#fff; color:#111; font-weight:700; font-size:13px;"> Tiếp tục với Apple</button>
+      <button onclick="continueAsGuest()" class="btn-ghost w-full" style="padding:10px; font-size:12px;">Khách — chỉ xem giao diện</button>
+    </div>
+  </div>
+
+  <!-- Post Detail & Comments Modal -->
+  <div id="post-modal" class="modal-backdrop hidden">
+    <div class="glass-strong flex-col" style="width:100%; max-width:420px; max-height:86dvh; overflow:hidden;">
+      <div class="flex items-center justify-between" style="padding:14px 16px; border-bottom:1px solid rgba(255,255,255,0.14);">
+        <div id="post-modal-author" class="flex items-center gap-2" style="cursor:pointer;"></div>
+        <button onclick="closeModal('post-modal')" class="icon-circle" style="width:30px; height:30px;">✕</button>
+      </div>
+      <div class="no-scrollbar flex-col gap-3" style="flex:1; overflow-y:auto; padding:16px;">
+        <div id="post-modal-content" class="flex-col gap-2"></div>
+        <div style="border-top:1px solid rgba(255,255,255,0.14); padding-top:12px;">
+          <p class="text-accent" style="font-size:11px; font-weight:700; text-transform:uppercase; margin-bottom:10px;">✦ Lời động viên & Chia sẻ</p>
+          <div id="post-modal-comments" class="flex-col gap-2"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2" style="padding:12px; border-top:1px solid rgba(255,255,255,0.14); background:rgba(0,0,0,0.2);">
+        <input id="comment-input" type="text" placeholder="Gửi một lời nhắn dịu dàng..." class="input-box" style="padding:9px 12px; font-size:13px;" />
+        <button onclick="submitComment()" class="btn-accent" style="padding:9px 14px; font-size:12px; flex-shrink:0;">Gửi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Public Profile Modal (STRICTLY NO DM) -->
+  <div id="public-profile-modal" class="modal-backdrop hidden">
+    <div class="glass-strong flex-col" style="width:100%; max-width:380px; max-height:82dvh; overflow:hidden;">
+      <div class="flex items-center justify-between" style="padding:14px 16px; border-bottom:1px solid rgba(255,255,255,0.14);">
+        <span class="text-accent" style="font-size:11px; font-weight:700; text-transform:uppercase;">Hồ sơ công khai</span>
+        <button onclick="closeModal('public-profile-modal')" class="icon-circle" style="width:30px; height:30px;">✕</button>
+      </div>
+      <div id="public-profile-body" class="no-scrollbar flex-col gap-3" style="flex:1; overflow-y:auto; padding:18px;"></div>
+    </div>
+  </div>
+
+  <!-- Avatar Picker Modal -->
+  <div id="avatar-modal" class="modal-backdrop hidden">
+    <div class="glass-strong flex-col gap-3" style="width:100%; max-width:340px; padding:20px;">
+      <div class="flex items-center justify-between">
+        <h3 class="serif" style="font-size:18px; font-weight:600;">Đổi ảnh đại diện</h3>
+        <button onclick="closeModal('avatar-modal')" class="icon-circle" style="width:30px; height:30px;">✕</button>
+      </div>
+      <label class="btn-ghost text-center" style="display:block; padding:13px; border-style:dashed; cursor:pointer; font-size:13px; font-weight:600;">
+        📷 Tải ảnh từ thiết bị
+        <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+      </label>
+      <p class="text-sec" style="font-size:12px;">Hoặc chọn biểu tượng pastel:</p>
+      <div id="preset-avatar-grid" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="edit-profile-modal" class="modal-backdrop hidden">
+    <div class="glass-strong flex-col gap-3" style="width:100%; max-width:340px; padding:20px;">
+      <div class="flex items-center justify-between">
+        <h3 class="serif" style="font-size:18px; font-weight:600;">Chỉnh sửa hồ sơ</h3>
+        <button onclick="closeModal('edit-profile-modal')" class="icon-circle" style="width:30px; height:30px;">✕</button>
+      </div>
+      <input id="edit-name-input" type="text" maxlength="40" placeholder="Tên hiển thị" class="input-box" />
+      <textarea id="edit-bio-input" rows="3" maxlength="160" placeholder="Tiểu sử dịu dàng..." class="input-box" style="resize:none;"></textarea>
+      <button onclick="saveProfileEdits()" class="btn-accent w-full" style="padding:12px; font-size:13px;">Lưu thay đổi</button>
+    </div>
+  </div>
+
+  <!-- Admin Private Letter Modal (2 Reply Modes + Check Banner) -->
+  <div id="admin-letter-modal" class="modal-backdrop hidden">
+    <div class="admin-sanctuary" style="width:100%; max-width:410px; max-height:88dvh; padding:0; overflow:hidden;">
+      <div class="flex items-center justify-between" style="padding:12px 16px; background:rgba(237,248,229,0.85); border-bottom:1px solid rgba(206,74,74,0.2);">
+        <span class="admin-brick" style="font-size:12px; font-weight:800; text-transform:uppercase;">✦ Tâm thư riêng tư</span>
+        <button onclick="closeModal('admin-letter-modal')" style="width:28px; height:28px; border-radius:50%; background:rgba(206,74,74,0.15); color:#CE4A4A; font-weight:700;">✕</button>
+      </div>
+      <div id="admin-letter-body" class="no-scrollbar flex-col gap-3" style="flex:1; overflow-y:auto; padding:14px;"></div>
+    </div>
+  </div>
+
+  <!-- Admin <-> User 1-on-1 Private Care Chat Modal -->
+  <div id="care-chat-modal" class="modal-backdrop hidden">
+    <div class="glass-strong flex-col" style="width:100%; max-width:410px; height:80dvh; overflow:hidden;">
+      <div class="flex items-center justify-between" style="padding:14px 16px; border-bottom:1px solid rgba(255,255,255,0.14);">
+        <div>
+          <p style="font-size:10px; font-weight:700; color:#FFE0B2; text-transform:uppercase;">💌 Góc tâm sự riêng 1-1</p>
+          <h3 id="care-chat-title" class="serif" style="font-size:15px; font-weight:600;">Lời hỏi thăm từ Chủ Web</h3>
+        </div>
+        <button onclick="closeModal('care-chat-modal')" class="icon-circle" style="width:30px; height:30px;">✕</button>
+      </div>
+      <div id="care-chat-messages" class="no-scrollbar flex-col gap-2" style="flex:1; overflow-y:auto; padding:14px;"></div>
+      <div id="care-admin-prompts" class="hidden" style="padding:8px 14px; border-top:1px solid rgba(255,255,255,0.1); background:rgba(0,0,0,0.18);">
+        <button onclick="fillGentleCarePrompt()" style="font-size:11px; color:#FFE0B2; text-decoration:underline;">✦ Chèn câu hỏi thăm dịu dàng gợi ý</button>
+      </div>
+      <div class="flex items-center gap-2" style="padding:12px; border-top:1px solid rgba(255,255,255,0.14); background:rgba(0,0,0,0.24);">
+        <input id="care-chat-input" type="text" placeholder="Nhắn một lời dịu dàng..." class="input-box" style="padding:9px 12px; font-size:13px;" />
+        <button onclick="sendCareMessage()" class="btn-accent" style="padding:9px 14px; font-size:12px; flex-shrink:0;">Gửi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seal Overlay -->
+  <div id="seal-overlay" class="modal-backdrop hidden">
+    <div class="glass-strong flex-col items-center text-center gap-3" style="width:100%; max-width:300px; padding:26px;">
+      <div style="font-size:44px;">💌</div>
+      <h3 class="serif" style="font-size:20px; font-weight:600;">Thư đã được niêm phong</h3>
+      <p id="seal-message" class="text-sec" style="font-size:12px; line-height:1.55;"></p>
+      <button onclick="closeModal('seal-overlay')" class="btn-accent w-full" style="padding:11px; font-size:13px;">Đóng</button>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden" style="z-index:75;">
+    <div class="glass-strong flex-col items-center text-center gap-3" style="width:100%; max-width:300px; padding:22px;">
+      <p id="confirm-text" style="font-size:13px; line-height:1.5;"></p>
+      <div class="flex gap-2 w-full">
+        <button onclick="closeModal('confirm-modal')" class="btn-ghost" style="flex:1; padding:10px; font-size:12px;">Hủy</button>
+        <button id="confirm-ok-btn" style="flex:1; padding:10px; border-radius:14px; background:#CE4A4A; color:#fff; font-weight:700; font-size:12px;">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="glass-strong toast-box hidden"></div>
+
+  <!-- =====================================================================
+       7. VANILLA JAVASCRIPT (NO TOP-LEVEL MODULE IMPORTS)
+       ===================================================================== -->
+  <script>
+  (function() {
+    'use strict';
+
+    // =========================================================================
+    // FIREBASE CONFIG (Replace with your real Firebase Project keys on GitHub)
+    // =========================================================================
+    const ADMIN_EMAIL = 'nguyenngocminhanhhh21@gmail.com';
+    const APP_ID = 'lang-nghe-pwa-v4';
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    let fb = null;
+    let useLocalMode = true;
+
+    // Safe Storage Wrapper (works even in strict sandboxed iframes)
+    const memStore = {};
+    const store = {
+      read(key, fallback) {
+        const k = APP_ID + '_' + key;
+        try {
+          const raw = localStorage.getItem(k);
+          return raw !== null ? JSON.parse(raw) : (memStore[k] !== undefined ? memStore[k] : fallback);
+        } catch (e) {
+          return memStore[k] !== undefined ? memStore[k] : fallback;
+        }
+      },
+      write(key, val) {
+        const k = APP_ID + '_' + key;
+        memStore[k] = val;
+        try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {}
+      }
+    };
+
+    // =========================================================================
+    // CONSTANTS & SAMPLE DATA
+    // =========================================================================
+    const THEME_META = {
+      'suong-som': { name: 'Sương Sớm', color: '#303633' },
+      'chang-vang': { name: 'Chạng Vạng', color: '#17183B' },
+      'nhung-hong': { name: 'Nhung Hồng', color: '#4C3549' }
+    };
+
+    const STAMPS = [
+      { id: 'Mệt nhẹ', icon: '🌧️' },
+      { id: 'Vỡ òa', icon: '💧' },
+      { id: 'Lơ lửng', icon: '🌫️' },
+      { id: 'Nhớ nhung', icon: '🌙' },
+      { id: 'Bình yên', icon: '🌿' },
+      { id: 'Áp lực', icon: '📚' }
+    ];
+
+    const PRESET_AVATARS = [
+      { bg: '#8BE8CB', emoji: '🌙' }, { bg: '#FFB49A', emoji: '🌸' },
+      { bg: '#FF7099', emoji: '🦋' }, { bg: '#888DA7', emoji: '☁️' },
+      { bg: '#9C7A97', emoji: '✨' }, { bg: '#7EA2AA', emoji: '🌿' },
+      { bg: '#DF367C', emoji: '🌷' }, { bg: '#A11692', emoji: '🪐' }
+    ];
+
+    const EMOTIONS = [
+      { id: 'love', label: 'Yêu', icon: '💗' },
+      { id: 'sad', label: 'Buồn', icon: '🌧️' },
+      { id: 'disappointed', label: 'Thất vọng', icon: '🐭' },
+      { id: 'lonely', label: 'Cô đơn', icon: '✨' },
+      { id: 'anxious', label: 'Lo âu', icon: '🫧' },
+      { id: 'tired', label: 'Mệt mỏi', icon: '🌬️' },
+      { id: 'angry', label: 'Bực bội', icon: '☁️' },
+      { id: 'happy', label: 'Vui vẻ', icon: '🎉' },
+      { id: 'peaceful', label: 'Bình yên', icon: '🌊' }
+    ];
+
+    const DEFAULT_JAR_NOTES = [
+      'Hôm nay bạn đã làm rất tốt rồi. Không cần cố gắng thêm nữa đâu, nghỉ ngơi thôi.',
+      'Mọi cơn mưa rồi cũng sẽ tạnh, và bạn xứng đáng với một bầu trời thật trong.',
+      'Thả lỏng đôi vai xuống, hít một hơi thật sâu và thở ra nhẹ nhàng nhé.',
+      'Bạn không hề cô đơn. Luôn có một góc nhỏ ở đây chờ lắng nghe bạn.',
+      'Cho phép bản thân yếu đuối một chút không có nghĩa là bạn thất bại đâu.',
+      'Chậm lại một nhịp cũng chẳng sao cả, cuộc đời không phải là cuộc đua.',
+      'Đề khó quá thì gấp sách lại uống ngụm nước, mai đầu óc tỉnh táo rồi cày tiếp nha.',
+      'Ngày mai sẽ là một trang giấy trắng tinh khôi, tối nay cứ ngủ thật ngon nhé.',
+      'Nếu thế giới ngoài kia ồn ào quá, cứ trốn vào đây ngồi một lát cũng được.',
+      'Những điều tử tế và ấm áp đang trên đường tìm đến bạn rồi đó.',
+      'Cảm ơn bạn vì hôm nay vẫn dịu dàng bước tiếp dù lòng có hơi nặng.',
+      'Đừng so sánh chặng đường của mình với bất kỳ ai khác nhé.',
+      'Một giấc ngủ ngon đôi khi là liều thuốc chữa lành tốt nhất.',
+      'Mọi áp lực rồi cũng sẽ trở thành kỷ niệm đẹp khi bạn nhìn lại.',
+      'Hãy tự khen mình một câu vì đã vượt qua ngày hôm nay nha 🤍',
+      'Trái tim bạn xứng đáng được đối xử thật nhẹ nhàng.',
+      'Uống một cốc nước ấm và vươn vai một cái nào!',
+      'Dù điểm số ra sao, giá trị của bạn vẫn luôn trọn vẹn.',
+      'Có người vẫn luôn âm thầm thương và mong bạn bình an đó.',
+      'Khóc một chút cho nhẹ lòng rồi mỉm cười tiếp nhé ✨'
+    ];
+
+    const PET_VISITORS = [
+      { id: 'corgi', emoji: '🐶', name: 'Cún Corgi' },
+      { id: 'cat', emoji: '🐱', name: 'Mèo Mướp' },
+      { id: 'rabbit', emoji: '🐰', name: 'Thỏ Trắng' },
+      { id: 'fox', emoji: '🦊', name: 'Cáo Nhỏ' },
+      { id: 'panda', emoji: '🐼', name: 'Gấu Trúc' },
+      { id: 'squirrel', emoji: '🐿️', name: 'Sóc Nhỏ' },
+      { id: 'penguin', emoji: '🐧', name: 'Chim Cánh Cụt' },
+      { id: 'seal', emoji: '🦭', name: 'Hải Cẩu' }
+    ];
+
+    const DEFAULT_PET_QUOTES = {
+      corgi: [
+        'Gâu! Mình ngồi cạnh bạn nãy giờ rồi đó. Uống một ngụm nước ấm rồi thả lỏng vai nhé!',
+        'Mình luôn ở đây cổ vũ bạn bằng cả hai bàn chân ngắn xíu này nè!',
+        'Hôm nay bạn đã làm rất tốt rồi, xả stress một chút rồi nghỉ ngơi nha!',
+        'Đừng để những lo âu làm mờ nụ cười xinh của bạn nhé!'
+      ],
+      cat: [
+        'Meo~ Bạn đã ngắm cảnh thật lâu, hẳn hôm nay có nhiều suy nghĩ lắm. Cứ để gió cuốn bớt đi nha.',
+        'Mình mang đến cho bạn một cái dụi đầu thật mềm. Mọi chuyện khó khăn rồi sẽ dần qua thôi.',
+        'Nếu đầu óc đang quá tải, nhắm mắt lại 10 giây và chỉ nghe tiếng nhạc thôi nhé.',
+        'Ngủ một giấc thật sâu như mèo lười cũng là một cách yêu thương bản thân đó.'
+      ],
+      rabbit: [
+        'Đừng tự trách bản thân nữa nhé, ngay cả mặt trăng cũng có những ngày khuyết mà vẫn rất đẹp.',
+        'Bạn đã đi qua 100% những ngày tồi tệ nhất trước đây rồi, hôm nay cũng sẽ ổn thôi.',
+        'Không cần phải giải quyết tất cả mọi thứ ngay lúc này. Nghỉ một chút cũng là đang tiến lên đó.',
+        'Mình tặng bạn một cái ôm bông xù thật ấm áp nè 🤍'
+      ],
+      fox: [
+        'Cảm ơn bạn vì đã luôn cố gắng, ngay cả khi chẳng ai nhìn thấy sự nỗ lực thầm lặng ấy.',
+        'Một bông hoa không cần phải đua nở với bông hoa bên cạnh. Bạn có nhịp độ riêng của mình.',
+        'Thỉnh thoảng lạc lối một chút cũng tốt, biết đâu bạn sẽ thấy một khung cảnh thật đẹp.',
+        'Sự dịu dàng của bạn là điều quý giá nhất, đừng đánh mất nó nhé.'
+      ],
+      panda: [
+        'Hôm nay bạn có ăn uống đầy đủ không? Nhớ thương lấy cơ thể nhỏ bé của mình nhé.',
+        'Có những nỗi buồn chỉ cần được ngồi yên bên cạnh, không cần phải vội vàng xua đi đâu.',
+        'Hãy tự ôm lấy mình một cái nhé, bạn đã vất vả hơn bạn nghĩ rất nhiều đó.',
+        'Cứ chậm rãi thôi, gấu trúc cũng sống thong thả mà vẫn đáng yêu đó!'
+      ],
+      squirrel: [
+        'Bầu trời dù có nhiều mây xám đến đâu, phía trên tầng mây vẫn luôn là nắng ấm.',
+        'Mình cào nhẹ màn hình chỉ để nhắc rằng: sự hiện diện của bạn trên đời này rất đáng quý.',
+        'Một bước nhỏ mỗi ngày cũng đủ đưa bạn đến những nơi thật ấm áp.',
+        'Mình cất giấu chút niềm vui nhỏ xíu này dành riêng cho bạn nè ✨'
+      ],
+      penguin: [
+        'Đừng lo lắng quá nhiều về ngày mai, hãy để trái tim được nghỉ ngơi trọn vẹn phút giây này.',
+        'Bạn xứng đáng được lắng nghe, được yêu thương và được đối xử thật dịu dàng.',
+        'Nếu nước mắt muốn rơi thì cứ để nó rơi, khóc xong lòng sẽ nhẹ đi nhiều lắm.',
+        'Dù trời có lạnh đến đâu, vẫn luôn có một ngọn đèn ấm chờ bạn trở về.'
+      ],
+      seal: [
+        'Ánh sáng dịu nhẹ nhất thường xuất hiện vào những lúc màn đêm tĩnh lặng nhất.',
+        'Đừng mang gánh nặng của hôm qua vào giấc ngủ của tối nay nhé bạn ơi.',
+        'Bạn không cần phải mạnh mẽ suốt cả ngày đâu, ở đây bạn được phép mềm yếu.',
+        'Thở ra thật nhẹ nào, mọi chuyện rồi sẽ ổn thỏa cả thôi 🌊'
+      ]
+    };
+
+    const SEASONS_CATALOG = [
+      { id: 'xuan', name: 'Mùa Xuân', icon: '🌸', bg: 'linear-gradient(180deg,#2c1e34 0%,#693b58 52%,#d68c9a 100%)', line: 'Gió xuân khẽ lay cành đào, mang theo chút dịu dàng cho lòng bạn.', chords: [[261.6,329.6,392],[293.7,349.2,440],[246.9,329.6,392]] },
+      { id: 'ha', name: 'Mùa Hạ', icon: '☀️', bg: 'linear-gradient(180deg,#122b40 0%,#1f5a73 55%,#5fa8b5 100%)', line: 'Đêm hạ trong veo với tiếng gió mát lành và vài đốm sáng nhỏ.', chords: [[293.7,370,440],[329.6,392,493.9],[261.6,329.6,392]] },
+      { id: 'thu', name: 'Mùa Thu', icon: '🍂', bg: 'linear-gradient(180deg,#2b1c1a 0%,#6e3b2e 55%,#c47a4a 100%)', line: 'Lá thu rơi thật chậm, như nhắc bạn hãy thả lỏng nhịp thở của mình.', chords: [[220,261.6,329.6],[196,246.9,293.7],[174.6,220,261.6]] },
+      { id: 'dong', name: 'Mùa Đông', icon: '❄️', bg: 'linear-gradient(180deg,#101726 0%,#24344d 55%,#4a6580 100%)', line: 'Trời se lạnh một chút để thấy vòng tay và hơi ấm đáng quý biết bao.', chords: [[261.6,311.1,392],[233.1,293.7,349.2],[196,246.9,293.7]] },
+      { id: 'tet', name: 'Tết Nguyên Đán', icon: '🧧', bg: 'linear-gradient(180deg,#3b0d15 0%,#7a1c24 55%,#c94a38 100%)', line: 'Chúc năm mới bình an, mọi muộn phiền năm cũ nhẹ nhàng ở lại phía sau.', chords: [[261.6,329.6,392,523.3],[293.7,392,440]] },
+      { id: 'valentine', name: 'Lễ Tình Nhân 14/2', icon: '💝', bg: 'linear-gradient(180deg,#301324 0%,#7a2549 55%,#d46286 100%)', line: 'Trước khi yêu thương thế giới, hãy luôn yêu thương chính mình thật nhiều.', chords: [[261.6,329.6,392],[220,261.6,329.6]] },
+      { id: 'trung-thu', name: 'Tết Trung Thu', icon: '🏮', bg: 'linear-gradient(180deg,#0f152e 0%,#262d59 55%,#6b4c6e 100%)', line: 'Trăng rằm tròn vành vạnh, gửi theo đèn trời những điều ước bình yên.', chords: [[293.7,349.2,440],[261.6,329.6,392]] },
+      { id: 'halloween', name: 'Halloween 31/10', icon: '🎃', bg: 'linear-gradient(180deg,#161124 0%,#3a2247 55%,#7d4427 100%)', line: 'Đêm huyền bí nhưng thật ấm áp bên ánh nến nhỏ lung linh.', chords: [[220,261.6,329.6],[196,233.1,293.7]] },
+      { id: 'giang-sinh', name: 'Giáng Sinh 24/12', icon: '🎄', bg: 'linear-gradient(180deg,#122620 0%,#1f4a3c 55%,#5c262e 100%)', line: 'Tuyết rơi nhè nhẹ ngoài ô cửa, chúc bạn một mùa Giáng Sinh an lành.', chords: [[261.6,329.6,392],[349.2,440,523.3]] }
+    ];
+
+    function makeAvatarSvg(bg, emoji) {
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='${bg}'/><text x='50' y='63' font-size='44' text-anchor='middle'>${emoji}</text></svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+    const DEFAULT_AVATAR = makeAvatarSvg('#8BE8CB', '🌙');
+
+    // =========================================================================
+    // APP STATE
+    // =========================================================================
+    let currentTheme = store.read('theme', 'suong-som');
+    let currentUser = null;
+    let isGuest = true;
+    let isAdmin = false;
+    let currentTab = 'home';
+    let selectedStamp = STAMPS[3];
+    let selectedPrivacy = 'private';
+    let authMode = 'signin';
+    let profileSubTab = 'public';
+    let adminFilter = 'letters';
+    let selectedAdminPetId = 'corgi';
+    let activePostId = null;
+    let activeCareChatUid = null;
+    let introActive = true;
+
+    let profilesMap = {};
+    let publicPosts = [];
+    let publicComments = [];
+    let privateLetters = [];
+    let voidLetters = [];
+    let petQuotesMap = JSON.parse(JSON.stringify(DEFAULT_PET_QUOTES));
+    let careAlerts = [];
+    let careChats = [];
+    let customJarNotes = [];
+
+    // Hug & Emotion state
+    let hugCount = store.read('hugCount_' + new Date().toDateString(), 0);
+    let hugHoldTimer = null;
+    let loveCustomText = store.read('loveText', 'Yêu Noah');
+    let customLoveImg = store.read('customLoveImg', '');
+    let customDisappointedImg = store.read('customDisappointedImg', '');
+    let activeEmotionId = null;
+    let emotionRaf = null;
+
+    // 4 Seasons & 2-Hour Online Tracking
+    let seasonSpaceOpen = false;
+    let seasonOverrideId = null;
+    let seasonStaySeconds = 0;
+    let seasonStayInterval = null;
+    let petVisitorIndex = store.read('petVisitorIndex', 0);
+    let currentPetShowing = null;
+    let seasonRaf = null;
+    let seasonMusicPlaying = false;
+    let seasonMusicTimer = null;
+    let totalOnlineSeconds = 0;
+    let twoHourAlertSent = false;
+
+    // =========================================================================
+    // VIETNAM TIME (UTC+7) & REAL-TIME SEASON DETECTION
+    // =========================================================================
+    function getVietnamNow() {
+      const now = new Date();
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      return new Date(utc + 7 * 3600000);
+    }
+
+    function updateTimeGreetings() {
+      const h = getVietnamNow().getHours();
+      let introMsg = 'Hôm nay vất vả rồi, thả vai xuống thở một hơi dài nhé...';
+      let homeTitle = 'Hôm nay lòng bạn thế nào?';
+      if (h >= 5 && h < 11) {
+        introMsg = 'Chào buổi sáng dịu dàng, mong hôm nay sẽ đối xử tốt với bạn ☀️';
+        homeTitle = 'Chào buổi sáng, hôm nay bạn thấy sao?';
+      } else if (h >= 11 && h < 18) {
+        introMsg = 'Buổi chiều hơi mệt rồi đúng không? Nghỉ tay một xíu nhé 🌿';
+        homeTitle = 'Chiều nay có chuyện gì muốn kể không?';
+      } else if (h >= 18 && h < 23) {
+        introMsg = 'Một ngày dài đã qua rồi, để hết nặng lòng lại đây nha 🌙';
+        homeTitle = 'Tối nay lòng bạn có nhẹ nhõm không?';
+      } else {
+        introMsg = 'Khuya rồi mà đầu óc vẫn chưa chịu nghỉ hả? Ngồi đây một chút nhé ✨';
+        homeTitle = 'Đêm muộn rồi, có điều gì làm bạn thao thức?';
+      }
+      const ig = document.getElementById('intro-time-greeting');
+      const ht = document.getElementById('home-greeting-title');
+      if (ig) ig.textContent = introMsg;
+      if (ht) ht.textContent = homeTitle;
+    }
+
+    function detectVietnamRealTimeSeason() {
+      const vn = getVietnamNow();
+      const m = vn.getMonth() + 1;
+      const d = vn.getDate();
+      if ((m === 1 && d >= 20) || (m === 2 && d <= 10)) return SEASONS_CATALOG.find(s => s.id === 'tet');
+      if (m === 2 && d === 14) return SEASONS_CATALOG.find(s => s.id === 'valentine');
+      if (m === 9 && d >= 10 && d <= 25) return SEASONS_CATALOG.find(s => s.id === 'trung-thu');
+      if (m === 10 && d >= 29) return SEASONS_CATALOG.find(s => s.id === 'halloween');
+      if (m === 12 && d >= 20 && d <= 26) return SEASONS_CATALOG.find(s => s.id === 'giang-sinh');
+      if (m >= 2 && m <= 4) return SEASONS_CATALOG.find(s => s.id === 'xuan');
+      if (m >= 5 && m <= 7) return SEASONS_CATALOG.find(s => s.id === 'ha');
+      if (m >= 8 && m <= 10) return SEASONS_CATALOG.find(s => s.id === 'thu');
+      return SEASONS_CATALOG.find(s => s.id === 'dong');
+    }
+
+    // =========================================================================
+    // WEB AUDIO API ENGINE (ZERO EXTERNAL FILES, SAFE GUARDS)
+    // =========================================================================
+    let audioCtx = null;
+    const audioNodes = { rain: null, wind: null, fire: null };
+    let pianoTimer = null;
+    let pianoVol = 0;
+
+    function ensureAudioCtx() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      } catch (e) { return null; }
+    }
+
+    function playSoftPianoNote(ctx, freq, gainPeak) {
+      try {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        g.gain.setValueAtTime(0.0001, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(Math.max(0.001, gainPeak * 0.14), ctx.currentTime + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 3.2);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 3.3);
+      } catch (e) {}
+    }
+
+    function createNoiseNode(ctx, type) {
+      const bufferSize = ctx.sampleRate * 2;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let lastOut = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        if (type === 'rain') { data[i] = (lastOut + 0.04 * white) / 1.04; lastOut = data[i]; data[i] *= 2.5; }
+        else if (type === 'wind') { data[i] = (lastOut + 0.015 * white) / 1.015; lastOut = data[i]; data[i] *= 3.2; }
+        else { data[i] = Math.random() > 0.996 ? (Math.random() * 2 - 1) * 1.4 : white * 0.08; }
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buffer; src.loop = true;
+      const filter = ctx.createBiquadFilter();
+      filter.type = type === 'fire' ? 'bandpass' : 'lowpass';
+      filter.frequency.value = type === 'rain' ? 1100 : (type === 'wind' ? 420 : 1600);
+      const gain = ctx.createGain();
+      gain.gain.value = 0;
+      src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+      src.start();
+      return { src, gain };
+    }
+
+    window.setAudioChannel = function(ch, val) {
+      const v = Number(val) / 100;
+      const lbl = document.getElementById('vol-' + ch + '-lbl');
+      if (lbl) lbl.textContent = val + '%';
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+
+      if (ch === 'piano') {
+        pianoVol = v;
+        if (v > 0 && !pianoTimer) {
+          const notes = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3];
+          pianoTimer = setInterval(() => {
+            if (pianoVol > 0) playSoftPianoNote(ctx, notes[Math.floor(Math.random() * notes.length)], pianoVol);
+          }, 2200);
+        } else if (v === 0 && pianoTimer) {
+          clearInterval(pianoTimer); pianoTimer = null;
+        }
+      } else {
+        if (!audioNodes[ch]) audioNodes[ch] = createNoiseNode(ctx, ch);
+        audioNodes[ch].gain.gain.setTargetAtTime(v * 0.22, ctx.currentTime, 0.1);
+      }
+    };
+
+    window.muteAllAudio = function() {
+      ['piano', 'rain', 'wind', 'fire'].forEach(ch => {
+        const el = document.getElementById('vol-' + ch);
+        if (el) el.value = 0;
+        window.setAudioChannel(ch, 0);
+      });
+      showToast('Đã tắt toàn bộ âm thanh 🔇');
+    };
+
+    function playBubblePopSound() {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      try {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(780, ctx.currentTime + 0.08);
+        g.gain.setValueAtTime(0.14, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.11);
+      } catch (e) {}
+    }
+
+    function playPetScratchSound() {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      try {
+        [0, 0.14].forEach(delay => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, ctx.currentTime + delay);
+          osc.frequency.exponentialRampToValueAtTime(280, ctx.currentTime + delay + 0.07);
+          g.gain.setValueAtTime(0.06, ctx.currentTime + delay);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.08);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + 0.09);
+        });
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // CANVAS 1: INTRO (FALLING WHITE FEATHERS + GRACEFUL SWANS ON WATER)
+    // =========================================================================
+    const introCanvas = document.getElementById('intro-canvas');
+    const ictx = introCanvas.getContext('2d');
+    let feathers = [];
+    let swans = [];
+
+    function initIntroScene() {
+      introCanvas.width = window.innerWidth;
+      introCanvas.height = window.innerHeight;
+      feathers = Array.from({ length: 24 }, () => ({
+        x: Math.random() * introCanvas.width,
+        y: Math.random() * introCanvas.height,
+        len: 12 + Math.random() * 14,
+        vy: 0.35 + Math.random() * 0.55,
+        sway: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI
+      }));
+      swans = [
+        { x: introCanvas.width * 0.28, dir: 1, speed: 0.35, scale: 1 },
+        { x: introCanvas.width * 0.72, dir: -1, speed: 0.28, scale: 0.85 }
+      ];
+    }
+
+    function drawSwan(ctx, x, y, dir, scale, t) {
+      ctx.save();
+      ctx.translate(x, y + Math.sin(t * 2 + x * 0.02) * 2.5);
+      ctx.scale(dir * scale, scale);
+      // Water ripple underneath
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.ellipse(0, 14, 34 + Math.sin(t * 3) * 4, 5, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      // Body
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.beginPath();
+      ctx.ellipse(-2, 6, 22, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Wing curve
+      ctx.fillStyle = 'rgba(240,248,255,0.85)';
+      ctx.beginPath();
+      ctx.ellipse(-6, 2, 15, 7, -0.25, 0, Math.PI * 2);
+      ctx.fill();
+      // Graceful S-neck & head
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(14, 4);
+      ctx.bezierCurveTo(22, -6, 12, -20, 22, -22);
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(23, -22, 4.2, 0, Math.PI * 2); ctx.fill();
+      // Tiny beak
+      ctx.fillStyle = '#FFB49A';
+      ctx.beginPath(); ctx.moveTo(27, -22); ctx.lineTo(32, -20.5); ctx.lineTo(27, -19.5); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+
+    function animateIntro() {
+      if (!introActive) return;
+      const w = introCanvas.width, h = introCanvas.height;
+      const t = performance.now() * 0.001;
+      ictx.clearRect(0, 0, w, h);
+
+      // Shimmering water band at bottom
+      const waterY = h - 76;
+      const wg = ictx.createLinearGradient(0, waterY, 0, h);
+      wg.addColorStop(0, 'rgba(255,255,255,0.06)');
+      wg.addColorStop(1, 'rgba(255,255,255,0.22)');
+      ictx.fillStyle = wg;
+      ictx.fillRect(0, waterY, w, 76);
+
+      // Swans
+      swans.forEach(s => {
+        s.x += s.speed * s.dir;
+        if (s.x > w - 45) s.dir = -1;
+        if (s.x < 45) s.dir = 1;
+        drawSwan(ictx, s.x, waterY + 12, s.dir, s.scale, t);
+      });
+
+      // Gently falling white feathers
+      feathers.forEach(f => {
+        f.sway += 0.018;
+        f.y += f.vy;
+        f.x += Math.sin(f.sway) * 0.65;
+        if (f.y > h + 20) { f.y = -20; f.x = Math.random() * w; }
+        ictx.save();
+        ictx.translate(f.x, f.y);
+        ictx.rotate(Math.sin(f.sway) * 0.6 + f.rot);
+        ictx.fillStyle = 'rgba(255,255,255,0.72)';
+        ictx.beginPath();
+        ictx.ellipse(0, 0, f.len, f.len * 0.28, 0, 0, Math.PI * 2);
+        ictx.fill();
+        ictx.restore();
+      });
+
+      requestAnimationFrame(animateIntro);
+    }
+
+    // =========================================================================
+    // CANVAS 2: GLOBAL THEME AMBIENT ANIMATIONS (3 THEMES)
+    // =========================================================================
+    const ambCanvas = document.getElementById('ambient-canvas');
+    const actx = ambCanvas.getContext('2d');
+    let ambParticles = [];
+
+    function initAmbientParticles() {
+      ambCanvas.width = window.innerWidth;
+      ambCanvas.height = window.innerHeight;
+      ambParticles = Array.from({ length: 34 }, () => ({
+        x: Math.random() * ambCanvas.width,
+        y: Math.random() * ambCanvas.height,
+        r: 2 + Math.random() * 4.5,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        phase: Math.random() * Math.PI * 2,
+        star: Math.random() > 0.55
+      }));
+    }
+
+    function drawFourPointStar(ctx, x, y, r, alpha, color) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.quadraticCurveTo(x, y, x, y + r);
+      ctx.quadraticCurveTo(x, y, x - r, y);
+      ctx.quadraticCurveTo(x, y, x, y - r);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateAmbient() {
+      const w = ambCanvas.width, h = ambCanvas.height;
+      actx.clearRect(0, 0, w, h);
+      ambParticles.forEach(p => {
+        p.phase += 0.025;
+        const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(p.phase));
+        if (currentTheme === 'suong-som') {
+          p.x += p.vx + Math.sin(p.phase) * 0.25;
+          p.y += p.vy - 0.15;
+          if (p.y < -15) p.y = h + 15;
+          if (p.star) drawFourPointStar(actx, p.x, p.y, p.r * 1.8, alpha, '#8BE8CB');
+          else { actx.fillStyle = `rgba(139,232,203,${alpha})`; actx.beginPath(); actx.arc(p.x, p.y, p.r * 0.7, 0, Math.PI * 2); actx.fill(); }
+        } else if (currentTheme === 'chang-vang') {
+          p.x += 0.12; p.y += 0.06;
+          if (p.x > w + 15) p.x = -15;
+          if (p.y > h + 15) p.y = -15;
+          drawFourPointStar(actx, p.x, p.y, p.r * 1.4, alpha, p.star ? '#F2F5EA' : '#FFB49A');
+        } else {
+          p.y += 0.5 + p.r * 0.08;
+          p.x += Math.sin(p.phase) * 0.55;
+          if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
+          actx.save();
+          actx.translate(p.x, p.y);
+          actx.rotate(p.phase * 0.6);
+          actx.fillStyle = p.star ? `rgba(255,112,153,${alpha * 0.75})` : `rgba(255,209,223,${alpha * 0.35})`;
+          actx.beginPath();
+          if (p.star) actx.ellipse(0, 0, p.r * 1.6, p.r * 0.8, 0, 0, Math.PI * 2);
+          else actx.arc(0, 0, p.r * 2.2, 0, Math.PI * 2);
+          actx.fill();
+          actx.restore();
+        }
+      });
+      requestAnimationFrame(animateAmbient);
+    }
+
+    window.setTheme = function(themeId) {
+      if (!THEME_META[themeId]) return;
+      currentTheme = themeId;
+      store.write('theme', themeId);
+      document.documentElement.setAttribute('data-theme', themeId);
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', THEME_META[themeId].color);
+      const lbl = document.getElementById('header-theme-name');
+      if (lbl) lbl.textContent = THEME_META[themeId].name;
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === themeId);
+      });
+    };
+
+    // =========================================================================
+    // NAVIGATION, MODALS, TOAST & AFTER-24H POPUP
+    // =========================================================================
+    function checkAfterMidnightPopup(force) {
+      const h = getVietnamNow().getHours();
+      if (force || (h >= 0 && h < 5)) openModal('midnight-popup');
+    }
+    window.previewMidnightPopup = function() { checkAfterMidnightPopup(true); };
+    window.dismissMidnightPopup = function() { closeModal('midnight-popup'); };
+
+    window.enterApp = function() {
+      ensureAudioCtx();
+      const intro = document.getElementById('intro-screen');
+      const shell = document.getElementById('app-shell');
+      intro.classList.add('fade-out');
+      setTimeout(() => {
+        introActive = false;
+        intro.classList.add('hidden');
+        shell.classList.add('ready');
+        checkAfterMidnightPopup(false);
+      }, 600);
+    };
+
+    window.switchTab = function(tab) {
+      if (tab === 'admin' && !isAdmin) return;
+      currentTab = tab;
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+      const view = document.getElementById('view-' + tab);
+      if (view) view.classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const nav = document.getElementById('nav-' + tab);
+      if (nav) nav.classList.add('active');
+      const sc = document.getElementById('main-scroll');
+      if (sc) sc.scrollTop = 0;
+    };
+
+    window.openModal = function(id) { const el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
+    window.closeModal = function(id) { const el = document.getElementById(id); if (el) el.classList.add('hidden'); };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.remove('hidden');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    function showConfirm(text, onOk) {
+      document.getElementById('confirm-text').textContent = text;
+      document.getElementById('confirm-ok-btn').onclick = function() { closeModal('confirm-modal'); onOk(); };
+      openModal('confirm-modal');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function formatDateVN(ts) {
+      const d = ts ? new Date(ts) : new Date();
+      return d.toLocaleDateString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    // =========================================================================
+    // HŨ GIẤY NHẮN NHỦ
+    // =========================================================================
+    window.openJarModal = function() { window.drawJarNote(); openModal('jar-modal'); };
+    window.drawJarNote = function() {
+      const pool = DEFAULT_JAR_NOTES.concat(customJarNotes.map(n => n.text));
+      const note = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('jar-note-text').textContent = '“' + note + '”';
+    };
+
+    // =========================================================================
+    // GÓC ÔM & 9 EMOTIONS INTERACTIVE ROOMS
+    // =========================================================================
+    function renderEmotionGrid() {
+      document.getElementById('hug-count-num').textContent = hugCount;
+      document.getElementById('emotion-grid').innerHTML = EMOTIONS.map(e =>
+        `<button onclick="openEmotion('${e.id}')" class="btn-ghost flex-col items-center gap-1" style="padding:12px 6px;">
+          <span style="font-size:20px;">${e.icon}</span>
+          <span class="text-sec" style="font-size:11px; font-weight:600;">${e.label}</span>
+        </button>`
+      ).join('');
+    }
+
+    window.startHugPress = function(e) {
+      if (e) e.preventDefault();
+      triggerHugEffect();
+      clearInterval(hugHoldTimer);
+      hugHoldTimer = setInterval(triggerHugEffect, 900);
+    };
+    window.endHugPress = function() { clearInterval(hugHoldTimer); hugHoldTimer = null; };
+
+    function triggerHugEffect() {
+      hugCount++;
+      store.write('hugCount_' + new Date().toDateString(), hugCount);
+      document.getElementById('hug-count-num').textContent = hugCount;
+      if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {}
+      const phrases = ['Ôm bạn thật chặt nhé 🤍', 'Không sao đâu, có mình ở đây rồi', 'Hôm nay bạn đã vất vả nhiều rồi...', 'Cứ tựa vào đây một chút nha ✨', 'Mọi chuyện rồi sẽ dịu lại thôi'];
+      document.getElementById('hug-status-text').textContent = phrases[hugCount % phrases.length];
+      const wrap = document.getElementById('hug-orb-container');
+      const ring = document.createElement('div');
+      ring.className = 'hug-ripple';
+      wrap.appendChild(ring);
+      setTimeout(() => ring.remove(), 1100);
+    }
+
+    window.openEmotion = function(id) {
+      if (id === 'love') {
+        document.getElementById('love-text-input').value = loveCustomText;
+        openModal('love-setup-modal');
+        return;
+      }
+      launchEmotionRoom(id);
+    };
+
+    window.enterLoveRoom = function() {
+      loveCustomText = document.getElementById('love-text-input').value.trim() || 'Yêu Noah';
+      store.write('loveText', loveCustomText);
+      closeModal('love-setup-modal');
+      launchEmotionRoom('love');
+    };
+
+    window.handleEmotionImageUpload = function(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        if (activeEmotionId === 'love') {
+          customLoveImg = ev.target.result; store.write('customLoveImg', customLoveImg);
+          const img = document.getElementById('love-main-img'); if (img) img.src = customLoveImg;
+        } else if (activeEmotionId === 'disappointed') {
+          customDisappointedImg = ev.target.result; store.write('customDisappointedImg', customDisappointedImg);
+          const img = document.getElementById('disappointed-main-img'); if (img) img.src = customDisappointedImg;
+        }
+        showToast('Đã cập nhật hình ảnh của bạn ✦');
+      };
+      reader.readAsDataURL(file);
+    };
+
+    function getLoveFallbackSvg() {
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' rx='36' fill='#FFE4EC'/><ellipse cx='78' cy='52' rx='14' ry='36' fill='#FFB3C6' stroke='#33222A' stroke-width='4'/><ellipse cx='122' cy='52' rx='14' ry='36' fill='#FFB3C6' stroke='#33222A' stroke-width='4'/><circle cx='100' cy='115' r='48' fill='#FFB3C6' stroke='#33222A' stroke-width='4'/><circle cx='84' cy='108' r='5' fill='#33222A'/><circle cx='116' cy='108' r='5' fill='#33222A'/><path d='M92 122 Q100 130 108 122' fill='none' stroke='#33222A' stroke-width='4' stroke-linecap='round'/><path d='M100 155 C85 142 75 135 75 128 A8 8 0 0 1 91 128 A8 8 0 0 1 107 128 C107 135 100 142 100 155 Z' fill='#FF4F79'/></svg>`);
+    }
+    function getDisappointedFallbackSvg() {
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' rx='36' fill='#D6E2E9'/><circle cx='58' cy='76' r='26' fill='#A67C52' stroke='#3A2A1D' stroke-width='4'/><circle cx='142' cy='76' r='26' fill='#A67C52' stroke='#3A2A1D' stroke-width='4'/><circle cx='100' cy='112' r='44' fill='#B5895A' stroke='#3A2A1D' stroke-width='4'/><line x1='78' y1='102' x2='92' y2='106' stroke='#3A2A1D' stroke-width='4' stroke-linecap='round'/><line x1='122' y1='102' x2='108' y2='106' stroke='#3A2A1D' stroke-width='4' stroke-linecap='round'/><circle cx='100' cy='120' r='5' fill='#3A2A1D'/><path d='M92 134 Q100 128 108 134' fill='none' stroke='#3A2A1D' stroke-width='3.5' stroke-linecap='round'/></svg>`);
+    }
+    function getSadCutieSvg() {
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' rx='36' fill='#E2ECF5'/><circle cx='100' cy='105' r='52' fill='#FFFFFF' stroke='#4A5568' stroke-width='4'/><circle cx='80' cy='98' r='6' fill='#2D3748'/><circle cx='120' cy='98' r='6' fill='#2D3748'/><ellipse cx='80' cy='116' rx='5' ry='9' fill='#63B3ED'/><ellipse cx='120' cy='116' rx='5' ry='9' fill='#63B3ED'/><path d='M88 128 Q100 120 112 128' fill='none' stroke='#4A5568' stroke-width='4' stroke-linecap='round'/></svg>`);
+    }
+
+    function launchEmotionRoom(id) {
+      activeEmotionId = id;
+      const emo = EMOTIONS.find(e => e.id === id);
+      const room = document.getElementById('emotion-room');
+      const stage = document.getElementById('emo-stage');
+      const eCanvas = document.getElementById('emotion-canvas');
+      const ectx = eCanvas.getContext('2d');
+      eCanvas.width = window.innerWidth; eCanvas.height = window.innerHeight;
+
+      document.getElementById('emo-room-icon').textContent = emo.icon;
+      document.getElementById('emo-room-title').textContent = 'Góc ' + emo.label;
+      document.getElementById('emo-upload-label').classList.toggle('hidden', id !== 'love' && id !== 'disappointed');
+      stage.innerHTML = ''; stage.onclick = null;
+      if (emotionRaf) cancelAnimationFrame(emotionRaf);
+      room.style.background = 'rgba(12,14,18,0.92)';
+      room.classList.remove('hidden');
+
+      if (id === 'love') {
+        document.getElementById('emo-room-hint').textContent = 'Chạm liên tục vào màn hình để thả yêu thương bay lên 💗';
+        const src = customLoveImg || 'image_81c979.jpg';
+        stage.innerHTML = `<img id="love-main-img" src="${src}" onerror="this.src='${getLoveFallbackSvg()}'" style="width:185px;height:185px;border-radius:28px;object-fit:cover;border:2px solid rgba(255,180,210,0.6);box-shadow:0 16px 40px rgba(0,0,0,0.4);pointer-events:none;" /><p class="serif italic" style="margin-top:16px;color:#FFD1DF;font-size:15px;pointer-events:none;">“${escapeHtml(loveCustomText)}”</p>`;
+        const cols = ['#FF7099', '#FFB49A', '#F2F5EA', '#8BE8CB', '#FFD166'];
+        stage.onclick = function(ev) {
+          const span = document.createElement('span');
+          span.className = 'float-word';
+          span.style.left = ev.clientX + 'px'; span.style.top = ev.clientY + 'px';
+          span.style.color = cols[Math.floor(Math.random() * cols.length)];
+          span.textContent = loveCustomText + ' 💗';
+          room.appendChild(span);
+          setTimeout(() => span.remove(), 1800);
+        };
+      } else if (id === 'sad') {
+        document.getElementById('emo-room-hint').textContent = 'Cứ buồn một chút cũng không sao, cơn mưa rồi sẽ tạnh 🌧️';
+        stage.innerHTML = `<img src="${getSadCutieSvg()}" style="width:170px;height:170px;border-radius:28px;border:2px solid rgba(186,230,253,0.45);" /><p class="serif italic" style="margin-top:16px;color:#E0F2FE;font-size:14px;max-width:280px;">“Khóc xong rồi nhớ lau mặt và ôm mình một cái thật chặt nhé.”</p>`;
+        const drops = Array.from({ length: 60 }, () => ({ x: Math.random() * eCanvas.width, y: Math.random() * eCanvas.height, l: 10 + Math.random() * 14, v: 4 + Math.random() * 4 }));
+        const loop = () => {
+          ectx.clearRect(0, 0, eCanvas.width, eCanvas.height);
+          ectx.strokeStyle = 'rgba(186,230,253,0.38)'; ectx.lineWidth = 1.2;
+          drops.forEach(d => { d.y += d.v; if (d.y > eCanvas.height) { d.y = -15; d.x = Math.random() * eCanvas.width; } ectx.beginPath(); ectx.moveTo(d.x, d.y); ectx.lineTo(d.x - 1, d.y + d.l); ectx.stroke(); });
+          emotionRaf = requestAnimationFrame(loop);
+        };
+        loop();
+      } else if (id === 'disappointed') {
+        let warmth = 0;
+        document.getElementById('emo-room-hint').textContent = 'Chạm vào màn hình để biến mây xám thành nắng ấm 🌤️';
+        const src = customDisappointedImg || 'image_81d05f.png';
+        stage.innerHTML = `<img id="disappointed-main-img" src="${src}" onerror="this.src='${getDisappointedFallbackSvg()}'" style="width:175px;height:175px;border-radius:28px;object-fit:cover;border:2px solid rgba(255,255,255,0.35);pointer-events:none;" /><p id="dis-msg" class="serif italic" style="margin-top:16px;font-size:14px;max-width:280px;pointer-events:none;">“Hơi hụt hẫng một chút... chạm để gọi nắng ấm lên nhé.”</p>`;
+        stage.onclick = function() {
+          warmth = Math.min(1, warmth + 0.18);
+          room.style.background = `linear-gradient(180deg, rgba(${40 + warmth * 180},${45 + warmth * 110},${60 + warmth * 40},0.94), rgba(25,20,30,0.95))`;
+          if (warmth >= 0.8) document.getElementById('dis-msg').textContent = '“Nắng ấm lên rồi nè, mọi chuyện sẽ ổn thôi ☀️”';
+        };
+      } else if (id === 'lonely') {
+        // EXACTLY 5s -> Transforms into flapping glowing firefly and flies away
+        document.getElementById('emo-room-hint').textContent = 'Chạm thả đốm sáng — sau đúng 5 giây sẽ hóa thành đom đóm thật bay đi ✨';
+        stage.innerHTML = `<p class="serif italic" style="color:#FFE8B6;font-size:14px;pointer-events:none;">“Chạm bất cứ đâu để thắp sáng màn đêm...”</p>`;
+        const orbs = [];
+        stage.onclick = function(ev) {
+          orbs.push({ x: ev.clientX, y: ev.clientY, born: performance.now(), phase: Math.random() * 6.28, vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4, flyVx: (Math.random() > 0.5 ? 1 : -1) * (1.4 + Math.random() * 1.4), flyVy: -(1.6 + Math.random() * 1.4), wing: 0 });
+        };
+        const loop = () => {
+          ectx.clearRect(0, 0, eCanvas.width, eCanvas.height);
+          const now = performance.now();
+          for (let i = orbs.length - 1; i >= 0; i--) {
+            const o = orbs[i];
+            const age = (now - o.born) / 1000;
+            o.phase += 0.06;
+            if (age < 5.0) {
+              o.x += Math.sin(o.phase) * 0.4 + o.vx; o.y += Math.cos(o.phase * 0.8) * 0.35 + o.vy;
+              const r = 5 + Math.sin(o.phase * 2) * 1.2 + (age / 5) * 2;
+              ectx.save(); ectx.shadowBlur = 18; ectx.shadowColor = '#FFE57F';
+              ectx.fillStyle = 'rgba(255,240,165,0.9)'; ectx.beginPath(); ectx.arc(o.x, o.y, r, 0, Math.PI * 2); ectx.fill(); ectx.restore();
+            } else {
+              o.wing += 0.55; o.x += o.flyVx + Math.sin(o.phase * 1.5) * 0.8; o.y += o.flyVy;
+              ectx.save(); ectx.translate(o.x, o.y); ectx.rotate(Math.atan2(o.flyVy, o.flyVx));
+              const ws = Math.sin(o.wing) * 0.75;
+              ectx.fillStyle = 'rgba(255,255,255,0.75)';
+              ectx.save(); ectx.rotate(-0.6 + ws); ectx.beginPath(); ectx.ellipse(0, -6, 3.2, 7.5, 0, 0, Math.PI * 2); ectx.fill(); ectx.restore();
+              ectx.save(); ectx.rotate(0.6 - ws); ectx.beginPath(); ectx.ellipse(0, 6, 3.2, 7.5, 0, 0, Math.PI * 2); ectx.fill(); ectx.restore();
+              ectx.fillStyle = '#3B2F2F'; ectx.beginPath(); ectx.ellipse(2, 0, 5.5, 2.5, 0, 0, Math.PI * 2); ectx.fill();
+              ectx.shadowBlur = 20; ectx.shadowColor = '#FFD54F'; ectx.fillStyle = '#FFF176';
+              ectx.beginPath(); ectx.arc(-4.5, 0, 4.2, 0, Math.PI * 2); ectx.fill(); ectx.restore();
+              if (o.x < -40 || o.x > eCanvas.width + 40 || o.y < -40 || o.y > eCanvas.height + 40) orbs.splice(i, 1);
+            }
+          }
+          emotionRaf = requestAnimationFrame(loop);
+        };
+        loop();
+      } else if (id === 'anxious') {
+        // 360° Pop Effect + Shockwave + Droplets + Sparkles + Pop Sound
+        document.getElementById('emo-room-hint').textContent = 'Chạm bóp vỡ từng quả bong bóng để tan biến lo âu 🫧';
+        const pal = ['#8BE8CB', '#FFB49A', '#FF7099', '#A5B4FC', '#FDE68A', '#C4B5FD'];
+        const bubbles = [], pops = [];
+        function spawnB(randY) {
+          const r = 24 + Math.random() * 20;
+          bubbles.push({ x: r + Math.random() * (eCanvas.width - r * 2), y: randY ? Math.random() * eCanvas.height : eCanvas.height + r + 30, r, vy: -(0.6 + Math.random() * 0.8), sway: Math.random() * 6.28, color: pal[Math.floor(Math.random() * pal.length)] });
+        }
+        for (let i = 0; i < 14; i++) spawnB(true);
+        stage.onclick = function(ev) {
+          for (let i = bubbles.length - 1; i >= 0; i--) {
+            const b = bubbles[i];
+            if (Math.hypot(ev.clientX - b.x, ev.clientY - b.y) <= b.r + 16) {
+              playBubblePopSound();
+              const drops = [];
+              for (let k = 0; k < 14; k++) {
+                const ang = (Math.PI * 2 / 14) * k;
+                const spd = 2.2 + Math.random() * 3.5;
+                drops.push({ x: b.x, y: b.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, r: 2 + Math.random() * 3, sp: k % 3 === 0 });
+              }
+              pops.push({ x: b.x, y: b.y, r: b.r * 0.8, maxR: b.r * 2.2, alpha: 1, color: b.color, drops });
+              bubbles.splice(i, 1);
+              setTimeout(() => spawnB(false), 600);
+              break;
+            }
+          }
+        };
+        const loop = () => {
+          ectx.clearRect(0, 0, eCanvas.width, eCanvas.height);
+          bubbles.forEach(b => {
+            b.sway += 0.03; b.y += b.vy; b.x += Math.sin(b.sway) * 0.45;
+            if (b.y < -b.r * 2) { b.y = eCanvas.height + b.r; b.x = b.r + Math.random() * (eCanvas.width - b.r * 2); }
+            const g = ectx.createRadialGradient(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.1, b.x, b.y, b.r);
+            g.addColorStop(0, 'rgba(255,255,255,0.78)'); g.addColorStop(0.55, b.color + '66'); g.addColorStop(1, b.color + 'CC');
+            ectx.fillStyle = g; ectx.beginPath(); ectx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ectx.fill();
+            ectx.strokeStyle = 'rgba(255,255,255,0.6)'; ectx.lineWidth = 1.5; ectx.stroke();
+          });
+          for (let i = pops.length - 1; i >= 0; i--) {
+            const p = pops[i]; p.r += (p.maxR - p.r) * 0.22; p.alpha -= 0.045;
+            if (p.alpha <= 0) { pops.splice(i, 1); continue; }
+            ectx.save(); ectx.globalAlpha = p.alpha; ectx.strokeStyle = p.color; ectx.lineWidth = 2.5;
+            ectx.beginPath(); ectx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ectx.stroke(); ectx.restore();
+            p.drops.forEach(d => {
+              d.x += d.vx; d.y += d.vy; d.vy += 0.12;
+              if (d.sp) drawFourPointStar(ectx, d.x, d.y, d.r * 1.8, p.alpha, '#fff');
+              else { ectx.save(); ectx.globalAlpha = p.alpha; ectx.fillStyle = p.color; ectx.beginPath(); ectx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ectx.fill(); ectx.restore(); }
+            });
+          }
+          emotionRaf = requestAnimationFrame(loop);
+        };
+        loop();
+      } else if (id === 'tired') {
+        document.getElementById('emo-room-hint').textContent = 'Thở chậm theo nhịp vòng tròn ánh sáng (4 - 4 - 6) 🌬️';
+        stage.innerHTML = `<div id="breath-circle" style="width:155px;height:155px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform 4s ease-in-out;border:2px solid rgba(139,232,203,0.65);background:radial-gradient(circle,rgba(139,232,203,0.42),rgba(48,54,51,0.2));box-shadow:0 0 40px rgba(139,232,203,0.35);"><span id="breath-label" class="serif" style="font-size:17px;">Hít vào...</span></div>`;
+        let step = 0;
+        const runBreath = () => {
+          if (activeEmotionId !== 'tired') return;
+          const c = document.getElementById('breath-circle'), l = document.getElementById('breath-label');
+          if (!c || !l) return;
+          if (step === 0) { c.style.transform = 'scale(1.38)'; l.textContent = 'Hít vào (4s)...'; step = 1; setTimeout(runBreath, 4000); }
+          else if (step === 1) { l.textContent = 'Giữ nhẹ (4s)...'; step = 2; setTimeout(runBreath, 4000); }
+          else { c.style.transform = 'scale(0.95)'; l.textContent = 'Thở ra (6s)...'; step = 0; setTimeout(runBreath, 6000); }
+        };
+        setTimeout(runBreath, 80);
+      } else if (id === 'angry') {
+        document.getElementById('emo-room-hint').textContent = 'Chạm mạnh vào đám mây gối để xả hết bực dọc ☁️';
+        stage.innerHTML = `<button id="stress-pillow" style="font-size:88px;transition:transform 0.1s;">☁️</button><p id="angry-cnt" class="text-sec" style="margin-top:16px;font-size:13px;">Đã xả 0 cơn bực bội</p>`;
+        let cnt = 0;
+        document.getElementById('stress-pillow').onclick = function() {
+          cnt++; this.style.transform = 'scale(0.8)'; setTimeout(() => this.style.transform = 'scale(1)', 110);
+          document.getElementById('angry-cnt').textContent = `Đã xả ${cnt} cơn bực bội — nhẹ hơn chút rồi đó!`;
+        };
+      } else if (id === 'happy') {
+        document.getElementById('emo-room-hint').textContent = 'Chạm màn hình để tung pháo giấy ăn mừng niềm vui 🎉';
+        const conf = [], cols = ['#8BE8CB', '#FF4F79', '#FFD166', '#FFB49A', '#A5B4FC'];
+        stage.onclick = function(ev) {
+          for (let i = 0; i < 24; i++) conf.push({ x: ev.clientX, y: ev.clientY, vx: (Math.random() - 0.5) * 8, vy: -3 - Math.random() * 6, c: cols[i % cols.length], s: 5 + Math.random() * 5, life: 1 });
+        };
+        const loop = () => {
+          ectx.clearRect(0, 0, eCanvas.width, eCanvas.height);
+          for (let i = conf.length - 1; i >= 0; i--) {
+            const p = conf[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.18; p.life -= 0.016;
+            if (p.life <= 0) { conf.splice(i, 1); continue; }
+            ectx.fillStyle = p.c; ectx.globalAlpha = p.life; ectx.fillRect(p.x, p.y, p.s, p.s * 0.6); ectx.globalAlpha = 1;
+          }
+          emotionRaf = requestAnimationFrame(loop);
+        };
+        loop();
+      } else if (id === 'peaceful') {
+        document.getElementById('emo-room-hint').textContent = 'Chạm nhẹ mặt hồ để tạo những vòng sóng bình yên 🌊';
+        const ripples = [];
+        stage.onclick = function(ev) { ripples.push({ x: ev.clientX, y: ev.clientY, r: 8, alpha: 0.9 }); };
+        const loop = () => {
+          ectx.clearRect(0, 0, eCanvas.width, eCanvas.height);
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const r = ripples[i]; r.r += 1.8; r.alpha -= 0.012;
+            if (r.alpha <= 0) { ripples.splice(i, 1); continue; }
+            ectx.beginPath(); ectx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+            ectx.strokeStyle = `rgba(139,232,203,${r.alpha})`; ectx.lineWidth = 2; ectx.stroke();
+          }
+          emotionRaf = requestAnimationFrame(loop);
+        };
+        loop();
+      }
+    }
+
+    window.closeEmotionRoom = function() {
+      activeEmotionId = null;
+      if (emotionRaf) cancelAnimationFrame(emotionRaf);
+      document.getElementById('emotion-room').classList.add('hidden');
+    };
+
+    // =========================================================================
+    // KHU 4 MÙA & LỄ TẾT VIỆT NAM + PET VISITORS (30M)
+    // =========================================================================
+    function getActiveSeasonObj() {
+      if (seasonOverrideId) return SEASONS_CATALOG.find(s => s.id === seasonOverrideId) || detectVietnamRealTimeSeason();
+      return detectVietnamRealTimeSeason();
+    }
+
+    window.openSeasonsSpace = function() {
+      seasonSpaceOpen = true;
+      document.getElementById('seasons-space').classList.remove('hidden');
+      renderSeasonPills();
+      applySeasonVisuals();
+      clearInterval(seasonStayInterval);
+      seasonStayInterval = setInterval(() => {
+        if (!seasonSpaceOpen) return;
+        seasonStaySeconds++;
+        const m = String(Math.floor(seasonStaySeconds / 60)).padStart(2, '0');
+        const s = String(seasonStaySeconds % 60).padStart(2, '0');
+        document.getElementById('season-stay-timer').textContent = `Bạn đã ngắm cảnh: ${m}:${s}`;
+        if (seasonStaySeconds > 0 && seasonStaySeconds % 1800 === 0) window.triggerPetVisitor(false);
+      }, 1000);
+    };
+
+    window.closeSeasonsSpace = function() {
+      seasonSpaceOpen = false;
+      stopSeasonMusic();
+      clearInterval(seasonStayInterval);
+      if (seasonRaf) cancelAnimationFrame(seasonRaf);
+      document.getElementById('seasons-space').classList.add('hidden');
+    };
+
+    function renderSeasonPills() {
+      const real = detectVietnamRealTimeSeason();
+      document.getElementById('season-pills').innerHTML =
+        `<button onclick="selectSeasonOverride(null)" class="${!seasonOverrideId ? 'btn-accent' : 'btn-ghost'}" style="flex-shrink:0;padding:6px 12px;font-size:11px;border-radius:999px;">🕒 Thực tế (${real.icon})</button>` +
+        SEASONS_CATALOG.map(s => `<button onclick="selectSeasonOverride('${s.id}')" class="${seasonOverrideId === s.id ? 'btn-accent' : 'btn-ghost'}" style="flex-shrink:0;padding:6px 12px;font-size:11px;border-radius:999px;">${s.icon} ${s.name}</button>`).join('');
+    }
+
+    window.selectSeasonOverride = function(id) {
+      seasonOverrideId = id;
+      renderSeasonPills();
+      applySeasonVisuals();
+      if (seasonMusicPlaying) { stopSeasonMusic(); startSeasonMusic(); }
+    };
+
+    function applySeasonVisuals() {
+      const s = getActiveSeasonObj();
+      document.getElementById('seasons-space').style.background = s.bg;
+      document.getElementById('season-badge-icon').textContent = s.icon;
+      document.getElementById('season-title').textContent = s.name;
+      document.getElementById('season-poetic-line').textContent = '“' + s.line + '”';
+      const vn = getVietnamNow();
+      document.getElementById('season-vn-clock').textContent = vn.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' • ' + vn.toLocaleDateString('vi-VN') + ' (VN)';
+      startSeasonCanvas(s.id);
+    }
+
+    function startSeasonCanvas(sid) {
+      if (seasonRaf) cancelAnimationFrame(seasonRaf);
+      const sc = document.getElementById('seasons-canvas');
+      const sctx = sc.getContext('2d');
+      sc.width = window.innerWidth; sc.height = window.innerHeight;
+      const items = Array.from({ length: 38 }, () => ({ x: Math.random() * sc.width, y: Math.random() * sc.height, r: 2.5 + Math.random() * 4.5, vy: sid === 'trung-thu' ? -0.45 : 0.45, phase: Math.random() * 6.28 }));
+      const loop = () => {
+        if (!seasonSpaceOpen) return;
+        sctx.clearRect(0, 0, sc.width, sc.height);
+        if (sid === 'trung-thu') {
+          sctx.save(); sctx.shadowBlur = 40; sctx.shadowColor = '#FFE58F'; sctx.fillStyle = '#FFF7D6';
+          sctx.beginPath(); sctx.arc(sc.width * 0.78, sc.height * 0.2, 32, 0, Math.PI * 2); sctx.fill(); sctx.restore();
+        }
+        items.forEach(p => {
+          p.phase += 0.025; p.x += Math.sin(p.phase) * 0.4; p.y += p.vy;
+          if (p.vy > 0 && p.y > sc.height + 20) { p.y = -20; p.x = Math.random() * sc.width; }
+          if (p.vy < 0 && p.y < -20) { p.y = sc.height + 20; p.x = Math.random() * sc.width; }
+          sctx.fillStyle = (sid === 'dong' || sid === 'giang-sinh') ? 'rgba(255,255,255,0.8)' : (sid === 'thu' ? 'rgba(244,162,97,0.78)' : (sid === 'trung-thu' ? 'rgba(255,179,71,0.78)' : 'rgba(255,183,197,0.75)'));
+          sctx.beginPath(); sctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); sctx.fill();
+        });
+        seasonRaf = requestAnimationFrame(loop);
+      };
+      loop();
+    }
+
+    window.toggleSeasonMusic = function() { seasonMusicPlaying ? stopSeasonMusic() : startSeasonMusic(); };
+    function startSeasonMusic() {
+      const ctx = ensureAudioCtx(); if (!ctx) return;
+      seasonMusicPlaying = true; document.getElementById('season-music-icon').textContent = '🔊';
+      const s = getActiveSeasonObj(); let idx = 0;
+      const play = () => {
+        if (!seasonMusicPlaying) return;
+        const ch = s.chords[idx % s.chords.length];
+        ch.forEach((f, k) => setTimeout(() => { if (seasonMusicPlaying) playSoftPianoNote(ctx, f, 0.45); }, k * 240));
+        idx++;
+      };
+      play(); seasonMusicTimer = setInterval(play, 4000);
+    }
+    function stopSeasonMusic() {
+      seasonMusicPlaying = false; clearInterval(seasonMusicTimer); seasonMusicTimer = null;
+      const ic = document.getElementById('season-music-icon'); if (ic) ic.textContent = '🔇';
+    }
+
+    window.triggerPetVisitor = function(isTest) {
+      const pet = PET_VISITORS[petVisitorIndex % PET_VISITORS.length];
+      petVisitorIndex++; store.write('petVisitorIndex', petVisitorIndex);
+      currentPetShowing = pet;
+      document.getElementById('pet-visitor-emoji').textContent = pet.emoji;
+      document.getElementById('pet-visitor-name').textContent = pet.name + ' ghé thăm';
+      document.getElementById('pet-visitor-box').classList.remove('hidden');
+      playPetScratchSound();
+      if (isTest) showToast(pet.emoji + ' ' + pet.name + ' đang cào nhẹ màn hình kìa!');
+    };
+
+    window.openPetEncouragement = function() {
+      if (!currentPetShowing) return;
+      document.getElementById('pet-visitor-box').classList.add('hidden');
+      const pid = currentPetShowing.id;
+      const pool = (petQuotesMap[pid] && petQuotesMap[pid].length) ? petQuotesMap[pid] : DEFAULT_PET_QUOTES[pid];
+      let used = store.read('usedPet_' + pid, []);
+      let avail = pool.map((_, i) => i).filter(i => !used.includes(i));
+      if (!avail.length) { used = []; avail = pool.map((_, i) => i); }
+      const pick = avail[Math.floor(Math.random() * avail.length)];
+      used.push(pick); store.write('usedPet_' + pid, used);
+      document.getElementById('pet-card-emoji').textContent = currentPetShowing.emoji;
+      document.getElementById('pet-card-from').textContent = 'Lời nhắn từ ' + currentPetShowing.name;
+      document.getElementById('pet-card-msg').textContent = '“' + pool[pick] + '”';
+      document.getElementById('pet-card-counter').textContent = `Lời động viên không trùng #${used.length}/${pool.length}`;
+      openModal('pet-card-modal');
+    };
+
+    // =========================================================================
+    // 2-HOUR ONLINE ALERT & ADMIN 1-1 CARE CHAT
+    // =========================================================================
+    window.triggerTwoHourCareAlert = function(isTest) {
+      twoHourAlertSent = true;
+      const uid = currentUser ? currentUser.uid : 'guest-local';
+      const prof = profilesMap[uid] || {};
+      careAlerts.unshift({
+        id: 'care-' + Date.now(),
+        userUid: uid,
+        userName: prof.displayName || (currentUser && currentUser.displayName) || 'Bạn nhỏ đang thức khuya',
+        userEmail: (currentUser && currentUser.email) || 'Chưa đăng nhập',
+        userAvatar: prof.avatarUrl || DEFAULT_AVATAR,
+        durationLabel: isTest ? '2 giờ 00 phút (thử nghiệm)' : '≥ 2 giờ liên tục',
+        location: seasonSpaceOpen ? 'Khu 4 Mùa Việt Nam' : 'Góc Lắng Nghe',
+        createdAtMs: Date.now()
+      });
+      persistLocalData(); refreshAllViews();
+      if (isTest) showToast('Đã gửi thông báo mốc 2 giờ về Phòng Chủ Web ✦');
+    };
+
+    function updateCareHeaderBtn() {
+      const btn = document.getElementById('header-care-btn');
+      if (!currentUser || isAdmin) { btn.classList.add('hidden'); return; }
+      const hasMsg = careChats.some(m => m.targetUid === currentUser.uid);
+      btn.classList.toggle('hidden', !hasMsg);
+    }
+
+    window.openUserCareChat = function() {
+      if (!currentUser) return;
+      activeCareChatUid = currentUser.uid;
+      document.getElementById('care-chat-title').textContent = 'Lời hỏi thăm từ Chủ Web';
+      document.getElementById('care-admin-prompts').classList.add('hidden');
+      renderCareChatMessages(); openModal('care-chat-modal');
+    };
+
+    window.openAdminCareChat = function(uid, name) {
+      if (!isAdmin) return;
+      activeCareChatUid = uid;
+      document.getElementById('care-chat-title').textContent = 'Hỏi thăm riêng: ' + name;
+      document.getElementById('care-admin-prompts').classList.remove('hidden');
+      renderCareChatMessages(); openModal('care-chat-modal');
+    };
+
+    window.fillGentleCarePrompt = function() {
+      document.getElementById('care-chat-input').value = 'Chào bạn, mình thấy bạn ở đây khá lâu rồi, có chuyện gì làm bạn mệt không? Muốn tâm sự riêng với mình một chút hông 🤍';
+    };
+
+    function renderCareChatMessages() {
+      const box = document.getElementById('care-chat-messages');
+      const msgs = careChats.filter(m => m.targetUid === activeCareChatUid);
+      box.innerHTML = msgs.length === 0
+        ? `<p class="text-mut text-center italic" style="font-size:12px;padding:20px;">Chưa có tin nhắn nào. Hãy gửi lời hỏi thăm dịu dàng nhé.</p>`
+        : msgs.map(m => {
+          const mine = (isAdmin && m.senderRole === 'admin') || (!isAdmin && m.senderRole === 'user');
+          return `<div style="display:flex;justify-content:${mine ? 'flex-end' : 'flex-start'};">
+            <div class="${mine ? 'btn-accent' : 'btn-ghost'}" style="max-width:82%;padding:9px 12px;border-radius:16px;font-size:12px;line-height:1.5;">
+              <div style="font-size:10px;opacity:0.75;font-weight:700;margin-bottom:2px;">${m.senderRole === 'admin' ? '✦ Chủ Web' : escapeHtml(m.senderName)}</div>
+              <div>${escapeHtml(m.text)}</div>
+            </div>
+          </div>`;
+        }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    window.sendCareMessage = function() {
+      const inp = document.getElementById('care-chat-input');
+      const text = inp.value.trim();
+      if (!text || !activeCareChatUid) return;
+      careChats.push({
+        id: 'cm-' + Date.now(), targetUid: activeCareChatUid,
+        senderRole: isAdmin ? 'admin' : 'user',
+        senderName: isAdmin ? 'Chủ Web' : ((profilesMap[currentUser && currentUser.uid] && profilesMap[currentUser.uid].displayName) || 'Bạn'),
+        text, createdAtMs: Date.now()
+      });
+      inp.value = '';
+      persistLocalData(); refreshAllViews();
+    };
+
+    window.dismissCareAlert = function(id) {
+      careAlerts = careAlerts.filter(a => a.id !== id);
+      persistLocalData(); refreshAllViews(); showToast('Đã ẩn thông báo.');
+    };
+
+    // =========================================================================
+    // AUTHENTICATION & PROFILE
+    // =========================================================================
+    window.openAuthModal = function() { document.getElementById('auth-error-msg').classList.add('hidden'); openModal('auth-modal'); };
+    window.setAuthMode = function(mode) {
+      authMode = mode;
+      const isUp = mode === 'signup';
+      document.getElementById('auth-modal-title').textContent = isUp ? 'Tạo tài khoản' : 'Đăng nhập';
+      document.getElementById('auth-name-wrap').classList.toggle('hidden', !isUp);
+      document.getElementById('auth-submit-btn').textContent = isUp ? 'Tạo tài khoản mới' : 'Đăng nhập bằng Email';
+      document.getElementById('auth-tab-signin').style.background = isUp ? 'transparent' : 'rgba(255,255,255,0.2)';
+      document.getElementById('auth-tab-signup').style.background = isUp ? 'rgba(255,255,255,0.2)' : 'transparent';
+    };
+
+    window.handleEmailAuth = function(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const pass = document.getElementById('auth-password').value;
+      const name = document.getElementById('auth-name').value.trim();
+      const errEl = document.getElementById('auth-error-msg');
+      errEl.classList.add('hidden');
+
+      const accounts = store.read('accounts', {});
+      if (authMode === 'signup') {
+        if (accounts[email]) { errEl.textContent = 'Email này đã được đăng ký rồi.'; errEl.classList.remove('hidden'); return; }
+        const disp = name || email.split('@')[0];
+        const u = { uid: 'u-' + Date.now(), email, pass, displayName: disp, isAnonymous: false };
+        accounts[email] = u; store.write('accounts', accounts);
+        const sess = { uid: u.uid, email: u.email, displayName: u.displayName, isAnonymous: false };
+        store.write('session', sess);
+        applyAuthUser(sess); closeModal('auth-modal');
+        showToast(email === ADMIN_EMAIL ? 'Chào mừng Chủ Web ✦' : 'Chào mừng bạn đến với Lắng Nghe ✦');
+      } else {
+        const acc = accounts[email];
+        if (!acc) {
+          // Convenience: if admin email signs in first time in preview, auto-create smoothly
+          if (email === ADMIN_EMAIL) {
+            const u = { uid: 'admin-owner', email, pass, displayName: 'Chủ Web', isAnonymous: false };
+            accounts[email] = u; store.write('accounts', accounts);
+            const sess = { uid: u.uid, email: u.email, displayName: u.displayName, isAnonymous: false };
+            store.write('session', sess); applyAuthUser(sess); closeModal('auth-modal');
+            showToast('Đã mở khóa Phòng Chủ Web ✦'); return;
+          }
+          errEl.textContent = 'Chưa có tài khoản này. Hãy chọn "Tạo tài khoản" nhé.'; errEl.classList.remove('hidden'); return;
+        }
+        if (acc.pass !== pass) { errEl.textContent = 'Mật khẩu chưa chính xác.'; errEl.classList.remove('hidden'); return; }
+        const sess = { uid: acc.uid, email: acc.email, displayName: acc.displayName, isAnonymous: false };
+        store.write('session', sess); applyAuthUser(sess); closeModal('auth-modal');
+        showToast(email === ADMIN_EMAIL ? 'Đã mở khóa Phòng Chủ Web ✦' : 'Đăng nhập thành công ✦');
+      }
+    };
+
+    window.handleAppleSignIn = function() {
+      const sess = { uid: 'apple-user-1', email: 'apple.friend@icloud.com', displayName: 'Người bạn Apple', isAnonymous: false };
+      store.write('session', sess); applyAuthUser(sess); closeModal('auth-modal');
+      showToast('Đăng nhập bằng Apple thành công ✦');
+    };
+
+    window.continueAsGuest = function() { closeModal('auth-modal'); showToast('Bạn đang xem giao diện với tư cách Khách 🌿'); };
+
+    window.handleSignOut = function() {
+      store.write('session', null);
+      applyAuthUser({ uid: 'guest-local', email: '', displayName: 'Khách', isAnonymous: true });
+      switchTab('home'); showToast('Đã đăng xuất 🌙');
+    };
+
+    function applyAuthUser(user) {
+      currentUser = user;
+      isGuest = Boolean(user.isAnonymous);
+      isAdmin = !isGuest && (user.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
+
+      const btn = document.getElementById('header-auth-btn');
+      if (isGuest) { btn.textContent = 'Đăng nhập'; btn.onclick = openAuthModal; }
+      else { btn.textContent = isAdmin ? '✦ Chủ Web' : 'Hồ sơ'; btn.onclick = () => switchTab(isAdmin ? 'admin' : 'profile'); }
+
+      document.getElementById('nav-admin').classList.toggle('hidden', !isAdmin);
+      if (!isAdmin && currentTab === 'admin') switchTab('home');
+
+      if (!isGuest && !profilesMap[user.uid]) {
+        profilesMap[user.uid] = { uid: user.uid, displayName: user.displayName || 'Người bạn mới', bio: 'Đang học cách dịu dàng với chính mình.', avatarUrl: DEFAULT_AVATAR };
+        persistLocalData();
+      }
+      refreshAllViews();
+    }
+
+    // =========================================================================
+    // WRITE LETTER (STAMPS + 3 MODES + VOID DISSOLVE)
+    // =========================================================================
+    function renderStampPills() {
+      document.getElementById('active-stamp-icon').textContent = selectedStamp.icon;
+      document.getElementById('stamp-pills').innerHTML = STAMPS.map(st =>
+        `<button type="button" onclick="selectStamp('${st.id}')" class="${selectedStamp.id === st.id ? 'btn-accent' : 'btn-ghost'}" style="padding:6px 11px;font-size:11px;border-radius:999px;">${st.icon} ${st.id}</button>`
+      ).join('');
+    }
+    window.selectStamp = function(id) { selectedStamp = STAMPS.find(s => s.id === id) || STAMPS[0]; renderStampPills(); };
+
+    window.selectPrivacyMode = function(mode) {
+      selectedPrivacy = mode;
+      ['private', 'public', 'void'].forEach(m => {
+        const card = document.getElementById('mode-' + m + '-card');
+        const chk = document.getElementById('check-' + m);
+        const act = m === mode;
+        card.style.background = act ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.18)';
+        card.style.borderColor = act ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.14)';
+        card.style.opacity = act ? '1' : '0.78';
+        chk.textContent = act ? '●' : '○';
+        chk.className = act ? 'text-accent' : 'text-mut';
+      });
+      document.getElementById('send-letter-label').textContent = mode === 'void' ? 'Thả thư tan vào Mây Gió' : 'Đóng dấu & Gửi thư';
+    };
+
+    function playVoidDissolve() {
+      const ov = document.getElementById('void-overlay');
+      const vc = document.getElementById('void-canvas');
+      const vctx = vc.getContext('2d');
+      vc.width = window.innerWidth; vc.height = window.innerHeight;
+      ov.classList.remove('hidden');
+      const sparks = Array.from({ length: 70 }, () => ({ x: vc.width * 0.25 + Math.random() * vc.width * 0.5, y: vc.height * 0.35 + Math.random() * vc.height * 0.3, vx: (Math.random() - 0.5) * 1.6, vy: -(0.9 + Math.random() * 2.2), r: 2 + Math.random() * 3, life: 1 }));
+      let frames = 0;
+      const loop = () => {
+        frames++; vctx.clearRect(0, 0, vc.width, vc.height);
+        sparks.forEach(s => {
+          s.x += s.vx + Math.sin(frames * 0.05) * 0.4; s.y += s.vy; s.life -= 0.008;
+          if (s.life > 0) { vctx.save(); vctx.shadowBlur = 14; vctx.shadowColor = '#FFE57F'; vctx.fillStyle = `rgba(255,240,170,${s.life})`; vctx.beginPath(); vctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); vctx.fill(); vctx.restore(); }
+        });
+        if (frames < 130) requestAnimationFrame(loop);
+        else ov.classList.add('hidden');
+      };
+      loop();
+    }
+
+    window.submitLetter = function() {
+      const caption = document.getElementById('letter-caption').value.trim();
+      const body = document.getElementById('letter-body').value.trim();
+      if (!body) { showToast('Hãy viết vài dòng tâm sự trước khi gửi nhé ✍️'); return; }
+
+      if (selectedPrivacy === 'void') {
+        const uid = currentUser ? currentUser.uid : 'guest-local';
+        const prof = profilesMap[uid] || {};
+        voidLetters.unshift({
+          id: 'void-' + Date.now(), authorUid: uid,
+          authorName: prof.displayName || (currentUser && currentUser.displayName) || 'Người bạn ẩn danh',
+          authorAvatar: prof.avatarUrl || DEFAULT_AVATAR,
+          mood: selectedStamp.icon + ' ' + selectedStamp.id,
+          caption: caption || 'Gửi vào Mây Gió', body, createdAtMs: Date.now()
+        });
+        persistLocalData(); if (isAdmin) renderAdminView();
+        document.getElementById('letter-caption').value = ''; document.getElementById('letter-body').value = '';
+        playVoidDissolve(); return;
+      }
+
+      if (isGuest || !currentUser) { openAuthModal(); showToast('Hãy đăng nhập để gửi tâm thư nhé 🌙'); return; }
+      const prof = profilesMap[currentUser.uid] || {};
+      const name = prof.displayName || currentUser.displayName || 'Ẩn danh';
+      const avt = prof.avatarUrl || DEFAULT_AVATAR;
+
+      if (selectedPrivacy === 'private') {
+        privateLetters.unshift({
+          id: 'priv-' + Date.now(), authorUid: currentUser.uid, authorEmail: currentUser.email || '',
+          authorName: name, authorAvatar: avt, mood: selectedStamp.icon + ' ' + selectedStamp.id,
+          caption: caption || 'Tâm thư gửi Chủ Web', body, isRead: false, adminReply: '', createdAtMs: Date.now()
+        });
+        document.getElementById('seal-message').textContent = 'Bức thư mật đã được đóng dấu và gửi thẳng vào Phòng Chủ Web.';
+      } else {
+        publicPosts.unshift({
+          id: 'post-' + Date.now(), authorUid: currentUser.uid, authorName: name, authorAvatar: avt,
+          mood: selectedStamp.icon + ' ' + selectedStamp.id, caption: caption || 'Một dòng nhật ký hôm nay',
+          body, satBy: [], createdAtMs: Date.now()
+        });
+        document.getElementById('seal-message').textContent = 'Dòng chia sẻ đã hiện trên Trang chủ.';
+      }
+      persistLocalData(); refreshAllViews();
+      document.getElementById('letter-caption').value = ''; document.getElementById('letter-body').value = '';
+      openModal('seal-overlay');
+      if (selectedPrivacy === 'public') switchTab('home');
+    };
+
+    // =========================================================================
+    // HOME FEED, COMMENTS & PUBLIC PROFILE (NO DM)
+    // =========================================================================
+    function renderPublicFeed() {
+      const box = document.getElementById('public-feed-list');
+      if (!publicPosts.length) { box.innerHTML = `<div class="glass-card text-center text-sec" style="padding:24px;font-size:13px;">Chưa có dòng chia sẻ nào ✦</div>`; return; }
+      box.innerHTML = publicPosts.map(p => {
+        const prof = profilesMap[p.authorUid] || {};
+        const name = prof.displayName || p.authorName || 'Ẩn danh';
+        const avt = prof.avatarUrl || p.authorAvatar || DEFAULT_AVATAR;
+        const satBy = Array.isArray(p.satBy) ? p.satBy : [];
+        const hasSat = currentUser && satBy.includes(currentUser.uid);
+        return `
+          <article class="glass-card flex-col gap-2" style="padding:15px;">
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="openPublicProfile('${escapeHtml(p.authorUid)}')" class="flex items-center gap-2" style="text-align:left;">
+                <img src="${avt}" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.3);" />
+                <div>
+                  <div style="font-size:13px;font-weight:600;">${escapeHtml(name)}</div>
+                  <div class="text-mut" style="font-size:10px;">${formatDateVN(p.createdAtMs)}</div>
+                </div>
+              </button>
+              <div class="flex items-center gap-1">
+                <span class="btn-ghost text-sec" style="font-size:10px;padding:4px 9px;border-radius:999px;">${escapeHtml(p.mood)}</span>
+                ${isAdmin ? `<button onclick="deletePublicPost('${escapeHtml(p.id)}')" style="width:26px;height:26px;border-radius:50%;background:rgba(206,74,74,0.3);color:#FFD1DF;font-size:11px;">🗑</button>` : ''}
+              </div>
+            </div>
+            <div onclick="openPostModal('${escapeHtml(p.id)}')" style="cursor:pointer;">
+              <h3 class="serif" style="font-size:15px;font-weight:600;margin-bottom:4px;">${escapeHtml(p.caption)}</h3>
+              <p class="serif text-sec" style="font-size:13px;line-height:1.6;white-space:pre-line;">${escapeHtml(p.body)}</p>
+            </div>
+            ${satBy.length > 0 ? `<p class="italic text-accent" style="font-size:11px;">Có người vừa ngồi cạnh bạn một chút ✨</p>` : ''}
+            <div class="flex items-center justify-between" style="border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;margin-top:4px;">
+              <button onclick="sitBesidePost('${escapeHtml(p.id)}')" class="${hasSat ? 'btn-accent' : 'btn-ghost'}" style="padding:6px 12px;font-size:11px;border-radius:999px;">
+                ${hasSat ? '🤍 Đang ngồi cạnh' : '🤍 Ngồi cạnh một chút'}
+              </button>
+              <button onclick="openPostModal('${escapeHtml(p.id)}')" class="btn-ghost" style="padding:6px 12px;font-size:11px;border-radius:999px;">💬 Động viên</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.sitBesidePost = function(id) {
+      const p = publicPosts.find(x => x.id === id);
+      if (!p) return;
+      const uid = currentUser ? currentUser.uid : 'guest-local';
+      if (!Array.isArray(p.satBy)) p.satBy = [];
+      if (!p.satBy.includes(uid)) { p.satBy.push(uid); showToast('Bạn vừa ngồi cạnh lắng nghe một chút 🤍'); }
+      persistLocalData(); refreshAllViews();
+    };
+
+    window.openPostModal = function(id) { activePostId = id; renderPostModal(id); openModal('post-modal'); };
+    function renderPostModal(id) {
+      const p = publicPosts.find(x => x.id === id); if (!p) return;
+      const prof = profilesMap[p.authorUid] || {};
+      document.getElementById('post-modal-author').innerHTML = `<img src="${prof.avatarUrl || p.authorAvatar || DEFAULT_AVATAR}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;" /><div><div style="font-size:13px;font-weight:600;">${escapeHtml(prof.displayName || p.authorName)}</div><div class="text-mut" style="font-size:10px;">${formatDateVN(p.createdAtMs)}</div></div>`;
+      document.getElementById('post-modal-author').onclick = () => openPublicProfile(p.authorUid);
+      document.getElementById('post-modal-content').innerHTML = `<span class="btn-ghost text-sec" style="align-self:flex-start;font-size:11px;padding:4px 10px;border-radius:999px;">${escapeHtml(p.mood)}</span><h3 class="serif" style="font-size:17px;font-weight:600;">${escapeHtml(p.caption)}</h3><p class="serif text-sec" style="font-size:14px;line-height:1.7;white-space:pre-line;">${escapeHtml(p.body)}</p>`;
+      const cmts = publicComments.filter(c => c.postId === id);
+      document.getElementById('post-modal-comments').innerHTML = !cmts.length
+        ? `<p class="text-mut italic" style="font-size:12px;">Hãy là người đầu tiên gửi lời động viên dịu dàng nhé 🌿</p>`
+        : cmts.map(c => `<div class="btn-ghost flex items-start justify-between gap-2" style="padding:10px;border-radius:14px;">
+            <div><strong style="font-size:12px;">${escapeHtml(c.authorName)}</strong><p class="text-sec" style="font-size:12px;margin-top:2px;">${escapeHtml(c.text)}</p></div>
+            ${isAdmin ? `<button onclick="deleteComment('${escapeHtml(c.id)}')" style="font-size:10px;color:#FFB4C2;flex-shrink:0;">Xóa</button>` : ''}
+          </div>`).join('');
+    }
+
+    window.submitComment = function() {
+      if (isGuest || !currentUser) { openAuthModal(); showToast('Đăng nhập để gửi lời động viên nhé 🌿'); return; }
+      const inp = document.getElementById('comment-input');
+      const text = inp.value.trim(); if (!text || !activePostId) return;
+      const prof = profilesMap[currentUser.uid] || {};
+      publicComments.push({ id: 'cmt-' + Date.now(), postId: activePostId, authorUid: currentUser.uid, authorName: prof.displayName || currentUser.displayName, text, createdAtMs: Date.now() });
+      inp.value = ''; persistLocalData(); refreshAllViews();
+    };
+
+    window.openPublicProfile = function(uid) {
+      const prof = profilesMap[uid] || {};
+      const posts = publicPosts.filter(p => p.authorUid === uid);
+      const name = prof.displayName || (posts[0] && posts[0].authorName) || 'Người bạn ẩn danh';
+      const avt = prof.avatarUrl || (posts[0] && posts[0].authorAvatar) || DEFAULT_AVATAR;
+      document.getElementById('public-profile-body').innerHTML = `
+        <div class="flex-col items-center text-center gap-2">
+          <img src="${avt}" style="width:82px;height:82px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.4);" />
+          <h3 class="serif" style="font-size:19px;font-weight:600;">${escapeHtml(name)}</h3>
+          <p class="text-sec italic" style="font-size:12px;">“${escapeHtml(prof.bio || 'Đang học cách dịu dàng với chính mình.')}”</p>
+          <p class="text-mut" style="font-size:11px;background:rgba(255,255,255,0.08);padding:6px 12px;border-radius:999px;">🛡️ Không hỗ trợ nhắn tin riêng để giữ không gian an toàn</p>
+        </div>
+        <div class="flex-col gap-2" style="margin-top:8px;">
+          <p class="text-accent" style="font-size:11px;font-weight:700;text-transform:uppercase;">Bài đã chia sẻ (${posts.length})</p>
+          ${posts.map(p => `<div class="btn-ghost" style="padding:10px;"><strong class="serif" style="font-size:13px;">${escapeHtml(p.caption)}</strong><p class="text-sec" style="font-size:12px;margin-top:3px;">${escapeHtml(p.body)}</p></div>`).join('') || '<p class="text-mut" style="font-size:12px;">Chưa có bài chia sẻ công khai.</p>'}
+        </div>
+      `;
+      openModal('public-profile-modal');
+    };
+
+    // =========================================================================
+    // PERSONAL PROFILE & AVATAR
+    // =========================================================================
+    function renderProfileView() {
+      document.getElementById('profile-guest-box').classList.toggle('hidden', !isGuest);
+      document.getElementById('profile-user-box').classList.toggle('hidden', isGuest);
+      if (isGuest || !currentUser) return;
+      const prof = profilesMap[currentUser.uid] || {};
+      document.getElementById('my-avatar-img').src = prof.avatarUrl || DEFAULT_AVATAR;
+      document.getElementById('my-display-name').textContent = prof.displayName || currentUser.displayName;
+      document.getElementById('my-email-label').textContent = currentUser.email || '';
+      document.getElementById('my-bio-text').textContent = '“' + (prof.bio || 'Đang học cách dịu dàng với chính mình.') + '”';
+
+      const listEl = document.getElementById('profile-items-list');
+      if (profileSubTab === 'public') {
+        const mine = publicPosts.filter(p => p.authorUid === currentUser.uid);
+        listEl.innerHTML = !mine.length ? `<div class="glass-card text-center text-sec" style="padding:18px;font-size:12px;">Bạn chưa chia sẻ bài nào lên Trang chủ.</div>`
+          : mine.map(p => `<div class="glass-card" style="padding:14px;"><strong class="serif" style="font-size:14px;">${escapeHtml(p.caption)}</strong><p class="text-sec" style="font-size:12px;margin-top:4px;">${escapeHtml(p.body)}</p></div>`).join('');
+      } else {
+        const mine = privateLetters.filter(l => l.authorUid === currentUser.uid);
+        listEl.innerHTML = !mine.length ? `<div class="glass-card text-center text-sec" style="padding:18px;font-size:12px;">Bạn chưa gửi thư mật nào cho Chủ Web.</div>`
+          : mine.map(l => `<div class="glass-card flex-col gap-2" style="padding:14px;">
+              <div class="flex justify-between"><strong class="serif" style="font-size:14px;">${escapeHtml(l.caption)}</strong><span class="text-accent" style="font-size:10px;">${l.isRead ? '✦ Đã lắng nghe' : 'Đang chờ'}</span></div>
+              <p class="text-sec" style="font-size:12px;">${escapeHtml(l.body)}</p>
+              ${l.adminReply ? `<div style="background:rgba(255,255,255,0.12);border-left:3px solid var(--accent);padding:10px;border-radius:10px;font-size:12px;"><strong class="text-accent">💌 Hồi âm từ Chủ Web:</strong><p class="serif italic" style="margin-top:3px;">${escapeHtml(l.adminReply)}</p></div>` : ''}
+            </div>`).join('');
+      }
+    }
+
+    window.switchProfileSubTab = function(sub) {
+      profileSubTab = sub;
+      document.getElementById('prof-sub-public').style.background = sub === 'public' ? 'rgba(255,255,255,0.2)' : 'transparent';
+      document.getElementById('prof-sub-private').style.background = sub === 'private' ? 'rgba(255,255,255,0.2)' : 'transparent';
+      renderProfileView();
+    };
+
+    window.openAvatarModal = function() {
+      document.getElementById('preset-avatar-grid').innerHTML = PRESET_AVATARS.map((p, i) =>
+        `<button onclick="selectPresetAvatar(${i})" style="width:56px;height:56px;margin:0 auto;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,0.35);"><img src="${makeAvatarSvg(p.bg, p.emoji)}" style="width:100%;height:100%;" /></button>`
+      ).join('');
+      openModal('avatar-modal');
+    };
+    window.selectPresetAvatar = function(i) {
+      if (!currentUser || isGuest) return;
+      profilesMap[currentUser.uid] = Object.assign({}, profilesMap[currentUser.uid] || { uid: currentUser.uid }, { avatarUrl: makeAvatarSvg(PRESET_AVATARS[i].bg, PRESET_AVATARS[i].emoji) });
+      persistLocalData(); refreshAllViews(); closeModal('avatar-modal'); showToast('Đã đổi ảnh đại diện ✦');
+    };
+    window.handleAvatarUpload = function(e) {
+      const f = e.target.files && e.target.files[0]; if (!f || !currentUser || isGuest) return;
+      const r = new FileReader();
+      r.onload = function(ev) {
+        profilesMap[currentUser.uid] = Object.assign({}, profilesMap[currentUser.uid] || { uid: currentUser.uid }, { avatarUrl: ev.target.result });
+        persistLocalData(); refreshAllViews(); closeModal('avatar-modal'); showToast('Đã tải ảnh đại diện mới ✦');
+      };
+      r.readAsDataURL(f);
+    };
+
+    window.openEditProfileModal = function() {
+      const prof = profilesMap[currentUser.uid] || {};
+      document.getElementById('edit-name-input').value = prof.displayName || currentUser.displayName || '';
+      document.getElementById('edit-bio-input').value = prof.bio || '';
+      openModal('edit-profile-modal');
+    };
+    window.saveProfileEdits = function() {
+      const n = document.getElementById('edit-name-input').value.trim();
+      const b = document.getElementById('edit-bio-input').value.trim();
+      if (!n) { showToast('Tên hiển thị không được trống.'); return; }
+      profilesMap[currentUser.uid] = Object.assign({}, profilesMap[currentUser.uid] || { uid: currentUser.uid, avatarUrl: DEFAULT_AVATAR }, { displayName: n, bio: b || 'Đang học cách dịu dàng với chính mình.' });
+      persistLocalData(); refreshAllViews(); closeModal('edit-profile-modal'); showToast('Đã lưu hồ sơ ✦');
+    };
+
+    // =========================================================================
+    // PHÒNG CHỦ WEB (6 SUB-TABS + 2 REPLY MODES + CHECK BANNER)
+    // =========================================================================
+    window.setAdminFilter = function(f) {
+      adminFilter = f;
+      ['letters', 'void', 'care', 'pets', 'jar', 'toxic'].forEach(id => {
+        const el = document.getElementById('adm-tab-' + id);
+        if (el) el.classList.toggle('active', id === f);
+      });
+      renderAdminView();
+    };
+    window.selectAdminPet = function(pid) { selectedAdminPetId = pid; renderAdminView(); };
+
+    window.generateAutoReplyDraft = function(tone, letterId) {
+      const l = privateLetters.find(x => x.id === letterId);
+      const txt = ((l && l.body) + ' ' + (l && l.caption)).toLowerCase();
+      let draft = '';
+      if (tone === 'gentle') draft = 'Mình đã đọc hết từng dòng bạn viết rồi nè. Hôm nay bạn đã vất vả nhiều rồi, cứ thở một hơi thật sâu, uống ngụm nước ấm rồi nghỉ ngơi nhé, mình luôn ở đây lắng nghe bạn 🤍';
+      else if (tone === 'bestie') draft = 'Ê đọc xong thương dễ sợ luôn á! Thôi dẹp hết mấy thứ nhức đầu đó qua một bên đi, xả xong rồi thì đi ngủ sớm hoặc ăn gì ngon ngon cho đỡ tụt mood nghe chưa 😤🤍';
+      else if (tone === 'study') draft = 'Năm lớp 12 áp lực điểm số với thi cử đúng là muốn xỉu ngang thật, nhưng sức khỏe của bạn mới là quan trọng nhất đó! Đề khó quá thì gấp sách lại nghỉ xíu rồi mai cày tiếp nha ✨';
+      else {
+        if (txt.includes('học') || txt.includes('thi') || txt.includes('điểm') || txt.includes('lớp 12')) draft = 'Mình hiểu cảm giác bị bài vở đè nặng mệt cỡ nào mà. Bạn đã cố gắng rất nhiều rồi, đừng tự ép mình quá nha, mình luôn tin bạn làm được 🌿';
+        else draft = 'Cảm ơn bạn đã tin tưởng gửi tâm sự này cho mình. Mong là sau khi viết ra hết bạn đã thấy nhẹ lòng hơn phần nào. Nhớ ngủ sớm và giữ sức khỏe nhé ✦';
+      }
+      const ta = document.getElementById('admin-reply-input');
+      const bn = document.getElementById('admin-check-banner');
+      if (ta) { ta.value = draft; ta.focus(); }
+      if (bn) bn.classList.remove('hidden');
+    };
+
+    function renderAdminView() {
+      if (!isAdmin) return;
+      const myProf = profilesMap[currentUser.uid] || {};
+      document.getElementById('admin-avatar-img').src = myProf.avatarUrl || DEFAULT_AVATAR;
+      document.getElementById('admin-owner-name').textContent = myProf.displayName || 'Chủ Web';
+
+      const unread = privateLetters.filter(l => !l.isRead).length;
+      document.getElementById('admin-unread-pill').textContent = unread + ' mới';
+      document.getElementById('nav-admin-badge').classList.toggle('hidden', unread === 0 && careAlerts.length === 0);
+      document.getElementById('adm-care-dot').classList.toggle('hidden', careAlerts.length === 0);
+
+      const box = document.getElementById('admin-list-container');
+
+      if (adminFilter === 'letters') {
+        box.innerHTML = !privateLetters.length ? `<div class="admin-card text-center" style="font-size:12px;">Chưa có thư mật nào ✦</div>`
+          : privateLetters.map(l => `
+            <div onclick="openAdminLetterModal('${escapeHtml(l.id)}')" class="admin-card flex-col gap-1" style="cursor:pointer;">
+              <div class="flex justify-between items-center">
+                <strong style="font-size:12px;">${escapeHtml(l.authorName)}</strong>
+                <span style="font-size:10px;padding:2px 8px;border-radius:999px;font-weight:700;background:${l.isRead ? '#E8FFBE' : '#CE4A4A'};color:${l.isRead ? '#3B5E2B' : '#EDF8E5'};">${l.isRead ? '✦ Đã đọc' : 'Mới'}</span>
+              </div>
+              <div class="serif admin-brick" style="font-size:14px;font-weight:700;">${escapeHtml(l.caption)}</div>
+              <p class="serif" style="font-size:12px;opacity:0.85;">${escapeHtml(l.body)}</p>
+            </div>`).join('');
+      } else if (adminFilter === 'void') {
+        box.innerHTML = `<div class="admin-card" style="font-size:11px;"><strong class="admin-brick">✦ Kho Mây Gió bí mật:</strong> Chỉ Chủ Web mới nhìn thấy những thư đã thả vào hư không.</div>` +
+          (!voidLetters.length ? `<div class="admin-card text-center" style="font-size:12px;">Chưa có thư Mây Gió nào ✨</div>`
+            : voidLetters.map(v => `
+              <div class="admin-card flex-col gap-2">
+                <div class="flex justify-between"><strong style="font-size:12px;">${escapeHtml(v.authorName)}</strong><span style="font-size:10px;">${escapeHtml(v.mood)}</span></div>
+                <div class="serif admin-brick" style="font-size:14px;font-weight:700;">${escapeHtml(v.caption)}</div>
+                <p class="serif" style="font-size:12px;white-space:pre-line;">${escapeHtml(v.body)}</p>
+                <div class="flex gap-2">
+                  <button onclick="openAdminCareChat('${escapeHtml(v.authorUid)}','${escapeHtml(v.authorName)}')" class="admin-btn-primary" style="flex:1;font-size:11px;">💌 Hỏi thăm nhẹ 1-1</button>
+                  <button onclick="deleteVoidLetter('${escapeHtml(v.id)}')" class="admin-btn-soft" style="font-size:11px;">Xóa</button>
+                </div>
+              </div>`).join(''));
+      } else if (adminFilter === 'care') {
+        box.innerHTML = !careAlerts.length ? `<div class="admin-card text-center" style="font-size:12px;">Chưa có bạn nào online ≥ 2 giờ 🌙</div>`
+          : careAlerts.map(a => `
+            <div class="admin-card flex-col gap-2">
+              <div class="flex justify-between items-center"><strong style="font-size:12px;">${escapeHtml(a.userName)}</strong><span style="font-size:10px;background:#FFB8E3;padding:2px 8px;border-radius:999px;font-weight:700;">⏱ ${escapeHtml(a.durationLabel)}</span></div>
+              <p style="font-size:11px;">Vị trí: ${escapeHtml(a.location)}</p>
+              <div class="flex gap-2">
+                <button onclick="openAdminCareChat('${escapeHtml(a.userUid)}','${escapeHtml(a.userName)}')" class="admin-btn-primary" style="flex:1;font-size:11px;">💌 Hỏi thăm riêng</button>
+                <button onclick="dismissCareAlert('${escapeHtml(a.id)}')" class="admin-btn-soft" style="font-size:11px;">Bỏ qua</button>
+              </div>
+            </div>`).join('');
+      } else if (adminFilter === 'pets') {
+        const pet = PET_VISITORS.find(p => p.id === selectedAdminPetId) || PET_VISITORS[0];
+        const quotes = petQuotesMap[pet.id] || [];
+        box.innerHTML = `
+          <div class="no-scrollbar flex gap-1" style="overflow-x:auto;padding-bottom:4px;">
+            ${PET_VISITORS.map(p => `<button onclick="selectAdminPet('${p.id}')" class="admin-tab ${p.id === pet.id ? 'active' : ''}" style="flex-shrink:0;padding:6px 10px;">${p.emoji} ${p.name}</button>`).join('')}
+          </div>
+          <div class="admin-card flex-col gap-2">
+            <strong class="admin-brick" style="font-size:12px;">${pet.emoji} Thêm lời khuyên cho ${pet.name}:</strong>
+            <textarea id="new-pet-quote-input" rows="2" placeholder="Nhập câu động viên mới..." class="admin-input" style="resize:none;"></textarea>
+            <button onclick="addPetQuote('${pet.id}')" class="admin-btn-primary" style="font-size:12px;">Thêm lời khuyên ✦</button>
+          </div>
+          ${quotes.map((q, idx) => `
+            <div class="admin-card flex-col gap-2">
+              <textarea id="pet-q-edit-${idx}" rows="2" class="admin-input" style="resize:none;">${escapeHtml(q)}</textarea>
+              <div class="flex gap-2" style="justify-content:flex-end;">
+                <button onclick="editPetQuote('${pet.id}',${idx})" class="admin-btn-primary" style="font-size:10px;padding:5px 10px;">Lưu sửa</button>
+                <button onclick="deletePetQuote('${pet.id}',${idx})" class="admin-btn-soft" style="font-size:10px;padding:5px 10px;">Xóa</button>
+              </div>
+            </div>`).join('')}
+        `;
+      } else if (adminFilter === 'jar') {
+        box.innerHTML = `
+          <div class="admin-card flex-col gap-2">
+            <strong class="admin-brick" style="font-size:12px;">🫙 Bỏ thêm lời nhắn vào Hũ Giấy:</strong>
+            <textarea id="new-jar-note-input" rows="2" placeholder="Viết câu dỗ dành riêng của hai đứa..." class="admin-input" style="resize:none;"></textarea>
+            <button onclick="addCustomJarNote()" class="admin-btn-primary" style="font-size:12px;">Bỏ vào Hũ Giấy 🫙</button>
+          </div>
+          ${customJarNotes.map(n => `<div class="admin-card flex justify-between items-center gap-2"><p class="serif italic" style="font-size:12px;">“${escapeHtml(n.text)}”</p><button onclick="deleteCustomJarNote('${escapeHtml(n.id)}')" class="admin-brick" style="font-size:11px;font-weight:700;">Xóa</button></div>`).join('')}
+        `;
+      } else if (adminFilter === 'toxic') {
+        box.innerHTML = !publicPosts.length ? `<div class="admin-card text-center" style="font-size:12px;">Trang chủ đang rất yên bình 🌿</div>`
+          : publicPosts.map(p => {
+            const cmts = publicComments.filter(c => c.postId === p.id);
+            return `<div class="admin-card flex-col gap-2">
+              <div class="flex justify-between items-center"><strong style="font-size:12px;">${escapeHtml(p.authorName)}</strong><button onclick="deletePublicPost('${escapeHtml(p.id)}')" class="admin-btn-primary" style="font-size:10px;padding:4px 9px;">Xóa bài</button></div>
+              <div class="serif admin-brick" style="font-size:13px;font-weight:700;">${escapeHtml(p.caption)}</div>
+              <div class="flex-col gap-1" style="border-top:1px solid rgba(206,74,74,0.2);padding-top:6px;">
+                ${cmts.map(c => `<div class="flex justify-between items-center gap-2" style="background:rgba(255,255,255,0.75);padding:6px 8px;border-radius:10px;"><span style="font-size:11px;"><strong>${escapeHtml(c.authorName)}:</strong> ${escapeHtml(c.text)}</span><button onclick="deleteComment('${escapeHtml(c.id)}')" class="admin-brick" style="font-size:10px;font-weight:700;flex-shrink:0;">Xóa cmt</button></div>`).join('') || '<span style="font-size:11px;opacity:0.65;">Chưa có bình luận.</span>'}
+              </div>
+            </div>`;
+          }).join('');
+      }
+    }
+
+    window.openAdminLetterModal = function(id) {
+      const l = privateLetters.find(x => x.id === id); if (!l) return;
+      document.getElementById('admin-letter-body').innerHTML = `
+        <div class="admin-card flex-col gap-2">
+          <div class="flex justify-between"><strong style="font-size:13px;">${escapeHtml(l.authorName)}</strong><span style="font-size:10px;">${escapeHtml(l.mood)}</span></div>
+          <h3 class="serif admin-brick" style="font-size:16px;font-weight:700;">${escapeHtml(l.caption)}</h3>
+          <p class="serif" style="font-size:13px;line-height:1.6;white-space:pre-line;">${escapeHtml(l.body)}</p>
+        </div>
+        <div class="admin-card flex-col gap-2">
+          <p class="admin-brick" style="font-size:11px;font-weight:700;">✨ Gợi ý hồi âm tự động:</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <button onclick="generateAutoReplyDraft('gentle','${escapeHtml(l.id)}')" class="admin-btn-soft" style="font-size:10px;">🌿 Dịu dàng</button>
+            <button onclick="generateAutoReplyDraft('bestie','${escapeHtml(l.id)}')" class="admin-btn-soft" style="font-size:10px;">😜 Bạn thân cà khịa nhẹ</button>
+            <button onclick="generateAutoReplyDraft('study','${escapeHtml(l.id)}')" class="admin-btn-soft" style="font-size:10px;">📚 An ủi áp lực thi cử</button>
+            <button onclick="generateAutoReplyDraft('smart','${escapeHtml(l.id)}')" class="admin-btn-soft" style="font-size:10px;">🧠 Gợi ý theo nội dung</button>
+          </div>
+          <div id="admin-check-banner" class="hidden" style="font-size:11px;font-weight:700;color:#CE4A4A;background:#E8FFBE;border:1px solid rgba(206,74,74,0.3);padding:8px 10px;border-radius:10px;">
+            Chủ web kiểm tra & chỉnh sửa lại trước khi gửi nhé ✦
+          </div>
+          <textarea id="admin-reply-input" rows="4" placeholder="Tự viết hồi âm hoặc bấm nút gợi ý ở trên..." class="admin-input" style="resize:none;">${escapeHtml(l.adminReply || '')}</textarea>
+          <button onclick="sendAdminReply('${escapeHtml(l.id)}')" class="admin-btn-primary w-full" style="font-size:13px;">Xác nhận gửi hồi âm 💌</button>
+        </div>
+      `;
+      openModal('admin-letter-modal');
+    };
+
+    window.sendAdminReply = function(id) {
+      const l = privateLetters.find(x => x.id === id);
+      if (l) { l.isRead = true; l.adminReply = document.getElementById('admin-reply-input').value.trim(); }
+      persistLocalData(); refreshAllViews(); closeModal('admin-letter-modal'); showToast('Đã gửi hồi âm nhẹ nhàng 💌');
+    };
+
+    window.addPetQuote = function(pid) {
+      const inp = document.getElementById('new-pet-quote-input');
+      const txt = inp && inp.value.trim(); if (!txt) return;
+      if (!petQuotesMap[pid]) petQuotesMap[pid] = [];
+      petQuotesMap[pid].push(txt); persistLocalData(); refreshAllViews(); showToast('Đã thêm lời khuyên 🐾');
+    };
+    window.editPetQuote = function(pid, idx) {
+      const inp = document.getElementById('pet-q-edit-' + idx);
+      const txt = inp && inp.value.trim(); if (!txt) return;
+      petQuotesMap[pid][idx] = txt; persistLocalData(); refreshAllViews(); showToast('Đã cập nhật ✦');
+    };
+    window.deletePetQuote = function(pid, idx) {
+      petQuotesMap[pid].splice(idx, 1); persistLocalData(); refreshAllViews(); showToast('Đã xóa lời khuyên.');
+    };
+    window.addCustomJarNote = function() {
+      const inp = document.getElementById('new-jar-note-input');
+      const txt = inp && inp.value.trim(); if (!txt) return;
+      customJarNotes.unshift({ id: 'jar-' + Date.now(), text: txt });
+      persistLocalData(); refreshAllViews(); showToast('Đã bỏ vào Hũ Giấy 🫙');
+    };
+    window.deleteCustomJarNote = function(id) { customJarNotes = customJarNotes.filter(n => n.id !== id); persistLocalData(); refreshAllViews(); };
+    window.deleteVoidLetter = function(id) { showConfirm('Xóa thư Mây Gió này?', () => { voidLetters = voidLetters.filter(v => v.id !== id); persistLocalData(); refreshAllViews(); }); };
+    window.deletePublicPost = function(id) { showConfirm('Xóa bài công khai này?', () => { publicPosts = publicPosts.filter(p => p.id !== id); persistLocalData(); refreshAllViews(); }); };
+    window.deleteComment = function(id) { showConfirm('Xóa bình luận này?', () => { publicComments = publicComments.filter(c => c.id !== id); persistLocalData(); refreshAllViews(); }); };
+
+    // =========================================================================
+    // PERSISTENCE, SEEDING & BOOTSTRAP
+    // =========================================================================
+    function persistLocalData() {
+      store.write('profiles', profilesMap);
+      store.write('posts', publicPosts);
+      store.write('comments', publicComments);
+      store.write('letters', privateLetters);
+      store.write('voidLetters', voidLetters);
+      store.write('petQuotesMap', petQuotesMap);
+      store.write('careAlerts', careAlerts);
+      store.write('careChats', careChats);
+      store.write('customJarNotes', customJarNotes);
+    }
+
+    function refreshAllViews() {
+      renderPublicFeed();
+      renderProfileView();
+      updateCareHeaderBtn();
+      if (isAdmin) renderAdminView();
+      if (activePostId) renderPostModal(activePostId);
+      if (activeCareChatUid) renderCareChatMessages();
+    }
+
+    function loadLocalData() {
+      profilesMap = store.read('profiles', {});
+      publicPosts = store.read('posts', []);
+      publicComments = store.read('comments', []);
+      privateLetters = store.read('letters', []);
+      voidLetters = store.read('voidLetters', []);
+      petQuotesMap = store.read('petQuotesMap', JSON.parse(JSON.stringify(DEFAULT_PET_QUOTES)));
+      careAlerts = store.read('careAlerts', []);
+      careChats = store.read('careChats', []);
+      customJarNotes = store.read('customJarNotes', []);
+
+      if (!publicPosts.length) {
+        publicPosts = [
+          { id: 'sample-1', authorUid: 'sys-1', authorName: 'Góc Nhỏ Lắng Nghe', authorAvatar: makeAvatarSvg('#8BE8CB', '🌙'), mood: '🌿 Bình yên', caption: 'Chào bạn, hôm nay bạn đã vất vả rồi', body: 'Nếu ngày hôm nay có quá nhiều áp lực bài vở hay những điều khó nói thành lời, bạn cứ ghé vào đây ngồi xuống một chút nhé. Ở đây không đếm lượt thích, không so sánh — chỉ có sự lắng nghe dịu dàng.', satBy: ['sys-2'], createdAtMs: Date.now() - 3600000 }
+        ];
+        privateLetters = [
+          { id: 'sample-priv-1', authorUid: 'friend-12', authorEmail: 'banthan12@gmail.com', authorName: 'Bạn Lớp 12', authorAvatar: makeAvatarSvg('#FFB49A', '🌸'), mood: '📚 Áp lực', caption: 'Hôm nay làm đề thi thử tụt mood quá...', body: 'Mình giải mãi mấy câu vận dụng cao không ra, thấy lo quá trời luôn. Vô đây xả một xíu cho đỡ nặng đầu.', isRead: false, adminReply: '', createdAtMs: Date.now() - 1800000 }
+        ];
+        voidLetters = [
+          { id: 'sample-void-1', authorUid: 'friend-12', authorName: 'Bạn Lớp 12', authorAvatar: makeAvatarSvg('#FFB49A', '🌸'), mood: '🌧️ Mệt nhẹ', caption: 'Thả hết mệt mỏi theo gió', body: 'Ước gì kỳ thi qua thật nhanh để được ngủ một giấc tới trưa không cần báo thức.', createdAtMs: Date.now() - 900000 }
+        ];
+        careAlerts = [
+          { id: 'sample-care-1', userUid: 'friend-12', userName: 'Bạn Lớp 12', userEmail: 'banthan12@gmail.com', userAvatar: makeAvatarSvg('#FFB49A', '🌸'), durationLabel: '2 giờ 05 phút', location: 'Khu 4 Mùa Việt Nam', createdAtMs: Date.now() - 300000 }
+        ];
+        persistLocalData();
+      }
+    }
+
+    async function initApp() {
+      updateTimeGreetings();
+      document.getElementById('letter-date-display').textContent = formatDateVN(Date.now());
+      renderStampPills();
+      renderEmotionGrid();
+      setTheme(currentTheme);
+      initIntroScene();
+      initAmbientParticles();
+      window.addEventListener('resize', () => { initIntroScene(); initAmbientParticles(); });
+      animateIntro();
+      animateAmbient();
+
+      // Online 2h session monitor
+      setInterval(() => {
+        totalOnlineSeconds++;
+        if (!twoHourAlertSent && totalOnlineSeconds >= 7200) window.triggerTwoHourCareAlert(false);
+      }, 1000);
+
+      loadLocalData();
+      const savedSess = store.read('session', null);
+      applyAuthUser(savedSess || { uid: 'guest-local', email: '', displayName: 'Khách', isAnonymous: true });
+
+      // Optional Firebase dynamic connection (ONLY when real keys are pasted)
+      if (firebaseConfig.apiKey && firebaseConfig.apiKey !== 'YOUR_FIREBASE_API_KEY') {
+        try {
+          const [appMod, authMod, fsMod] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+          ]);
+          const app = appMod.initializeApp(firebaseConfig);
+          fb = { app, auth: authMod.getAuth(app), db: fsMod.getFirestore(app), authFns: authMod, fs: fsMod };
+          useLocalMode = false;
+        } catch (e) {
+          useLocalMode = true;
+        }
+      }
+    }
+
+    initApp();
+  })();
+  </script>
+</body>
+</html>
