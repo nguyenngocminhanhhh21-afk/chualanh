@@ -12,6 +12,8 @@
 
   <!-- Inline SVG App Icon & Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238BE8CB'/%3E%3Cstop offset='100%25' stop-color='%23303633'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='28' fill='url(%23g)'/%3E%3Cpath d='M24 44 L60 68 L96 44 L96 86 C96 90 92 94 88 94 L32 94 C28 94 24 90 24 86 Z' fill='rgba(255,255,255,0.22)' stroke='%23ffffff' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M24 44 L60 24 L96 44' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M74 26 L76.5 33.5 L84 36 L76.5 38.5 L74 46 L71.5 38.5 L64 36 L71.5 33.5 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238BE8CB'/%3E%3Cstop offset='100%25' stop-color='%23303633'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cpath d='M36 66 L90 102 L144 66 L144 128 C144 135 138 140 132 140 L48 140 C42 140 36 135 36 128 Z' fill='rgba(255,255,255,0.22)' stroke='%23ffffff' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M36 66 L90 36 L144 66' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M111 39 L115 50 L126 54 L115 58 L111 69 L107 58 L96 54 L107 50 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22L%E1%BA%AFng%20Nghe%22%2C%22short_name%22%3A%22L%E1%BA%AFng%20Nghe%22%2C%22description%22%3A%22N%C6%A1i%20m%E1%BB%99t%20ng%C3%A0y%20m%E1%BB%87t%20nh%E1%BB%8Dc%20c%E1%BB%A7a%20b%E1%BA%A1n%20%C4%91%C6%B0%E1%BB%A3c%20l%E1%BA%AFng%20nghe%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23232826%22%2C%22theme_color%22%3A%22%23303633%22%7D" />
 
   <style>
     /* =====================================================================
@@ -596,6 +598,13 @@
 
       <!-- ==================== TAB 4: CÁ NHÂN ==================== -->
       <div id="view-profile" class="tab-view hidden flex-col gap-3">
+        <!-- Subtle Cloud / Local Sync Status Badge -->
+        <div class="flex justify-center">
+          <span class="sync-status-badge glass-card text-sec" style="padding:5px 12px; font-size:11px; border-radius:999px;">
+            ⏳ Đang kiểm tra kết nối...
+          </span>
+        </div>
+
         <div id="profile-guest-box" class="glass-card flex-col items-center text-center gap-3" style="padding:24px;">
           <div style="width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; font-size:28px;">🌙</div>
           <div>
@@ -649,6 +658,7 @@
                 <button onclick="openEditProfileModal()" class="admin-brick" style="font-size:11px; font-weight:600; text-decoration:underline;">Đổi tên & tiểu sử</button>
                 <button onclick="previewMidnightPopup()" class="admin-btn-soft" style="font-size:10px; padding:3px 8px;">🌙 Xem thử sau 24h</button>
               </div>
+              <div class="sync-status-badge" style="margin-top:5px; font-size:10px; opacity:0.8;">⏳ Đang kiểm tra kết nối...</div>
             </div>
           </div>
 
@@ -853,19 +863,43 @@
       </div>
       <div class="flex-col gap-3">
         <div>
-          <div class="flex justify-between" style="font-size:12px; margin-bottom:4px;"><span>🎹 Nhạc nền Piano dịu nhẹ</span><span id="vol-piano-lbl" class="text-mut">0%</span></div>
+          <div class="flex justify-between items-center" style="font-size:12px; margin-bottom:6px;">
+            <span>🎹 Nhạc nền Piano dịu nhẹ</span>
+            <div class="flex items-center gap-2">
+              <span id="vol-piano-lbl" class="text-mut">0%</span>
+              <button id="tog-piano" onclick="toggleAudioChannel('piano')" class="btn-ghost" style="padding:2px 8px; font-size:10px; border-radius:999px;">Bật</button>
+            </div>
+          </div>
           <input id="vol-piano" type="range" min="0" max="100" value="0" oninput="setAudioChannel('piano', this.value)" class="soft-range" />
         </div>
         <div>
-          <div class="flex justify-between" style="font-size:12px; margin-bottom:4px;"><span>🌧️ Tiếng mưa rơi lất phất</span><span id="vol-rain-lbl" class="text-mut">0%</span></div>
+          <div class="flex justify-between items-center" style="font-size:12px; margin-bottom:6px;">
+            <span>🌧️ Tiếng mưa rơi lất phất</span>
+            <div class="flex items-center gap-2">
+              <span id="vol-rain-lbl" class="text-mut">0%</span>
+              <button id="tog-rain" onclick="toggleAudioChannel('rain')" class="btn-ghost" style="padding:2px 8px; font-size:10px; border-radius:999px;">Bật</button>
+            </div>
+          </div>
           <input id="vol-rain" type="range" min="0" max="100" value="0" oninput="setAudioChannel('rain', this.value)" class="soft-range" />
         </div>
         <div>
-          <div class="flex justify-between" style="font-size:12px; margin-bottom:4px;"><span>🍃 Tiếng gió đêm êm ả</span><span id="vol-wind-lbl" class="text-mut">0%</span></div>
+          <div class="flex justify-between items-center" style="font-size:12px; margin-bottom:6px;">
+            <span>🍃 Tiếng gió đêm êm ả</span>
+            <div class="flex items-center gap-2">
+              <span id="vol-wind-lbl" class="text-mut">0%</span>
+              <button id="tog-wind" onclick="toggleAudioChannel('wind')" class="btn-ghost" style="padding:2px 8px; font-size:10px; border-radius:999px;">Bật</button>
+            </div>
+          </div>
           <input id="vol-wind" type="range" min="0" max="100" value="0" oninput="setAudioChannel('wind', this.value)" class="soft-range" />
         </div>
         <div>
-          <div class="flex justify-between" style="font-size:12px; margin-bottom:4px;"><span>🔥 Lửa trại tí tách ấm áp</span><span id="vol-fire-lbl" class="text-mut">0%</span></div>
+          <div class="flex justify-between items-center" style="font-size:12px; margin-bottom:6px;">
+            <span>🔥 Lửa trại tí tách ấm áp</span>
+            <div class="flex items-center gap-2">
+              <span id="vol-fire-lbl" class="text-mut">0%</span>
+              <button id="tog-fire" onclick="toggleAudioChannel('fire')" class="btn-ghost" style="padding:2px 8px; font-size:10px; border-radius:999px;">Bật</button>
+            </div>
+          </div>
           <input id="vol-fire" type="range" min="0" max="100" value="0" oninput="setAudioChannel('fire', this.value)" class="soft-range" />
         </div>
       </div>
@@ -1017,28 +1051,30 @@
   <div id="toast" class="glass-strong toast-box hidden"></div>
 
   <!-- =====================================================================
-       7. VANILLA JAVASCRIPT (NO TOP-LEVEL MODULE IMPORTS)
+       7. VANILLA JAVASCRIPT (DYNAMIC FIREBASE v10.12.2 + SEAMLESS FALLBACK)
        ===================================================================== -->
   <script>
   (function() {
     'use strict';
 
     // =========================================================================
-    // FIREBASE CONFIG (Replace with your real Firebase Project keys on GitHub)
+    // EXACT USER FIREBASE PROJECT CONFIG ("lang-nghe")
     // =========================================================================
     const ADMIN_EMAIL = 'nguyenngocminhanhhh21@gmail.com';
-    const APP_ID = 'lang-nghe-pwa-v4';
+    const APP_ID = 'lang-nghe-pwa-v5';
     const firebaseConfig = {
-      apiKey: "YOUR_FIREBASE_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyCJz-HbxLTg8BFSKEXvHxhzQf54UPOVvrA",
+      authDomain: "lang-nghe.firebaseapp.com",
+      projectId: "lang-nghe",
+      storageBucket: "lang-nghe.firebasestorage.app",
+      messagingSenderId: "616962649658",
+      appId: "1:616962649658:web:4891245acb6121e00e4f03"
     };
 
     let fb = null;
     let useLocalMode = true;
+    let unsubs = [];
+    let listenersAttached = false;
 
     // Safe Storage Wrapper (works even in strict sandboxed iframes)
     const memStore = {};
@@ -1058,6 +1094,33 @@
         try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {}
       }
     };
+
+    function updateSyncStatusUI(connected) {
+      const label = connected ? '☁️ Đã kết nối đám mây' : '📱 Chế độ xem thử cục bộ';
+      document.querySelectorAll('.sync-status-badge').forEach(el => { el.textContent = label; });
+    }
+
+    // Compress uploaded images to small JPEG <= 120px so they fit Firestore smoothly
+    function compressImageToBase64(file, maxSize, callback) {
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          let w = img.width, h = img.height;
+          if (w > h) { if (w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; } }
+          else { if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; } }
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          try { callback(canvas.toDataURL('image/jpeg', 0.78)); }
+          catch (e) { callback(ev.target.result); }
+        };
+        img.onerror = function() { callback(ev.target.result); };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
     // =========================================================================
     // CONSTANTS & SAMPLE DATA
@@ -1188,7 +1251,11 @@
       { id: 'dong', name: 'Mùa Đông', icon: '❄️', bg: 'linear-gradient(180deg,#101726 0%,#24344d 55%,#4a6580 100%)', line: 'Trời se lạnh một chút để thấy vòng tay và hơi ấm đáng quý biết bao.', chords: [[261.6,311.1,392],[233.1,293.7,349.2],[196,246.9,293.7]] },
       { id: 'tet', name: 'Tết Nguyên Đán', icon: '🧧', bg: 'linear-gradient(180deg,#3b0d15 0%,#7a1c24 55%,#c94a38 100%)', line: 'Chúc năm mới bình an, mọi muộn phiền năm cũ nhẹ nhàng ở lại phía sau.', chords: [[261.6,329.6,392,523.3],[293.7,392,440]] },
       { id: 'valentine', name: 'Lễ Tình Nhân 14/2', icon: '💝', bg: 'linear-gradient(180deg,#301324 0%,#7a2549 55%,#d46286 100%)', line: 'Trước khi yêu thương thế giới, hãy luôn yêu thương chính mình thật nhiều.', chords: [[261.6,329.6,392],[220,261.6,329.6]] },
+      { id: 'm8-3', name: 'Quốc Tế Phụ Nữ 8/3', icon: '💐', bg: 'linear-gradient(180deg,#33182b 0%,#80355d 55%,#e895b4 100%)', line: 'Chúc bạn luôn rạng rỡ, được nâng niu và dịu dàng với chính mình mỗi ngày.', chords: [[261.6,329.6,392],[293.7,349.2,440]] },
+      { id: 'm30-4', name: 'Lễ 30/4 — 1/5', icon: '🇻🇳', bg: 'linear-gradient(180deg,#2e1118 0%,#7a222b 55%,#d46a4c 100%)', line: 'Kỳ nghỉ bình yên rồi, tạm gác hết bài vở và thở một hơi thật sâu nhé.', chords: [[293.7,370,440],[261.6,329.6,392]] },
+      { id: 'm2-9', name: 'Quốc Khánh 2/9', icon: '⭐', bg: 'linear-gradient(180deg,#2c1016 0%,#7a1f28 55%,#d48c4a 100%)', line: 'Chiều thu tháng Chín dịu mát, chúc bạn một ngày nghỉ lễ thật nhẹ lòng.', chords: [[261.6,329.6,392],[220,261.6,329.6]] },
       { id: 'trung-thu', name: 'Tết Trung Thu', icon: '🏮', bg: 'linear-gradient(180deg,#0f152e 0%,#262d59 55%,#6b4c6e 100%)', line: 'Trăng rằm tròn vành vạnh, gửi theo đèn trời những điều ước bình yên.', chords: [[293.7,349.2,440],[261.6,329.6,392]] },
+      { id: 'm20-10', name: 'Phụ Nữ Việt Nam 20/10', icon: '🌷', bg: 'linear-gradient(180deg,#301627 0%,#7a2c53 55%,#e085a8 100%)', line: 'Mong những đóa hoa đẹp nhất và những điều ngọt ngào nhất luôn tìm đến bạn.', chords: [[261.6,329.6,392],[349.2,440,523.3]] },
       { id: 'halloween', name: 'Halloween 31/10', icon: '🎃', bg: 'linear-gradient(180deg,#161124 0%,#3a2247 55%,#7d4427 100%)', line: 'Đêm huyền bí nhưng thật ấm áp bên ánh nến nhỏ lung linh.', chords: [[220,261.6,329.6],[196,233.1,293.7]] },
       { id: 'giang-sinh', name: 'Giáng Sinh 24/12', icon: '🎄', bg: 'linear-gradient(180deg,#122620 0%,#1f4a3c 55%,#5c262e 100%)', line: 'Tuyết rơi nhè nhẹ ngoài ô cửa, chúc bạn một mùa Giáng Sinh an lành.', chords: [[261.6,329.6,392],[349.2,440,523.3]] }
     ];
@@ -1219,13 +1286,13 @@
 
     let profilesMap = {};
     let publicPosts = [];
-    let publicComments = [];
     let privateLetters = [];
     let voidLetters = [];
     let petQuotesMap = JSON.parse(JSON.stringify(DEFAULT_PET_QUOTES));
     let careAlerts = [];
     let careChats = [];
     let customJarNotes = [];
+    let sharedAdminProfile = null;
 
     // Hug & Emotion state
     let hugCount = store.read('hugCount_' + new Date().toDateString(), 0);
@@ -1287,7 +1354,11 @@
       const d = vn.getDate();
       if ((m === 1 && d >= 20) || (m === 2 && d <= 10)) return SEASONS_CATALOG.find(s => s.id === 'tet');
       if (m === 2 && d === 14) return SEASONS_CATALOG.find(s => s.id === 'valentine');
-      if (m === 9 && d >= 10 && d <= 25) return SEASONS_CATALOG.find(s => s.id === 'trung-thu');
+      if (m === 3 && d === 8) return SEASONS_CATALOG.find(s => s.id === 'm8-3');
+      if ((m === 4 && d === 30) || (m === 5 && d === 1)) return SEASONS_CATALOG.find(s => s.id === 'm30-4');
+      if (m === 9 && d === 2) return SEASONS_CATALOG.find(s => s.id === 'm2-9');
+      if (m === 9 && d >= 10 && d <= 28) return SEASONS_CATALOG.find(s => s.id === 'trung-thu');
+      if (m === 10 && d === 20) return SEASONS_CATALOG.find(s => s.id === 'm20-10');
       if (m === 10 && d >= 29) return SEASONS_CATALOG.find(s => s.id === 'halloween');
       if (m === 12 && d >= 20 && d <= 26) return SEASONS_CATALOG.find(s => s.id === 'giang-sinh');
       if (m >= 2 && m <= 4) return SEASONS_CATALOG.find(s => s.id === 'xuan');
@@ -1297,7 +1368,7 @@
     }
 
     // =========================================================================
-    // WEB AUDIO API ENGINE (ZERO EXTERNAL FILES, SAFE GUARDS)
+    // WEB AUDIO API ENGINE (ZERO EXTERNAL FILES)
     // =========================================================================
     let audioCtx = null;
     const audioNodes = { rain: null, wind: null, fire: null };
@@ -1354,9 +1425,15 @@
     }
 
     window.setAudioChannel = function(ch, val) {
-      const v = Number(val) / 100;
+      const num = Number(val);
+      const v = num / 100;
       const lbl = document.getElementById('vol-' + ch + '-lbl');
-      if (lbl) lbl.textContent = val + '%';
+      const tog = document.getElementById('tog-' + ch);
+      if (lbl) lbl.textContent = num + '%';
+      if (tog) {
+        tog.textContent = num > 0 ? 'Đang bật' : 'Bật';
+        tog.className = num > 0 ? 'btn-accent' : 'btn-ghost';
+      }
       const ctx = ensureAudioCtx();
       if (!ctx) return;
 
@@ -1364,6 +1441,7 @@
         pianoVol = v;
         if (v > 0 && !pianoTimer) {
           const notes = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3];
+          playSoftPianoNote(ctx, notes[0], pianoVol);
           pianoTimer = setInterval(() => {
             if (pianoVol > 0) playSoftPianoNote(ctx, notes[Math.floor(Math.random() * notes.length)], pianoVol);
           }, 2200);
@@ -1374,6 +1452,14 @@
         if (!audioNodes[ch]) audioNodes[ch] = createNoiseNode(ctx, ch);
         audioNodes[ch].gain.gain.setTargetAtTime(v * 0.22, ctx.currentTime, 0.1);
       }
+    };
+
+    window.toggleAudioChannel = function(ch) {
+      const slider = document.getElementById('vol-' + ch);
+      if (!slider) return;
+      const nextVal = Number(slider.value) > 0 ? 0 : 45;
+      slider.value = nextVal;
+      window.setAudioChannel(ch, nextVal);
     };
 
     window.muteAllAudio = function() {
@@ -1448,23 +1534,19 @@
       ctx.save();
       ctx.translate(x, y + Math.sin(t * 2 + x * 0.02) * 2.5);
       ctx.scale(dir * scale, scale);
-      // Water ripple underneath
       ctx.strokeStyle = 'rgba(255,255,255,0.28)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.ellipse(0, 14, 34 + Math.sin(t * 3) * 4, 5, 0, 0, Math.PI * 2);
       ctx.stroke();
-      // Body
       ctx.fillStyle = 'rgba(255,255,255,0.92)';
       ctx.beginPath();
       ctx.ellipse(-2, 6, 22, 11, 0, 0, Math.PI * 2);
       ctx.fill();
-      // Wing curve
       ctx.fillStyle = 'rgba(240,248,255,0.85)';
       ctx.beginPath();
       ctx.ellipse(-6, 2, 15, 7, -0.25, 0, Math.PI * 2);
       ctx.fill();
-      // Graceful S-neck & head
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 5;
       ctx.lineCap = 'round';
@@ -1474,7 +1556,6 @@
       ctx.stroke();
       ctx.fillStyle = '#FFFFFF';
       ctx.beginPath(); ctx.arc(23, -22, 4.2, 0, Math.PI * 2); ctx.fill();
-      // Tiny beak
       ctx.fillStyle = '#FFB49A';
       ctx.beginPath(); ctx.moveTo(27, -22); ctx.lineTo(32, -20.5); ctx.lineTo(27, -19.5); ctx.closePath(); ctx.fill();
       ctx.restore();
@@ -1486,7 +1567,6 @@
       const t = performance.now() * 0.001;
       ictx.clearRect(0, 0, w, h);
 
-      // Shimmering water band at bottom
       const waterY = h - 76;
       const wg = ictx.createLinearGradient(0, waterY, 0, h);
       wg.addColorStop(0, 'rgba(255,255,255,0.06)');
@@ -1494,7 +1574,6 @@
       ictx.fillStyle = wg;
       ictx.fillRect(0, waterY, w, 76);
 
-      // Swans
       swans.forEach(s => {
         s.x += s.speed * s.dir;
         if (s.x > w - 45) s.dir = -1;
@@ -1502,7 +1581,6 @@
         drawSwan(ictx, s.x, waterY + 12, s.dir, s.scale, t);
       });
 
-      // Gently falling white feathers
       feathers.forEach(f => {
         f.sway += 0.018;
         f.y += f.vy;
@@ -1522,11 +1600,12 @@
     }
 
     // =========================================================================
-    // CANVAS 2: GLOBAL THEME AMBIENT ANIMATIONS (3 THEMES)
+    // CANVAS 2: GLOBAL THEME AMBIENT ANIMATIONS (3 THEMES + SHOOTING STARS)
     // =========================================================================
     const ambCanvas = document.getElementById('ambient-canvas');
     const actx = ambCanvas.getContext('2d');
     let ambParticles = [];
+    let shootingStars = [];
 
     function initAmbientParticles() {
       ambCanvas.width = window.innerWidth;
@@ -1559,6 +1638,22 @@
     function animateAmbient() {
       const w = ambCanvas.width, h = ambCanvas.height;
       actx.clearRect(0, 0, w, h);
+
+      // Shooting stars for Theme 2 (Chạng Vạng)
+      if (currentTheme === 'chang-vang' && Math.random() < 0.012 && shootingStars.length < 2) {
+        shootingStars.push({ x: Math.random() * w * 0.8 + w * 0.2, y: Math.random() * h * 0.35, vx: -(5 + Math.random() * 3), vy: 2.2 + Math.random() * 1.8, life: 1 });
+      }
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const st = shootingStars[i];
+        st.x += st.vx; st.y += st.vy; st.life -= 0.025;
+        if (st.life <= 0) { shootingStars.splice(i, 1); continue; }
+        const grad = actx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+        grad.addColorStop(0, `rgba(242,245,234,${st.life})`);
+        grad.addColorStop(1, 'rgba(255,180,154,0)');
+        actx.strokeStyle = grad; actx.lineWidth = 2;
+        actx.beginPath(); actx.moveTo(st.x, st.y); actx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8); actx.stroke();
+      }
+
       ambParticles.forEach(p => {
         p.phase += 0.025;
         const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(p.phase));
@@ -1648,7 +1743,7 @@
       const t = document.getElementById('toast');
       t.textContent = msg; t.classList.remove('hidden');
       clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.add('hidden'), 3000);
+      t._timer = setTimeout(() => t.classList.add('hidden'), 3200);
     }
 
     function showConfirm(text, onOk) {
@@ -1664,6 +1759,147 @@
     function formatDateVN(ts) {
       const d = ts ? new Date(ts) : new Date();
       return d.toLocaleDateString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    // =========================================================================
+    // FIRESTORE REAL-TIME SYNC HELPERS
+    // =========================================================================
+    async function saveSharedConfigToCloud() {
+      persistLocalData();
+      if (useLocalMode || !fb) return;
+      try {
+        await fb.fs.setDoc(fb.fs.doc(fb.db, 'app_config', 'shared_content'), {
+          jarNotes: customJarNotes,
+          animalAdvice: petQuotesMap,
+          adminProfile: sharedAdminProfile || null,
+          updatedAtMs: Date.now()
+        }, { merge: true });
+      } catch (e) { console.warn('Sync shared_content error:', e); }
+    }
+
+    async function saveUserProfileToCloud(uid, data) {
+      profilesMap[uid] = Object.assign({}, profilesMap[uid] || { uid }, data);
+      if (isAdmin && currentUser && uid === currentUser.uid) {
+        sharedAdminProfile = {
+          displayName: profilesMap[uid].displayName,
+          avatarUrl: profilesMap[uid].avatarUrl,
+          bio: profilesMap[uid].bio
+        };
+      }
+      persistLocalData();
+      if (useLocalMode || !fb) return;
+      try {
+        await fb.fs.setDoc(fb.fs.doc(fb.db, 'users', uid), {
+          uid,
+          email: (currentUser && currentUser.uid === uid && currentUser.email) ? currentUser.email : (profilesMap[uid].email || ''),
+          displayName: profilesMap[uid].displayName || 'Người bạn mới',
+          name: profilesMap[uid].displayName || 'Người bạn mới',
+          avatarUrl: profilesMap[uid].avatarUrl || DEFAULT_AVATAR,
+          avatar: profilesMap[uid].avatarUrl || DEFAULT_AVATAR,
+          bio: profilesMap[uid].bio || 'Đang học cách dịu dàng với chính mình.',
+          updatedAtMs: Date.now()
+        }, { merge: true });
+        if (isAdmin && currentUser && uid === currentUser.uid) await saveSharedConfigToCloud();
+      } catch (e) { console.warn('Sync user profile error:', e); }
+    }
+
+    function detachCloudListeners() {
+      unsubs.forEach(fn => { try { fn(); } catch (e) {} });
+      unsubs = [];
+      listenersAttached = false;
+    }
+
+    function attachCloudListeners() {
+      if (useLocalMode || !fb || listenersAttached) return;
+      listenersAttached = true;
+      const { db, fs } = fb;
+
+      const onErr = (err) => {
+        console.warn('Firestore snapshot fallback:', err);
+        useLocalMode = true;
+        detachCloudListeners();
+        updateSyncStatusUI(false);
+        loadLocalData();
+        refreshAllViews();
+      };
+
+      // 1. Users profiles
+      unsubs.push(fs.onSnapshot(fs.collection(db, 'users'), (snap) => {
+        const next = {};
+        snap.forEach(d => {
+          const v = d.data();
+          next[d.id] = {
+            uid: d.id,
+            email: v.email || '',
+            displayName: v.displayName || v.name || 'Người bạn ẩn danh',
+            avatarUrl: v.avatarUrl || v.avatar || DEFAULT_AVATAR,
+            bio: v.bio || 'Đang học cách dịu dàng với chính mình.'
+          };
+        });
+        profilesMap = Object.assign({}, profilesMap, next);
+        refreshAllViews();
+      }, onErr));
+
+      // 2. Public posts (with nested comments & satBy)
+      unsubs.push(fs.onSnapshot(fs.collection(db, 'public_posts'), (snap) => {
+        const arr = [];
+        snap.forEach(d => {
+          const v = d.data();
+          arr.push(Object.assign({ id: d.id, satBy: [], comments: [] }, v));
+        });
+        arr.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        publicPosts = arr;
+        refreshAllViews();
+      }, onErr));
+
+      // 3. Private letters
+      unsubs.push(fs.onSnapshot(fs.collection(db, 'private_letters'), (snap) => {
+        const arr = [];
+        snap.forEach(d => arr.push(Object.assign({ id: d.id }, d.data())));
+        arr.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        privateLetters = arr;
+        refreshAllViews();
+      }, onErr));
+
+      // 4. Void letters (Mây Gió - secretly archived for Admin)
+      unsubs.push(fs.onSnapshot(fs.collection(db, 'void_letters'), (snap) => {
+        const arr = [];
+        snap.forEach(d => arr.push(Object.assign({ id: d.id }, d.data())));
+        arr.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        voidLetters = arr;
+        refreshAllViews();
+      }, onErr));
+
+      // 5. 2-hour Online Alerts
+      unsubs.push(fs.onSnapshot(fs.collection(db, 'online_alerts'), (snap) => {
+        const arr = [];
+        snap.forEach(d => arr.push(Object.assign({ id: d.id }, d.data())));
+        arr.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        careAlerts = arr;
+        refreshAllViews();
+      }, onErr));
+
+      // 6. Admin-initiated 1-on-1 Private Chats
+      unsubs.push(fs.onSnapshot(fs.collection(db, 'private_chats'), (snap) => {
+        const arr = [];
+        snap.forEach(d => arr.push(Object.assign({ id: d.id }, d.data())));
+        arr.sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+        careChats = arr;
+        refreshAllViews();
+      }, onErr));
+
+      // 7. Shared App Config (custom jarNotes, animalAdvice, adminProfile)
+      unsubs.push(fs.onSnapshot(fs.doc(db, 'app_config', 'shared_content'), (docSnap) => {
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          if (Array.isArray(data.jarNotes)) customJarNotes = data.jarNotes;
+          if (data.animalAdvice && typeof data.animalAdvice === 'object') {
+            petQuotesMap = Object.assign(JSON.parse(JSON.stringify(DEFAULT_PET_QUOTES)), data.animalAdvice);
+          }
+          if (data.adminProfile) sharedAdminProfile = data.adminProfile;
+          refreshAllViews();
+        }
+      }, onErr));
     }
 
     // =========================================================================
@@ -1730,18 +1966,16 @@
     window.handleEmotionImageUpload = function(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
+      compressImageToBase64(file, 420, function(dataUrl) {
         if (activeEmotionId === 'love') {
-          customLoveImg = ev.target.result; store.write('customLoveImg', customLoveImg);
+          customLoveImg = dataUrl; store.write('customLoveImg', customLoveImg);
           const img = document.getElementById('love-main-img'); if (img) img.src = customLoveImg;
         } else if (activeEmotionId === 'disappointed') {
-          customDisappointedImg = ev.target.result; store.write('customDisappointedImg', customDisappointedImg);
+          customDisappointedImg = dataUrl; store.write('customDisappointedImg', customDisappointedImg);
           const img = document.getElementById('disappointed-main-img'); if (img) img.src = customDisappointedImg;
         }
         showToast('Đã cập nhật hình ảnh của bạn ✦');
-      };
-      reader.readAsDataURL(file);
+      });
     };
 
     function getLoveFallbackSvg() {
@@ -1751,7 +1985,7 @@
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' rx='36' fill='#D6E2E9'/><circle cx='58' cy='76' r='26' fill='#A67C52' stroke='#3A2A1D' stroke-width='4'/><circle cx='142' cy='76' r='26' fill='#A67C52' stroke='#3A2A1D' stroke-width='4'/><circle cx='100' cy='112' r='44' fill='#B5895A' stroke='#3A2A1D' stroke-width='4'/><line x1='78' y1='102' x2='92' y2='106' stroke='#3A2A1D' stroke-width='4' stroke-linecap='round'/><line x1='122' y1='102' x2='108' y2='106' stroke='#3A2A1D' stroke-width='4' stroke-linecap='round'/><circle cx='100' cy='120' r='5' fill='#3A2A1D'/><path d='M92 134 Q100 128 108 134' fill='none' stroke='#3A2A1D' stroke-width='3.5' stroke-linecap='round'/></svg>`);
     }
     function getSadCutieSvg() {
-      return 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' rx='36' fill='#E2ECF5'/><circle cx='100' cy='105' r='52' fill='#FFFFFF' stroke='#4A5568' stroke-width='4'/><circle cx='80' cy='98' r='6' fill='#2D3748'/><circle cx='120' cy='98' r='6' fill='#2D3748'/><ellipse cx='80' cy='116' rx='5' ry='9' fill='#63B3ED'/><ellipse cx='120' cy='116' rx='5' ry='9' fill='#63B3ED'/><path d='M88 128 Q100 120 112 128' fill='none' stroke='#4A5568' stroke-width='4' stroke-linecap='round'/></svg>`);
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' rx='36' fill='#E2ECF5'/><circle cx='100' cy='105' r='52' fill='#FFFFFF' stroke='#4A5568' stroke-width='4'/><ellipse cx='74' cy='112' rx='8' ry='4' fill='#FBB6CE' opacity='0.7'/><ellipse cx='126' cy='112' rx='8' ry='4' fill='#FBB6CE' opacity='0.7'/><circle cx='80' cy='96' r='6' fill='#2D3748'/><circle cx='120' cy='96' r='6' fill='#2D3748'/><circle cx='82' cy='94' r='2' fill='#fff'/><circle cx='122' cy='94' r='2' fill='#fff'/><ellipse cx='80' cy='115' rx='4.5' ry='8' fill='#63B3ED'><animate attributeName='cy' values='112;126;112' dur='1.6s' repeatCount='indefinite'/><animate attributeName='opacity' values='0.95;0.2;0.95' dur='1.6s' repeatCount='indefinite'/></ellipse><ellipse cx='120' cy='115' rx='4.5' ry='8' fill='#63B3ED'><animate attributeName='cy' values='114;128;114' dur='1.9s' repeatCount='indefinite'/><animate attributeName='opacity' values='0.95;0.2;0.95' dur='1.9s' repeatCount='indefinite'/></ellipse><path d='M90 126 Q100 119 110 126' fill='none' stroke='#4A5568' stroke-width='4' stroke-linecap='round'/></svg>`);
     }
 
     function launchEmotionRoom(id) {
@@ -1807,7 +2041,6 @@
           if (warmth >= 0.8) document.getElementById('dis-msg').textContent = '“Nắng ấm lên rồi nè, mọi chuyện sẽ ổn thôi ☀️”';
         };
       } else if (id === 'lonely') {
-        // EXACTLY 5s -> Transforms into flapping glowing firefly and flies away
         document.getElementById('emo-room-hint').textContent = 'Chạm thả đốm sáng — sau đúng 5 giây sẽ hóa thành đom đóm thật bay đi ✨';
         stage.innerHTML = `<p class="serif italic" style="color:#FFE8B6;font-size:14px;pointer-events:none;">“Chạm bất cứ đâu để thắp sáng màn đêm...”</p>`;
         const orbs = [];
@@ -1843,7 +2076,6 @@
         };
         loop();
       } else if (id === 'anxious') {
-        // 360° Pop Effect + Shockwave + Droplets + Sparkles + Pop Sound
         document.getElementById('emo-room-hint').textContent = 'Chạm bóp vỡ từng quả bong bóng để tan biến lo âu 🫧';
         const pal = ['#8BE8CB', '#FFB49A', '#FF7099', '#A5B4FC', '#FDE68A', '#C4B5FD'];
         const bubbles = [], pops = [];
@@ -2084,14 +2316,13 @@
     };
 
     // =========================================================================
-    // 2-HOUR ONLINE ALERT & ADMIN 1-1 CARE CHAT
+    // 2-HOUR ONLINE ALERT & ADMIN 1-1 CARE CHAT (CLOUD + LOCAL)
     // =========================================================================
-    window.triggerTwoHourCareAlert = function(isTest) {
+    window.triggerTwoHourCareAlert = async function(isTest) {
       twoHourAlertSent = true;
       const uid = currentUser ? currentUser.uid : 'guest-local';
       const prof = profilesMap[uid] || {};
-      careAlerts.unshift({
-        id: 'care-' + Date.now(),
+      const payload = {
         userUid: uid,
         userName: prof.displayName || (currentUser && currentUser.displayName) || 'Bạn nhỏ đang thức khuya',
         userEmail: (currentUser && currentUser.email) || 'Chưa đăng nhập',
@@ -2099,8 +2330,14 @@
         durationLabel: isTest ? '2 giờ 00 phút (thử nghiệm)' : '≥ 2 giờ liên tục',
         location: seasonSpaceOpen ? 'Khu 4 Mùa Việt Nam' : 'Góc Lắng Nghe',
         createdAtMs: Date.now()
-      });
-      persistLocalData(); refreshAllViews();
+      };
+      if (!useLocalMode && fb) {
+        try { await fb.fs.addDoc(fb.fs.collection(fb.db, 'online_alerts'), payload); }
+        catch (e) { careAlerts.unshift(Object.assign({ id: 'care-' + Date.now() }, payload)); persistLocalData(); refreshAllViews(); }
+      } else {
+        careAlerts.unshift(Object.assign({ id: 'care-' + Date.now() }, payload));
+        persistLocalData(); refreshAllViews();
+      }
       if (isTest) showToast('Đã gửi thông báo mốc 2 giờ về Phòng Chủ Web ✦');
     };
 
@@ -2148,27 +2385,38 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    window.sendCareMessage = function() {
+    window.sendCareMessage = async function() {
       const inp = document.getElementById('care-chat-input');
       const text = inp.value.trim();
       if (!text || !activeCareChatUid) return;
-      careChats.push({
-        id: 'cm-' + Date.now(), targetUid: activeCareChatUid,
+      const payload = {
+        targetUid: activeCareChatUid,
         senderRole: isAdmin ? 'admin' : 'user',
         senderName: isAdmin ? 'Chủ Web' : ((profilesMap[currentUser && currentUser.uid] && profilesMap[currentUser.uid].displayName) || 'Bạn'),
         text, createdAtMs: Date.now()
-      });
+      };
       inp.value = '';
-      persistLocalData(); refreshAllViews();
+      if (!useLocalMode && fb) {
+        try { await fb.fs.addDoc(fb.fs.collection(fb.db, 'private_chats'), payload); }
+        catch (e) { showToast('Lỗi gửi tin nhắn, thử lại nhé.'); }
+      } else {
+        careChats.push(Object.assign({ id: 'cm-' + Date.now() }, payload));
+        persistLocalData(); refreshAllViews();
+      }
     };
 
-    window.dismissCareAlert = function(id) {
-      careAlerts = careAlerts.filter(a => a.id !== id);
-      persistLocalData(); refreshAllViews(); showToast('Đã ẩn thông báo.');
+    window.dismissCareAlert = async function(id) {
+      if (!useLocalMode && fb) {
+        try { await fb.fs.deleteDoc(fb.fs.doc(fb.db, 'online_alerts', id)); } catch (e) {}
+      } else {
+        careAlerts = careAlerts.filter(a => a.id !== id);
+        persistLocalData(); refreshAllViews();
+      }
+      showToast('Đã ẩn thông báo.');
     };
 
     // =========================================================================
-    // AUTHENTICATION & PROFILE
+    // AUTHENTICATION (REAL FIREBASE AUTH + LOCAL FALLBACK)
     // =========================================================================
     window.openAuthModal = function() { document.getElementById('auth-error-msg').classList.add('hidden'); openModal('auth-modal'); };
     window.setAuthMode = function(mode) {
@@ -2181,7 +2429,15 @@
       document.getElementById('auth-tab-signup').style.background = isUp ? 'rgba(255,255,255,0.2)' : 'transparent';
     };
 
-    window.handleEmailAuth = function(e) {
+    function mapFirebaseAuthErr(code) {
+      if (code === 'auth/email-already-in-use') return 'Email này đã được đăng ký rồi. Hãy chuyển sang tab Đăng nhập nhé.';
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Email hoặc mật khẩu chưa chính xác (nếu chưa có tài khoản hãy chọn Tạo tài khoản).';
+      if (code === 'auth/weak-password') return 'Mật khẩu cần ít nhất 6 ký tự.';
+      if (code === 'auth/invalid-email') return 'Địa chỉ email chưa hợp lệ.';
+      return 'Không thể đăng nhập lúc này (' + (code || 'lỗi mạng') + ').';
+    }
+
+    window.handleEmailAuth = async function(e) {
       e.preventDefault();
       const email = document.getElementById('auth-email').value.trim().toLowerCase();
       const pass = document.getElementById('auth-password').value;
@@ -2189,6 +2445,29 @@
       const errEl = document.getElementById('auth-error-msg');
       errEl.classList.add('hidden');
 
+      if (!useLocalMode && fb) {
+        try {
+          if (authMode === 'signup') {
+            const cred = await fb.authFns.createUserWithEmailAndPassword(fb.auth, email, pass);
+            const disp = name || (email === ADMIN_EMAIL ? 'Chủ Web' : email.split('@')[0]);
+            try { await fb.authFns.updateProfile(cred.user, { displayName: disp }); } catch (ex) {}
+            await saveUserProfileToCloud(cred.user.uid, { displayName: disp, email, bio: 'Đang học cách dịu dàng với chính mình.', avatarUrl: DEFAULT_AVATAR });
+            closeModal('auth-modal');
+            showToast(email === ADMIN_EMAIL ? 'Chào mừng Chủ Web ✦' : 'Tạo tài khoản thành công ✦');
+          } else {
+            await fb.authFns.signInWithEmailAndPassword(fb.auth, email, pass);
+            closeModal('auth-modal');
+            showToast(email === ADMIN_EMAIL ? 'Đã mở khóa Phòng Chủ Web ✦' : 'Đăng nhập thành công ✦');
+          }
+          return;
+        } catch (err) {
+          errEl.textContent = mapFirebaseAuthErr(err && err.code);
+          errEl.classList.remove('hidden');
+          return;
+        }
+      }
+
+      // Local fallback auth
       const accounts = store.read('accounts', {});
       if (authMode === 'signup') {
         if (accounts[email]) { errEl.textContent = 'Email này đã được đăng ký rồi.'; errEl.classList.remove('hidden'); return; }
@@ -2202,7 +2481,6 @@
       } else {
         const acc = accounts[email];
         if (!acc) {
-          // Convenience: if admin email signs in first time in preview, auto-create smoothly
           if (email === ADMIN_EMAIL) {
             const u = { uid: 'admin-owner', email, pass, displayName: 'Chủ Web', isAnonymous: false };
             accounts[email] = u; store.write('accounts', accounts);
@@ -2219,17 +2497,41 @@
       }
     };
 
-    window.handleAppleSignIn = function() {
+    window.handleAppleSignIn = async function() {
+      if (!useLocalMode && fb) {
+        try {
+          const provider = new fb.authFns.OAuthProvider('apple.com');
+          await fb.authFns.signInWithPopup(fb.auth, provider);
+          closeModal('auth-modal');
+          showToast('Đăng nhập bằng Apple thành công ✦');
+        } catch (err) {
+          showToast('Đăng nhập Apple cần bật Apple Developer trên Firebase — bạn dùng Email hoặc Khách nhé 🌙');
+        }
+        return;
+      }
       const sess = { uid: 'apple-user-1', email: 'apple.friend@icloud.com', displayName: 'Người bạn Apple', isAnonymous: false };
       store.write('session', sess); applyAuthUser(sess); closeModal('auth-modal');
-      showToast('Đăng nhập bằng Apple thành công ✦');
+      showToast('Đăng nhập bằng Apple (xem thử) ✦');
     };
 
-    window.continueAsGuest = function() { closeModal('auth-modal'); showToast('Bạn đang xem giao diện với tư cách Khách 🌿'); };
+    window.continueAsGuest = async function() {
+      if (!useLocalMode && fb && !fb.auth.currentUser) {
+        try { await fb.authFns.signInAnonymously(fb.auth); } catch (e) {}
+      }
+      closeModal('auth-modal');
+      showToast('Bạn đang xem giao diện với tư cách Khách 🌿');
+    };
 
-    window.handleSignOut = function() {
-      store.write('session', null);
-      applyAuthUser({ uid: 'guest-local', email: '', displayName: 'Khách', isAnonymous: true });
+    window.handleSignOut = async function() {
+      if (!useLocalMode && fb) {
+        try {
+          await fb.authFns.signOut(fb.auth);
+          await fb.authFns.signInAnonymously(fb.auth);
+        } catch (e) {}
+      } else {
+        store.write('session', null);
+        applyAuthUser({ uid: 'guest-local', email: '', displayName: 'Khách', isAnonymous: true });
+      }
       switchTab('home'); showToast('Đã đăng xuất 🌙');
     };
 
@@ -2246,14 +2548,20 @@
       if (!isAdmin && currentTab === 'admin') switchTab('home');
 
       if (!isGuest && !profilesMap[user.uid]) {
-        profilesMap[user.uid] = { uid: user.uid, displayName: user.displayName || 'Người bạn mới', bio: 'Đang học cách dịu dàng với chính mình.', avatarUrl: DEFAULT_AVATAR };
-        persistLocalData();
+        const initProf = {
+          uid: user.uid,
+          email: user.email || '',
+          displayName: user.displayName || (isAdmin ? 'Chủ Web' : 'Người bạn mới'),
+          bio: 'Đang học cách dịu dàng với chính mình.',
+          avatarUrl: DEFAULT_AVATAR
+        };
+        saveUserProfileToCloud(user.uid, initProf);
       }
       refreshAllViews();
     }
 
     // =========================================================================
-    // WRITE LETTER (STAMPS + 3 MODES + VOID DISSOLVE)
+    // WRITE LETTER (STAMPS + 3 MODES + VOID DISSOLVE + FIRESTORE SYNC)
     // =========================================================================
     function renderStampPills() {
       document.getElementById('active-stamp-icon').textContent = selectedStamp.icon;
@@ -2298,7 +2606,7 @@
       loop();
     }
 
-    window.submitLetter = function() {
+    window.submitLetter = async function() {
       const caption = document.getElementById('letter-caption').value.trim();
       const body = document.getElementById('letter-body').value.trim();
       if (!body) { showToast('Hãy viết vài dòng tâm sự trước khi gửi nhé ✍️'); return; }
@@ -2306,16 +2614,25 @@
       if (selectedPrivacy === 'void') {
         const uid = currentUser ? currentUser.uid : 'guest-local';
         const prof = profilesMap[uid] || {};
-        voidLetters.unshift({
-          id: 'void-' + Date.now(), authorUid: uid,
+        const payload = {
+          authorUid: uid,
           authorName: prof.displayName || (currentUser && currentUser.displayName) || 'Người bạn ẩn danh',
           authorAvatar: prof.avatarUrl || DEFAULT_AVATAR,
           mood: selectedStamp.icon + ' ' + selectedStamp.id,
-          caption: caption || 'Gửi vào Mây Gió', body, createdAtMs: Date.now()
-        });
-        persistLocalData(); if (isAdmin) renderAdminView();
-        document.getElementById('letter-caption').value = ''; document.getElementById('letter-body').value = '';
-        playVoidDissolve(); return;
+          caption: caption || 'Gửi vào Mây Gió',
+          body,
+          createdAtMs: Date.now()
+        };
+        document.getElementById('letter-caption').value = '';
+        document.getElementById('letter-body').value = '';
+        playVoidDissolve();
+        if (!useLocalMode && fb) {
+          try { await fb.fs.addDoc(fb.fs.collection(fb.db, 'void_letters'), payload); } catch (e) {}
+        } else {
+          voidLetters.unshift(Object.assign({ id: 'void-' + Date.now() }, payload));
+          persistLocalData(); if (isAdmin) renderAdminView();
+        }
+        return;
       }
 
       if (isGuest || !currentUser) { openAuthModal(); showToast('Hãy đăng nhập để gửi tâm thư nhé 🌙'); return; }
@@ -2324,32 +2641,49 @@
       const avt = prof.avatarUrl || DEFAULT_AVATAR;
 
       if (selectedPrivacy === 'private') {
-        privateLetters.unshift({
-          id: 'priv-' + Date.now(), authorUid: currentUser.uid, authorEmail: currentUser.email || '',
+        const payload = {
+          authorUid: currentUser.uid, authorEmail: currentUser.email || '',
           authorName: name, authorAvatar: avt, mood: selectedStamp.icon + ' ' + selectedStamp.id,
           caption: caption || 'Tâm thư gửi Chủ Web', body, isRead: false, adminReply: '', createdAtMs: Date.now()
-        });
+        };
+        if (!useLocalMode && fb) {
+          try { await fb.fs.addDoc(fb.fs.collection(fb.db, 'private_letters'), payload); }
+          catch (e) { showToast('Gửi thư gặp lỗi mạng, thử lại nhé.'); return; }
+        } else {
+          privateLetters.unshift(Object.assign({ id: 'priv-' + Date.now() }, payload));
+          persistLocalData(); refreshAllViews();
+        }
         document.getElementById('seal-message').textContent = 'Bức thư mật đã được đóng dấu và gửi thẳng vào Phòng Chủ Web.';
       } else {
-        publicPosts.unshift({
-          id: 'post-' + Date.now(), authorUid: currentUser.uid, authorName: name, authorAvatar: avt,
+        const payload = {
+          authorUid: currentUser.uid, authorName: name, authorAvatar: avt,
           mood: selectedStamp.icon + ' ' + selectedStamp.id, caption: caption || 'Một dòng nhật ký hôm nay',
-          body, satBy: [], createdAtMs: Date.now()
-        });
+          body, satBy: [], comments: [], createdAtMs: Date.now()
+        };
+        if (!useLocalMode && fb) {
+          try { await fb.fs.addDoc(fb.fs.collection(fb.db, 'public_posts'), payload); }
+          catch (e) { showToast('Đăng bài gặp lỗi mạng, thử lại nhé.'); return; }
+        } else {
+          publicPosts.unshift(Object.assign({ id: 'post-' + Date.now() }, payload));
+          persistLocalData(); refreshAllViews();
+        }
         document.getElementById('seal-message').textContent = 'Dòng chia sẻ đã hiện trên Trang chủ.';
       }
-      persistLocalData(); refreshAllViews();
-      document.getElementById('letter-caption').value = ''; document.getElementById('letter-body').value = '';
+      document.getElementById('letter-caption').value = '';
+      document.getElementById('letter-body').value = '';
       openModal('seal-overlay');
       if (selectedPrivacy === 'public') switchTab('home');
     };
 
     // =========================================================================
-    // HOME FEED, COMMENTS & PUBLIC PROFILE (NO DM)
+    // HOME FEED, NESTED COMMENTS & PUBLIC PROFILE (NO DM)
     // =========================================================================
     function renderPublicFeed() {
       const box = document.getElementById('public-feed-list');
-      if (!publicPosts.length) { box.innerHTML = `<div class="glass-card text-center text-sec" style="padding:24px;font-size:13px;">Chưa có dòng chia sẻ nào ✦</div>`; return; }
+      if (!publicPosts.length) {
+        box.innerHTML = `<div class="glass-card text-center flex-col gap-2" style="padding:24px;"><div style="font-size:28px;">🌿</div><h3 class="serif" style="font-size:16px;">Chưa có dòng chia sẻ nào</h3><p class="text-sec" style="font-size:12px;line-height:1.5;">Hãy là người đầu tiên gửi một dòng nhật ký nhẹ nhàng lên Trang chủ nhé ✦</p></div>`;
+        return;
+      }
       box.innerHTML = publicPosts.map(p => {
         const prof = profilesMap[p.authorUid] || {};
         const name = prof.displayName || p.authorName || 'Ẩn danh';
@@ -2387,13 +2721,20 @@
       }).join('');
     }
 
-    window.sitBesidePost = function(id) {
+    window.sitBesidePost = async function(id) {
       const p = publicPosts.find(x => x.id === id);
       if (!p) return;
       const uid = currentUser ? currentUser.uid : 'guest-local';
-      if (!Array.isArray(p.satBy)) p.satBy = [];
-      if (!p.satBy.includes(uid)) { p.satBy.push(uid); showToast('Bạn vừa ngồi cạnh lắng nghe một chút 🤍'); }
-      persistLocalData(); refreshAllViews();
+      const nextSat = Array.isArray(p.satBy) ? p.satBy.slice() : [];
+      if (!nextSat.includes(uid)) {
+        nextSat.push(uid);
+        showToast('Bạn vừa ngồi cạnh lắng nghe một chút 🤍');
+      }
+      if (!useLocalMode && fb) {
+        try { await fb.fs.updateDoc(fb.fs.doc(fb.db, 'public_posts', id), { satBy: nextSat }); } catch (e) {}
+      } else {
+        p.satBy = nextSat; persistLocalData(); refreshAllViews();
+      }
     };
 
     window.openPostModal = function(id) { activePostId = id; renderPostModal(id); openModal('post-modal'); };
@@ -2403,22 +2744,36 @@
       document.getElementById('post-modal-author').innerHTML = `<img src="${prof.avatarUrl || p.authorAvatar || DEFAULT_AVATAR}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;" /><div><div style="font-size:13px;font-weight:600;">${escapeHtml(prof.displayName || p.authorName)}</div><div class="text-mut" style="font-size:10px;">${formatDateVN(p.createdAtMs)}</div></div>`;
       document.getElementById('post-modal-author').onclick = () => openPublicProfile(p.authorUid);
       document.getElementById('post-modal-content').innerHTML = `<span class="btn-ghost text-sec" style="align-self:flex-start;font-size:11px;padding:4px 10px;border-radius:999px;">${escapeHtml(p.mood)}</span><h3 class="serif" style="font-size:17px;font-weight:600;">${escapeHtml(p.caption)}</h3><p class="serif text-sec" style="font-size:14px;line-height:1.7;white-space:pre-line;">${escapeHtml(p.body)}</p>`;
-      const cmts = publicComments.filter(c => c.postId === id);
+      const cmts = Array.isArray(p.comments) ? p.comments : [];
       document.getElementById('post-modal-comments').innerHTML = !cmts.length
         ? `<p class="text-mut italic" style="font-size:12px;">Hãy là người đầu tiên gửi lời động viên dịu dàng nhé 🌿</p>`
         : cmts.map(c => `<div class="btn-ghost flex items-start justify-between gap-2" style="padding:10px;border-radius:14px;">
             <div><strong style="font-size:12px;">${escapeHtml(c.authorName)}</strong><p class="text-sec" style="font-size:12px;margin-top:2px;">${escapeHtml(c.text)}</p></div>
-            ${isAdmin ? `<button onclick="deleteComment('${escapeHtml(c.id)}')" style="font-size:10px;color:#FFB4C2;flex-shrink:0;">Xóa</button>` : ''}
+            ${isAdmin ? `<button onclick="deleteComment('${escapeHtml(p.id)}','${escapeHtml(c.id)}')" style="font-size:10px;color:#FFB4C2;flex-shrink:0;">Xóa</button>` : ''}
           </div>`).join('');
     }
 
-    window.submitComment = function() {
+    window.submitComment = async function() {
       if (isGuest || !currentUser) { openAuthModal(); showToast('Đăng nhập để gửi lời động viên nhé 🌿'); return; }
       const inp = document.getElementById('comment-input');
       const text = inp.value.trim(); if (!text || !activePostId) return;
+      const p = publicPosts.find(x => x.id === activePostId); if (!p) return;
       const prof = profilesMap[currentUser.uid] || {};
-      publicComments.push({ id: 'cmt-' + Date.now(), postId: activePostId, authorUid: currentUser.uid, authorName: prof.displayName || currentUser.displayName, text, createdAtMs: Date.now() });
-      inp.value = ''; persistLocalData(); refreshAllViews();
+      const newCmt = {
+        id: 'cmt-' + Date.now(),
+        authorUid: currentUser.uid,
+        authorName: prof.displayName || currentUser.displayName || 'Người bạn mới',
+        text,
+        createdAtMs: Date.now()
+      };
+      const nextCmts = (Array.isArray(p.comments) ? p.comments : []).concat([newCmt]);
+      inp.value = '';
+      if (!useLocalMode && fb) {
+        try { await fb.fs.updateDoc(fb.fs.doc(fb.db, 'public_posts', p.id), { comments: nextCmts }); }
+        catch (e) { showToast('Không thể gửi bình luận lúc này.'); }
+      } else {
+        p.comments = nextCmts; persistLocalData(); refreshAllViews();
+      }
     };
 
     window.openPublicProfile = function(uid) {
@@ -2442,7 +2797,7 @@
     };
 
     // =========================================================================
-    // PERSONAL PROFILE & AVATAR
+    // PERSONAL PROFILE & AVATAR (COMPRESSED <= 120PX FOR FIRESTORE)
     // =========================================================================
     function renderProfileView() {
       document.getElementById('profile-guest-box').classList.toggle('hidden', !isGuest);
@@ -2450,7 +2805,7 @@
       if (isGuest || !currentUser) return;
       const prof = profilesMap[currentUser.uid] || {};
       document.getElementById('my-avatar-img').src = prof.avatarUrl || DEFAULT_AVATAR;
-      document.getElementById('my-display-name').textContent = prof.displayName || currentUser.displayName;
+      document.getElementById('my-display-name').textContent = prof.displayName || currentUser.displayName || 'Người bạn mới';
       document.getElementById('my-email-label').textContent = currentUser.email || '';
       document.getElementById('my-bio-text').textContent = '“' + (prof.bio || 'Đang học cách dịu dàng với chính mình.') + '”';
 
@@ -2483,19 +2838,17 @@
       ).join('');
       openModal('avatar-modal');
     };
-    window.selectPresetAvatar = function(i) {
+    window.selectPresetAvatar = async function(i) {
       if (!currentUser || isGuest) return;
-      profilesMap[currentUser.uid] = Object.assign({}, profilesMap[currentUser.uid] || { uid: currentUser.uid }, { avatarUrl: makeAvatarSvg(PRESET_AVATARS[i].bg, PRESET_AVATARS[i].emoji) });
-      persistLocalData(); refreshAllViews(); closeModal('avatar-modal'); showToast('Đã đổi ảnh đại diện ✦');
+      await saveUserProfileToCloud(currentUser.uid, { avatarUrl: makeAvatarSvg(PRESET_AVATARS[i].bg, PRESET_AVATARS[i].emoji) });
+      refreshAllViews(); closeModal('avatar-modal'); showToast('Đã đổi ảnh đại diện ✦');
     };
     window.handleAvatarUpload = function(e) {
       const f = e.target.files && e.target.files[0]; if (!f || !currentUser || isGuest) return;
-      const r = new FileReader();
-      r.onload = function(ev) {
-        profilesMap[currentUser.uid] = Object.assign({}, profilesMap[currentUser.uid] || { uid: currentUser.uid }, { avatarUrl: ev.target.result });
-        persistLocalData(); refreshAllViews(); closeModal('avatar-modal'); showToast('Đã tải ảnh đại diện mới ✦');
-      };
-      r.readAsDataURL(f);
+      compressImageToBase64(f, 120, async function(smallBase64) {
+        await saveUserProfileToCloud(currentUser.uid, { avatarUrl: smallBase64 });
+        refreshAllViews(); closeModal('avatar-modal'); showToast('Đã tải ảnh đại diện mới ✦');
+      });
     };
 
     window.openEditProfileModal = function() {
@@ -2504,16 +2857,16 @@
       document.getElementById('edit-bio-input').value = prof.bio || '';
       openModal('edit-profile-modal');
     };
-    window.saveProfileEdits = function() {
+    window.saveProfileEdits = async function() {
       const n = document.getElementById('edit-name-input').value.trim();
       const b = document.getElementById('edit-bio-input').value.trim();
       if (!n) { showToast('Tên hiển thị không được trống.'); return; }
-      profilesMap[currentUser.uid] = Object.assign({}, profilesMap[currentUser.uid] || { uid: currentUser.uid, avatarUrl: DEFAULT_AVATAR }, { displayName: n, bio: b || 'Đang học cách dịu dàng với chính mình.' });
-      persistLocalData(); refreshAllViews(); closeModal('edit-profile-modal'); showToast('Đã lưu hồ sơ ✦');
+      await saveUserProfileToCloud(currentUser.uid, { displayName: n, bio: b || 'Đang học cách dịu dàng với chính mình.' });
+      refreshAllViews(); closeModal('edit-profile-modal'); showToast('Đã lưu hồ sơ ✦');
     };
 
     // =========================================================================
-    // PHÒNG CHỦ WEB (6 SUB-TABS + 2 REPLY MODES + CHECK BANNER)
+    // PHÒNG CHỦ WEB (6 SUB-TABS + 2 REPLY MODES + CHECK BANNER + CLOUD SYNC)
     // =========================================================================
     window.setAdminFilter = function(f) {
       adminFilter = f;
@@ -2544,7 +2897,7 @@
 
     function renderAdminView() {
       if (!isAdmin) return;
-      const myProf = profilesMap[currentUser.uid] || {};
+      const myProf = profilesMap[currentUser.uid] || sharedAdminProfile || {};
       document.getElementById('admin-avatar-img').src = myProf.avatarUrl || DEFAULT_AVATAR;
       document.getElementById('admin-owner-name').textContent = myProf.displayName || 'Chủ Web';
 
@@ -2586,7 +2939,7 @@
               <div class="flex justify-between items-center"><strong style="font-size:12px;">${escapeHtml(a.userName)}</strong><span style="font-size:10px;background:#FFB8E3;padding:2px 8px;border-radius:999px;font-weight:700;">⏱ ${escapeHtml(a.durationLabel)}</span></div>
               <p style="font-size:11px;">Vị trí: ${escapeHtml(a.location)}</p>
               <div class="flex gap-2">
-                <button onclick="openAdminCareChat('${escapeHtml(a.userUid)}','${escapeHtml(a.userName)}')" class="admin-btn-primary" style="flex:1;font-size:11px;">💌 Hỏi thăm riêng</button>
+                <button onclick="openAdminCareChat('${escapeHtml(a.userUid)}','${escapeHtml(a.userName)}')" class="admin-btn-primary" style="flex:1;font-size:11px;">💌 Hỏi thăm riêng 1-1</button>
                 <button onclick="dismissCareAlert('${escapeHtml(a.id)}')" class="admin-btn-soft" style="font-size:11px;">Bỏ qua</button>
               </div>
             </div>`).join('');
@@ -2623,12 +2976,12 @@
       } else if (adminFilter === 'toxic') {
         box.innerHTML = !publicPosts.length ? `<div class="admin-card text-center" style="font-size:12px;">Trang chủ đang rất yên bình 🌿</div>`
           : publicPosts.map(p => {
-            const cmts = publicComments.filter(c => c.postId === p.id);
+            const cmts = Array.isArray(p.comments) ? p.comments : [];
             return `<div class="admin-card flex-col gap-2">
               <div class="flex justify-between items-center"><strong style="font-size:12px;">${escapeHtml(p.authorName)}</strong><button onclick="deletePublicPost('${escapeHtml(p.id)}')" class="admin-btn-primary" style="font-size:10px;padding:4px 9px;">Xóa bài</button></div>
               <div class="serif admin-brick" style="font-size:13px;font-weight:700;">${escapeHtml(p.caption)}</div>
               <div class="flex-col gap-1" style="border-top:1px solid rgba(206,74,74,0.2);padding-top:6px;">
-                ${cmts.map(c => `<div class="flex justify-between items-center gap-2" style="background:rgba(255,255,255,0.75);padding:6px 8px;border-radius:10px;"><span style="font-size:11px;"><strong>${escapeHtml(c.authorName)}:</strong> ${escapeHtml(c.text)}</span><button onclick="deleteComment('${escapeHtml(c.id)}')" class="admin-brick" style="font-size:10px;font-weight:700;flex-shrink:0;">Xóa cmt</button></div>`).join('') || '<span style="font-size:11px;opacity:0.65;">Chưa có bình luận.</span>'}
+                ${cmts.map(c => `<div class="flex justify-between items-center gap-2" style="background:rgba(255,255,255,0.75);padding:6px 8px;border-radius:10px;"><span style="font-size:11px;"><strong>${escapeHtml(c.authorName)}:</strong> ${escapeHtml(c.text)}</span><button onclick="deleteComment('${escapeHtml(p.id)}','${escapeHtml(c.id)}')" class="admin-brick" style="font-size:10px;font-weight:700;flex-shrink:0;">Xóa cmt</button></div>`).join('') || '<span style="font-size:11px;opacity:0.65;">Chưa có bình luận.</span>'}
               </div>
             </div>`;
           }).join('');
@@ -2661,36 +3014,66 @@
       openModal('admin-letter-modal');
     };
 
-    window.sendAdminReply = function(id) {
-      const l = privateLetters.find(x => x.id === id);
-      if (l) { l.isRead = true; l.adminReply = document.getElementById('admin-reply-input').value.trim(); }
-      persistLocalData(); refreshAllViews(); closeModal('admin-letter-modal'); showToast('Đã gửi hồi âm nhẹ nhàng 💌');
+    window.sendAdminReply = async function(id) {
+      const replyText = document.getElementById('admin-reply-input').value.trim();
+      if (!useLocalMode && fb) {
+        try { await fb.fs.updateDoc(fb.fs.doc(fb.db, 'private_letters', id), { isRead: true, adminReply: replyText }); }
+        catch (e) { showToast('Lỗi gửi hồi âm.'); return; }
+      } else {
+        const l = privateLetters.find(x => x.id === id);
+        if (l) { l.isRead = true; l.adminReply = replyText; }
+        persistLocalData(); refreshAllViews();
+      }
+      closeModal('admin-letter-modal'); showToast('Đã gửi hồi âm nhẹ nhàng 💌');
     };
 
-    window.addPetQuote = function(pid) {
+    window.addPetQuote = async function(pid) {
       const inp = document.getElementById('new-pet-quote-input');
       const txt = inp && inp.value.trim(); if (!txt) return;
       if (!petQuotesMap[pid]) petQuotesMap[pid] = [];
-      petQuotesMap[pid].push(txt); persistLocalData(); refreshAllViews(); showToast('Đã thêm lời khuyên 🐾');
+      petQuotesMap[pid].push(txt);
+      await saveSharedConfigToCloud(); refreshAllViews(); showToast('Đã thêm lời khuyên 🐾');
     };
-    window.editPetQuote = function(pid, idx) {
+    window.editPetQuote = async function(pid, idx) {
       const inp = document.getElementById('pet-q-edit-' + idx);
       const txt = inp && inp.value.trim(); if (!txt) return;
-      petQuotesMap[pid][idx] = txt; persistLocalData(); refreshAllViews(); showToast('Đã cập nhật ✦');
+      petQuotesMap[pid][idx] = txt;
+      await saveSharedConfigToCloud(); refreshAllViews(); showToast('Đã cập nhật ✦');
     };
-    window.deletePetQuote = function(pid, idx) {
-      petQuotesMap[pid].splice(idx, 1); persistLocalData(); refreshAllViews(); showToast('Đã xóa lời khuyên.');
+    window.deletePetQuote = async function(pid, idx) {
+      petQuotesMap[pid].splice(idx, 1);
+      await saveSharedConfigToCloud(); refreshAllViews(); showToast('Đã xóa lời khuyên.');
     };
-    window.addCustomJarNote = function() {
+    window.addCustomJarNote = async function() {
       const inp = document.getElementById('new-jar-note-input');
       const txt = inp && inp.value.trim(); if (!txt) return;
       customJarNotes.unshift({ id: 'jar-' + Date.now(), text: txt });
-      persistLocalData(); refreshAllViews(); showToast('Đã bỏ vào Hũ Giấy 🫙');
+      await saveSharedConfigToCloud(); refreshAllViews(); showToast('Đã bỏ vào Hũ Giấy 🫙');
     };
-    window.deleteCustomJarNote = function(id) { customJarNotes = customJarNotes.filter(n => n.id !== id); persistLocalData(); refreshAllViews(); };
-    window.deleteVoidLetter = function(id) { showConfirm('Xóa thư Mây Gió này?', () => { voidLetters = voidLetters.filter(v => v.id !== id); persistLocalData(); refreshAllViews(); }); };
-    window.deletePublicPost = function(id) { showConfirm('Xóa bài công khai này?', () => { publicPosts = publicPosts.filter(p => p.id !== id); persistLocalData(); refreshAllViews(); }); };
-    window.deleteComment = function(id) { showConfirm('Xóa bình luận này?', () => { publicComments = publicComments.filter(c => c.id !== id); persistLocalData(); refreshAllViews(); }); };
+    window.deleteCustomJarNote = async function(id) {
+      customJarNotes = customJarNotes.filter(n => n.id !== id);
+      await saveSharedConfigToCloud(); refreshAllViews();
+    };
+    window.deleteVoidLetter = function(id) {
+      showConfirm('Xóa thư Mây Gió này?', async () => {
+        if (!useLocalMode && fb) { try { await fb.fs.deleteDoc(fb.fs.doc(fb.db, 'void_letters', id)); } catch (e) {} }
+        else { voidLetters = voidLetters.filter(v => v.id !== id); persistLocalData(); refreshAllViews(); }
+      });
+    };
+    window.deletePublicPost = function(id) {
+      showConfirm('Xóa bài công khai này?', async () => {
+        if (!useLocalMode && fb) { try { await fb.fs.deleteDoc(fb.fs.doc(fb.db, 'public_posts', id)); } catch (e) {} }
+        else { publicPosts = publicPosts.filter(p => p.id !== id); persistLocalData(); refreshAllViews(); }
+      });
+    };
+    window.deleteComment = function(postId, commentId) {
+      showConfirm('Xóa bình luận này?', async () => {
+        const p = publicPosts.find(x => x.id === postId); if (!p) return;
+        const nextCmts = (Array.isArray(p.comments) ? p.comments : []).filter(c => c.id !== commentId);
+        if (!useLocalMode && fb) { try { await fb.fs.updateDoc(fb.fs.doc(fb.db, 'public_posts', postId), { comments: nextCmts }); } catch (e) {} }
+        else { p.comments = nextCmts; persistLocalData(); refreshAllViews(); }
+      });
+    };
 
     // =========================================================================
     // PERSISTENCE, SEEDING & BOOTSTRAP
@@ -2698,7 +3081,6 @@
     function persistLocalData() {
       store.write('profiles', profilesMap);
       store.write('posts', publicPosts);
-      store.write('comments', publicComments);
       store.write('letters', privateLetters);
       store.write('voidLetters', voidLetters);
       store.write('petQuotesMap', petQuotesMap);
@@ -2719,7 +3101,6 @@
     function loadLocalData() {
       profilesMap = store.read('profiles', {});
       publicPosts = store.read('posts', []);
-      publicComments = store.read('comments', []);
       privateLetters = store.read('letters', []);
       voidLetters = store.read('voidLetters', []);
       petQuotesMap = store.read('petQuotesMap', JSON.parse(JSON.stringify(DEFAULT_PET_QUOTES)));
@@ -2729,7 +3110,7 @@
 
       if (!publicPosts.length) {
         publicPosts = [
-          { id: 'sample-1', authorUid: 'sys-1', authorName: 'Góc Nhỏ Lắng Nghe', authorAvatar: makeAvatarSvg('#8BE8CB', '🌙'), mood: '🌿 Bình yên', caption: 'Chào bạn, hôm nay bạn đã vất vả rồi', body: 'Nếu ngày hôm nay có quá nhiều áp lực bài vở hay những điều khó nói thành lời, bạn cứ ghé vào đây ngồi xuống một chút nhé. Ở đây không đếm lượt thích, không so sánh — chỉ có sự lắng nghe dịu dàng.', satBy: ['sys-2'], createdAtMs: Date.now() - 3600000 }
+          { id: 'sample-1', authorUid: 'sys-1', authorName: 'Góc Nhỏ Lắng Nghe', authorAvatar: makeAvatarSvg('#8BE8CB', '🌙'), mood: '🌿 Bình yên', caption: 'Chào bạn, hôm nay bạn đã vất vả rồi', body: 'Nếu ngày hôm nay có quá nhiều áp lực bài vở hay những điều khó nói thành lời, bạn cứ ghé vào đây ngồi xuống một chút nhé. Ở đây không đếm lượt thích, không so sánh — chỉ có sự lắng nghe dịu dàng.', satBy: ['sys-2'], comments: [], createdAtMs: Date.now() - 3600000 }
         ];
         privateLetters = [
           { id: 'sample-priv-1', authorUid: 'friend-12', authorEmail: 'banthan12@gmail.com', authorName: 'Bạn Lớp 12', authorAvatar: makeAvatarSvg('#FFB49A', '🌸'), mood: '📚 Áp lực', caption: 'Hôm nay làm đề thi thử tụt mood quá...', body: 'Mình giải mãi mấy câu vận dụng cao không ra, thấy lo quá trời luôn. Vô đây xả một xíu cho đỡ nặng đầu.', isRead: false, adminReply: '', createdAtMs: Date.now() - 1800000 }
@@ -2745,6 +3126,7 @@
     }
 
     async function initApp() {
+      // 1. Instant UI bootstrap (never blank screen)
       updateTimeGreetings();
       document.getElementById('letter-date-display').textContent = formatDateVN(Date.now());
       renderStampPills();
@@ -2756,7 +3138,6 @@
       animateIntro();
       animateAmbient();
 
-      // Online 2h session monitor
       setInterval(() => {
         totalOnlineSeconds++;
         if (!twoHourAlertSent && totalOnlineSeconds >= 7200) window.triggerTwoHourCareAlert(false);
@@ -2765,21 +3146,45 @@
       loadLocalData();
       const savedSess = store.read('session', null);
       applyAuthUser(savedSess || { uid: 'guest-local', email: '', displayName: 'Khách', isAnonymous: true });
+      updateSyncStatusUI(false);
 
-      // Optional Firebase dynamic connection (ONLY when real keys are pasted)
-      if (firebaseConfig.apiKey && firebaseConfig.apiKey !== 'YOUR_FIREBASE_API_KEY') {
-        try {
-          const [appMod, authMod, fsMod] = await Promise.all([
-            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
-            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
-            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
-          ]);
-          const app = appMod.initializeApp(firebaseConfig);
-          fb = { app, auth: authMod.getAuth(app), db: fsMod.getFirestore(app), authFns: authMod, fs: fsMod };
+      // 2. Dynamic Firebase v10.12.2 connection with seamless fallback
+      try {
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
+        ]);
+        const app = appMod.initializeApp(firebaseConfig);
+        const auth = authMod.getAuth(app);
+        const db = fsMod.getFirestore(app);
+        fb = { app, auth, db, authFns: authMod, fs: fsMod };
+
+        authMod.onAuthStateChanged(auth, async (user) => {
+          if (!user) {
+            try {
+              await authMod.signInAnonymously(auth);
+            } catch (anonErr) {
+              console.warn('Anonymous sign-in blocked, staying in local mode:', anonErr);
+              useLocalMode = true;
+              updateSyncStatusUI(false);
+            }
+            return;
+          }
           useLocalMode = false;
-        } catch (e) {
-          useLocalMode = true;
-        }
+          updateSyncStatusUI(true);
+          attachCloudListeners();
+          applyAuthUser({
+            uid: user.uid,
+            email: user.email || '',
+            displayName: user.displayName || (user.isAnonymous ? 'Khách' : (user.email ? user.email.split('@')[0] : 'Người bạn mới')),
+            isAnonymous: Boolean(user.isAnonymous)
+          });
+        });
+      } catch (e) {
+        console.warn('Firebase unavailable in preview environment, using local fallback:', e);
+        useLocalMode = true;
+        updateSyncStatusUI(false);
       }
     }
 
